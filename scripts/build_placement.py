@@ -55,20 +55,22 @@ def text(s,x,y,layer=k.Dwgs_User,size=1):
 
 HEART_HEADERS={'J1','J2','J3','J6','J7','J8',
                'ACCENT1','CUTOFF1','DECAY1','ENVMOD1','RES1','RES2','TUNE1','VOL1'}
+RADIAL_CAPS={ref for ref,item in plan.items() if ':CP_Radial_' in item['footprint']}
 placed={}; boxes={}; roles={}
 def bbox(fp):
     fp.BuildCourtyardCaches()
     bb=fp.GetCourtyard(fp.GetLayer()).BBox()
     return (mm(bb.GetX())-OX,mm(bb.GetY())-OY,mm(bb.GetRight())-OX,mm(bb.GetBottom())-OY)
 def move(ref,x,y,angle=0,back=False):
-    back=back or ref in HEART_HEADERS
+    back=back or ref in HEART_HEADERS or ref in RADIAL_CAPS
     fp=fps[ref]
     if back and fp.GetLayer()!=k.B_Cu:fp.Flip(v(0,0),k.FLIP_DIRECTION_LEFT_RIGHT)
     fp.SetOrientationDegrees(angle);fp.SetPosition(v(OX+x,OY+y))
     return bbox(fp)
 def fix(ref,x,y,angle=0,back=False,role='support'):
-    back=back or ref in HEART_HEADERS
+    back=back or ref in HEART_HEADERS or ref in RADIAL_CAPS
     if ref in HEART_HEADERS and role=='support':role='rear x0x-heart header'
+    if ref in RADIAL_CAPS and role=='support':role='rear radial electrolytic'
     bb=move(ref,x,y,angle,back);placed[ref]=(x,y,angle,'B' if back else 'F');boxes[ref]=bb;roles[ref]=role
     fps[ref].Reference().SetPosition(v(OX+(bb[0]+bb[2])/2,OY+bb[1]-.65))
     fps[ref].Reference().SetTextAngle(k.EDA_ANGLE(0,k.DEGREES_T))
@@ -167,7 +169,7 @@ for ref in remaining:
 
 text('PLACEMENT STUDY - UNROUTED',W/2,-7,size=1.5)
 text('101.6 x 144.78 mm | 1 inch x 1 inch panel grid | 6 rows',W/2,-3,size=1)
-text('F = panel-facing; B = x0x-heart headers, Teensy and power',W/2,H+4,size=1)
+text('F = panel-facing; B = headers, radial electrolytics, Teensy and power',W/2,H+4,size=1)
 text('NOT FOR FABRICATION: switch wiring, brackets, heatsink and standoff TBD',W/2,H+7,size=1)
 for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)

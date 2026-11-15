@@ -203,22 +203,22 @@
       "x_mm": 80.01,
       "y_mm": 90.17,
       "rotation": 90,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C11": {
       "x_mm": 73.66,
       "y_mm": 97.79,
       "rotation": 90,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C12": {
       "x_mm": 72.39,
       "y_mm": 90.17,
       "rotation": 90,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C14": {
       "x_mm": 31.75,
@@ -343,8 +343,8 @@
       "x_mm": 80.01,
       "y_mm": 113.03,
       "rotation": 90,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C31": {
       "x_mm": 74.93,
@@ -371,36 +371,36 @@
       "x_mm": 15.24,
       "y_mm": 123.19,
       "rotation": 0,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C35": {
       "x_mm": 7.62,
       "y_mm": 123.19,
       "rotation": 0,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C5": {
       "x_mm": 5.08,
       "y_mm": 76.2,
       "rotation": 90,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C6": {
       "x_mm": 34.29,
       "y_mm": 26.67,
       "rotation": 90,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C7": {
       "x_mm": 60.96,
       "y_mm": 95.25,
       "rotation": 0,
-      "side": "F",
-      "role": "support"
+      "side": "B",
+      "role": "rear radial electrolytic"
     },
     "C9": {
       "x_mm": 72.39,

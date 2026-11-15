@@ -169,7 +169,9 @@ Mechanical layout brief and placement assumptions:
   https://www.mouser.com/en/Tools/Project/Share?AccessId=92d6719f9b
 - Target board height is approximately 5.7 inches (144.8 mm).
   Components, pots and switches face the panel; place Teensy, power
-  connector, heatsinked regulator and all x0x-heart cable headers on the rear.
+  connector, heatsinked regulator, radial electrolytics and all x0x-heart
+  cable headers on the rear. Radial electrolytics: C5, C6, C7, C10, C11,
+  C12, C30, C34 and C35. Ceramic disc capacitors remain panel-facing.
   Rear x0x-heart headers: J1, J2, J3, J6, J7, J8, ACCENT1, CUTOFF1, DECAY1,
   ENVMOD1, RES1, RES2, TUNE1 and VOL1. Check through-hole tails, mating
   cable housings and rear module clearance; verify harness pin 1 from
@@ -263,7 +265,9 @@ Placement study:
   All 133 footprints fit, with no courtyard bounding-box overlaps or
   components outside the outline. Rear Teensy, MTA and regulator areas
   are conservatively reserved against front-side component bodies. All 14
-  x0x-heart headers also mount on the rear with front-side tail clearance.
+  x0x-heart headers and all nine radial electrolytics also mount on the
+  rear with front-side tail clearance. Electrolytic polarity follows the
+  mirrored rear footprint markings; electrical pin numbers are unchanged.
   Teensy is horizontal on the rear near the vacant bottom-row position;
   USB cable access is reserved toward the right edge. Heatsink volume is a
   provisional reservation, not a selected or thermally validated part.
