@@ -17,7 +17,7 @@ netlist=ET.parse(sys.argv[1]).getroot()
 removed={'U2','U3','C1','C2','C4','C8','C13'}|{f'R{i}' for i in list(range(1,19))+list(range(35,43))}|{f'D{i}' for i in range(1,5)}
 jack_names={p.get('name') for p in source.findall('parts/part') if 'JACK' in p.get('deviceset','')}
 banana_refs={name+'1' for name in jack_names}
-parts={p.get('name'):p for p in source.findall('parts/part') if p.get('library')!='supply2' and p.get('name') not in removed|jack_names}
+parts={p.get('name'):p for p in source.findall('parts/part') if p.get('library')!='supply2' and p.get('name') not in removed|jack_names|{'J0'}}
 refs={name:name if name[-1].isdigit() else name+'1' for name in parts}
 libs={l.get('name'):l for l in source.findall('libraries/library')}
 pinmap={}; original_pins=set()
@@ -43,7 +43,7 @@ if collections.Counter(projected)!=collections.Counter(expected_original):
     errors.append({'original_topology_changed':{'missing':[sorted(x) for x in set(expected_original)-set(projected)],'unexpected':[sorted(x) for x in set(projected)-set(expected_original)]}})
 components={c.get('ref'):c for c in netlist.findall('components/comp')}
 newrefs={'U7','U8','U9'}|{f'R{i}' for i in range(44,70)}|{f'C{i}' for i in range(18,32)}|{f'D{i}' for i in range(5,13)}
-newrefs |= banana_refs|{'S3','S4'}
+newrefs |= banana_refs|{'S3','S4','J0','FB1','FB2','R70','R71','C32','C33','C34','C35'}
 if set(components)!=set(refs.values())|newrefs:errors.append('Component inventory mismatch')
 for name,p in parts.items():
     expected={'U6':'L7805CV + heatsink','C10':'100uF/35V','C12':'100uF/35V'}.get(name,p.get('value'))
@@ -78,17 +78,23 @@ for i,(name,jack,adc,pwm,non,inv,out,bi,bo,dest) in enumerate(channels):
     check('PWM_'+name+'_3V3',[('U7',pwm),('U9',bi),(rpd,'1')])
     group([('U9',bo),(rout,'1')])
     check('PWM_'+name+'_5V',[(rout,'2'),dest])
-    for ref,expected in [(rin,'100k 0.1%'),(rsh,'150k 0.1%'),(rs,'100R'),(rpd,'100k'),(rout,'100R'),(cin,'1nF C0G'),(cout,'1nF C0G'),(hi,'BAS70H'),(lo,'BAS70H')]:
+    for ref,expected in [(rin,'100k 0.1%'),(rsh,'150k 0.1%'),(rs,'100R'),(rpd,'100k'),(rout,'100R'),(cin,'1nF C0G'),(cout,'1nF C0G'),(hi,'BAT41'),(lo,'BAT41')]:
         if components[ref].findtext('value')!=expected:errors.append({'new_value_mismatch':ref})
 # Every original rail member is preserved; check all added rail members exactly.
 for oldname,name,extras in [
-    ('PE','GND', [('U7','1'),('U7','27'),('U8','11'),('R64','2')]+[(f'R{i}','1') for i in range(65,70)]+[('U9',p) for p in ('1','4','7','10','13')]+[(f'R{i}','1') for i in (45,49,53,57)]+[(f'R{i}','2') for i in (47,51,55,59)]+[(f'D{i}','2') for i in (6,8,10,12)]+[(f'C{i}','1') for i in range(18,32)]),
+    ('PE','GND', [('J0','2'),('J0','3'),('C32','1'),('C33','1'),('C34','1'),('C35','1'),('U7','1'),('U7','27'),('U8','11'),('R64','2')]+[(f'R{i}','1') for i in range(65,70)]+[('U9',p) for p in ('1','4','7','10','13')]+[(f'R{i}','1') for i in (45,49,53,57)]+[(f'R{i}','2') for i in (47,51,55,59)]+[(f'D{i}','2') for i in (6,8,10,12)]+[(f'C{i}','1') for i in range(18,32)]),
     ('+5V','+5V',[('U7','28'),('U9','14'),('C19','2'),('C29','2'),('C30','2'),('S3','3'),('S4','3')]),
-    ('V+','+V_IN',[('C18','2')]),('V-','-V_IN',[])]:
+    ('V+','+V_IN',[('C18','2'),('FB1','2'),('C32','2'),('R70','1')]),('V-','-V_IN',[('FB2','2'),('C33','2'),('R71','1')])]:
     orig=set()
     net=next(x for x in source.findall('sheets/sheet/nets/net') if x.get('name')==oldname)
     for pr in net.findall('segment/pinref'):orig.update(pinmap.get((pr.get('part'),pr.get('gate'),pr.get('pin')),set()))
     check(name,orig|set(extras))
+check('+V_RAW',[('J0','1'),('FB1','1')])
+check('-V_RAW',[('J0','4'),('FB2','1')])
+group([('R70','2'),('C34','2')])
+group([('R71','2'),('C35','2')])
+for ref,expected in [('FB1','28C0236-0JW-10'),('FB2','28C0236-0JW-10'),('R70','2.2R'),('R71','2.2R'),('C32','100nF/50V'),('C33','100nF/50V'),('C34','47uF/35V'),('C35','47uF/35V')]:
+    if components[ref].findtext('value')!=expected:errors.append({'power_value_mismatch':ref})
 check('+3V3',[('U7','26'),('U8','4'),('R64','1'),('C28','2'),('C31','2')]+[(f'D{i}','1') for i in (5,7,9,11)])
 # Banana terminals and replacement idle bias. Each socket has exactly one pin.
 check('PITCH_CV',[('CV_IN1','1'),('J1','5'),('R67','2')])

@@ -15,7 +15,7 @@ What changed:
   4.0, four buffered ADC inputs, and four 5 V hardware-PWM output channels.
 - Removed 37 obsolete conversion parts; replaced 11 switched jacks with
   banana sockets. There are now 125 physical components.
-- Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAS70H
+- Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAT41
   clamps limit excursions; MCP6004 buffers drive the Teensy's internal ADC.
   Each input has a 1 nF filter (~2.65 kHz) and a 100 ohm / 1 nF ADC network.
 - 74AHCT125 converts the four 3.3 V PWM signals to 5 V. The x0x-heart's
@@ -37,7 +37,7 @@ Banana panel interface:
   Use insulated panel sockets. Modules need a common circuit 0 V through
   their power wiring or an existing system ground connection; banana patch
   cables carry no ground conductor. No separate ground banana is fitted.
-  The internal J0 power-header pinout is unchanged.
+  J0 is now MTA-156: pin 1 positive, pins 2/3 ground, pin 4 negative.
 
   Input                 Unpatched behavior / replacement for normalization
   Env mod / cutoff CV   ADC divider pulls input to 0 V (250k DC path).
@@ -141,8 +141,7 @@ Mechanical layout brief (pending PCB implementation):
   and through-hole connectors where suitable parts are available.
   Mount Teensy as an assembled module on through-hole headers/sockets.
   Allow for the larger footprints during the panel/PCB placement study.
-  The current BAS70H input clamps are surface-mount: a suitable leaded
-  replacement still needs selection and electrical/pin-map verification.
+  Input clamps D5..D12 now use leaded BAT41 (DO-35, cathode band = pin 1).
 - New panel, with columns on 1 inch (25.4 mm) centers. Prefer eight
   control positions vertically; exact vertical pitch is still to be set.
   Six rows remain an option if placement requires it.
@@ -157,11 +156,10 @@ Mechanical layout brief (pending PCB implementation):
 - Cabinet depth is generous. Mount x0x-heart perpendicular to the panel
   using the owner's bracket attached through pots or banana sockets.
   Bracket dimensions and mounting clearances are needed before final layout.
-- Replace J0 with a four-position MTA-156 power connector. In the supplied
+- J0 is a four-position MTA-156 power connector (TE 640445-4). In the supplied
   reference image, the triangle-marked end is positive, followed by 0 V,
   0 V and negative. Verify pad numbering and viewing side against the
-  selected header drawing. The current schematic still has the original
-  ten-pin header; this mechanical brief does not change its pinout.
+  selected header drawing. The schematic now implements this pinout.
 
 Noise and layout:
 - Keep a continuous ground reference; place digital supply/return loops
@@ -174,27 +172,27 @@ Noise and layout:
 - Linear U6 removes an added switching converter, but Teensy itself still
   has digital switching activity and an onboard switching core supply.
   Confirm audio noise and PWM feedthrough with the actual layout and load.
-- Agreed input filtering, not yet added to the schematic: series ferrite beads
-  on positive and negative supplies near the MTA input, with local bulk
-  and ceramic capacitors on the circuit side. Connect both 0 V contacts
-  directly to the continuous ground plane; no bead in the ground path.
-  Prefer leaded power ferrite beads. Consider a separate filtered +5 V
-  branch feeding Teensy VIN to reduce
-  conducted digital noise on shared supplies. Keep regulator-required
-  bypass capacitors at the regulator, ahead of any downstream branch bead.
-  Select beads by impedance versus frequency under actual DC load, low
-  DC resistance and adequate current capacity. Check filter resonance
-  and damping with the selected capacitors; reserve a bypass option for
-  prototype comparisons. Beads primarily address high-frequency noise,
-  not hum or a guaranteed reduction of the proposed 100 kHz PWM carrier.
+- FB1/FB2 are leaded Laird 28C0236-0JW-10 ferrites on the positive and
+  negative inputs, respectively (5 A rating, 10 milliohm maximum DCR).
+  C32/C33 are 100 nF/50 V bypass capacitors. R70/C34 and R71/C35 are
+  2.2 ohm / 47 uF series RC damping branches on the filtered rails.
+  These damping values are starting points; measure ringing and load
+  transients on the prototype. C35's positive terminal goes to GND.
+  Wire links may replace beads for noise comparison. Ground is unfiltered.
+  A separate Teensy +5 V branch filter remains an option, not implemented.
+- BAT41 replaces the surface-mount BAS70H input clamps. The Vishay part
+  specifies 100 nA maximum leakage at 50 V and 25 C, and 450 mV maximum
+  forward drop at 1 mA. At 60k divider source resistance, 100 nA corresponds
+  to 6 mV sense-node error; leakage increases with temperature. Bench-check
+  accuracy and overrange behavior across temperature; this is not a
+  guarantee of rail +/-0.3 V clamping or power-off protection.
 
 Build status and limits:
   Native schematic only: the PCB is empty and footprint assignments are
   still pending. Original pads retain Eagle P$ names; these also need
   checking against physical footprints before board layout.
   Suggested packages: MCP6004-I/P PDIP-14; SN74AHCT125N PDIP-14;
-  L7805CV TO-220; BAS70H SOD123F (1=K, 2=A). Do not substitute a plain
-  BAS70 SOT23 without changing its pad map. Match capacitor voltage ratings.
+  L7805CV TO-220; BAT41 DO-35 (1=K, 2=A). Match capacitor voltage ratings.
   Firmware, PCB layout and hardware validation remain to be done.
 
   The four ADC input networks limit current for accidental +/-15 V input
@@ -207,8 +205,8 @@ Build status and limits:
   protection circuitry and are not covered by the new ADC input network.
 
 Validation:
-  KiCad 10.0.8 opens and exports both sheets. ERC: zero errors/warnings.
-  All 208 pins on the 61 retained original non-jack components retain the
+  KiCad 10.0.8 opens and exports all three sheets. ERC: zero errors/warnings.
+  All 198 pins on the 60 retained original non-jack components retain the
   original net-group connectivity (72 groups, including unused pins).
   Checks cover all new channel nets, rails, values, diode polarity, the
   direct pitch connection plus its pulldown, all 11 banana terminal maps,
@@ -220,7 +218,7 @@ Validation:
   notes are reference/README-original.txt. ERC does not verify analog
   performance, thermal behavior, assembly or firmware.
 
-Rebuild (overwrites both schematics and local symbol library):
+Rebuild (overwrites all three schematics and local symbol library):
   python3 scripts/build_teensy.py
 Check without overwriting an edited schematic:
   kicad-cli sch export netlist --format kicadxml -o /tmp/pacemaker.net pacemaker.kicad_sch
@@ -245,4 +243,8 @@ Design sources:
   https://www.st.com/resource/en/datasheet/l78.pdf
   https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf
   https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
-  https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf
+  https://www.vishay.com/docs/85659/bat41.pdf
+
+  Power entry parts:
+  https://www.te.com/en/product-640445-4.html
+  https://www.laird.com/products/inductive-components-emc-components-and-ferrite-cores/ferrite-beads-on-wire/28c0236-series/28c0236-0jw-10
