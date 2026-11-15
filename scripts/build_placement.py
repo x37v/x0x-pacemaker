@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an UNROUTED four-column/eight-row placement study.
+"""Build an UNROUTED four-column/six-row placement study.
 
 Run with KiCad's bundled Python (pcbnew), after exporting /tmp/pacemaker.net.
 Overwrites the PCB. Mechanical assumptions and checks are emitted alongside it.
@@ -7,6 +7,7 @@ This is a placement study, not a fabrication release or routing optimization.
 """
 import json
 import math
+from html import escape
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import pcbnew as k
@@ -70,35 +71,39 @@ def fix(ref,x,y,angle=0,back=False,role='support'):
 def overlap(a,b,gap=.25):return a[0]<b[2]+gap and a[2]>b[0]-gap and a[1]<b[3]+gap and a[3]>b[1]-gap
 def inside(a):return a[0]>=.7 and a[1]>=.7 and a[2]<=W-.7 and a[3]<=H-.7
 
-grid=[['CV_IN1',None,None,'VCF_IN1'],['VR1','VR5','VR3','VR7'],['VR6','VR4','VR8','VR2'],
+GRID_PITCH=25.4
+grid=[['VR1','VR5','VR3','VR7'],['VR6','VR4','VR8','VR2'],
       ['ENVMOD_CV1','CUTOFF_CV1','ACCENT_CV1','DECAY_CV1'],['S1','S2','S3','S4'],
-      ['GATE_IN1','ACCENT_IN1','SLIDE_IN1',None],[None,None,None,None],
-      [None,'VCF_OUT1','VCA_OUT1',None]]
+      ['CV_IN1','GATE_IN1','ACCENT_IN1','SLIDE_IN1'],['VCF_IN1','VCF_OUT1',None,'VCA_OUT1']]
+
 panel=[]
 for row,refs in enumerate(grid):
-    y=(H-7*19.05)/2+row*19.05
+    y=(H-(len(grid)-1)*GRID_PITCH)/2+row*GRID_PITCH
     for col,ref in enumerate(refs):
         x=12.7+col*25.4
         if ref:
             # Pot library origin is terminal 1; shaft center is (2.5,-7.5).
             # Banana origin is the clearance opening, not the wire pad. Rotate
             # the bottom row to keep its solder terminal inside the board.
-            angle=180 if row==7 and 'Cinch_108_0903' in plan[ref]['footprint'] else 0
+            angle=180 if row==len(grid)-1 and 'Cinch_108_0903' in plan[ref]['footprint'] else 0
+            if ref=='ACCENT_IN1':angle=180  # wire pad above the rear Teensy
+            if ref=='VCA_OUT1':angle=90  # wire pad beside, clear of USB access
             fix(ref,x-2.5 if ref.startswith('VR') else x,y+7.5 if ref.startswith('VR') else y,angle=angle,role='panel')
             if 'Cinch_108_0903' in plan[ref]['footprint']:
-                fps[ref].Reference().SetPosition(v(OX+x,OY+y+(-10 if row==7 else 10)))
+                fps[ref].Reference().SetPosition(v(OX+x,OY+y+(-10 if row==len(grid)-1 else 10)))
             panel.append({'reference':ref,'column':col+1,'row':row+1,'x_mm':x,'y_mm':y})
         line((OX+x-2,OY+y),(OX+x+2,OY+y),k.Dwgs_User,.05)
         line((OX+x,OY+y-2),(OX+x,OY+y+2),k.Dwgs_User,.05)
 # Rear modules are kept clear of front-side bodies/through-hole tails in this
 # conservative first study. Final connector/cable insertion volumes need 3D review.
-fix('U7',86,116,back=True,role='rear Teensy')
-fix('J0',6,114,angle=180,back=True,role='rear power')
+fix('U7',63.5,125.8,angle=90,back=True,role='rear Teensy')
+fps['U7'].Reference().SetPosition(v(OX+63.5,OY+137.2))
+fix('J0',25.4,114,angle=180,back=True,role='rear power')
 # Keep regulator at an edge, with an explicit provisional heatsink reservation.
-fix('U6',50,10,back=True,role='rear regulator')
-reserved=[('U6 heatsink provisional',(39,3,61,19)),('USB access',(81,134,91,144.5))]
+fix('U6',88.9,99,back=True,role='rear regulator')
+reserved=[('U6 heatsink provisional',(78,93,100,104)),('USB access',(82.3,121.8,101,129.8))]
 # Grounded legacy mounting holes remain provisional; do not drill a panel from these.
-for ref,x,y in [('J20',26,6),('J22',5.5,H-6),('J23',W-6,H-6)]:fix(ref,x,y,role='provisional mount')
+for ref,x,y in [('J20',26,23.5),('J22',26,H-6),('J23',5.5,48)]:fix(ref,x,y,role='provisional mount')
 
 # Greedy courtyard packing, biased toward already placed connected devices and
 # sensible broad functional areas. No copper routing or ground fills are added.
@@ -117,7 +122,7 @@ def target(ref):
             pp=next(p for p in fps[parent].Pads() if p.GetNumber()==pin).GetPosition()
             return mm(pp.x)-OX,mm(pp.y)-OY
     if ref in ('FB1','FB2','C32','C33','C34','C35','R70','R71'):return (15,117)
-    if ref in ('C10','C11','C12','C18','C19'):return (60,15)
+    if ref in ('C10','C11','C12','C18','C19'):return (85,98)
     if ref in ('U8','U9') or (ref.startswith('R') and ref[1:].isdigit() and 44<=int(ref[1:])<=64) or (ref.startswith('C') and ref[1:].isdigit() and 20<=int(ref[1:])<=31) or ref.startswith('D'):return (48,110)
     if ref in ('U1','C3','C9','C16','C17'):return (50,30)
     return (32,64)
@@ -147,7 +152,7 @@ for ref in remaining:
         unplaced.append(ref);fix(ref,W+15+(len(unplaced)%5)*18,10+(len(unplaced)//5)*20,role='OFF BOARD: needs space')
 
 text('PLACEMENT STUDY - UNROUTED',W/2,-7,size=1.5)
-text('101.6 x 144.78 mm | 1 inch columns | 0.75 inch rows',W/2,-3,size=1)
+text('101.6 x 144.78 mm | 1 inch x 1 inch panel grid | 6 rows',W/2,-3,size=1)
 text('F = panel-facing; B = Teensy, power and regulator',W/2,H+4,size=1)
 text('NOT FOR FABRICATION: switch wiring, brackets, heatsink and standoff TBD',W/2,H+7,size=1)
 for name,b in reserved:
@@ -160,10 +165,38 @@ refs=list(boxes)
 for i,a in enumerate(refs):
     for b in refs[i+1:]:
         if overlap(boxes[a],boxes[b],0):collisions.append([a,b])
-report={'stage':'unrouted placement study','board_mm':[W,H], 'panel':panel,
+report={'stage':'unrouted placement study','board_mm':[W,H], 'grid_pitch_mm':[GRID_PITCH,GRID_PITCH], 'grid_rows':len(grid), 'grid_columns':len(grid[0]), 'panel':panel,
         'footprints':len(fps),'unplaced':unplaced,'courtyard_box_overlaps':collisions,
         'outside_outline':[r for r,b in boxes.items() if not inside(b)],
         'placement':{ref:{'x_mm':p[0],'y_mm':p[1],'rotation':p[2],'side':p[3],'role':roles[ref]} for ref,p in sorted(placed.items())},
         'limits':['Courtyard packing is not routing or assembly validation.','Control wiring and mechanical mounting are provisional.','No tracks, vias, copper zones or manufacturing outputs.']}
 (ROOT/'validation/placement.json').write_text(json.dumps(report,indent=2)+'\n')
+# Panel-center drawing for grid review, deliberately not a drilling template.
+labels={'VR1':'Decay','VR2':'Volume','VR3':'Resonance 1','VR4':'Accent',
+        'VR5':'Cutoff','VR6':'Env mod','VR7':'Tune','VR8':'Resonance 2',
+        'S3':'Accent CV / Full','S4':'Decay CV / Full',
+        'CV_IN1':'Pitch CV','GATE_IN1':'Gate','ACCENT_IN1':'Accent gate','SLIDE_IN1':'Slide',
+        'ENVMOD_CV1':'Env CV','CUTOFF_CV1':'Cutoff CV','ACCENT_CV1':'Accent CV','DECAY_CV1':'Decay CV',
+        'VCF_IN1':'VCF in','VCF_OUT1':'VCF out','VCA_OUT1':'VCA out'}
+svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1140" viewBox="-8 -14 {W+16} {H+30}">',
+     '<rect x="-8" y="-14" width="100%" height="100%" fill="#f9fafb"/>',
+     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white" stroke="#334155" stroke-width=".3"/>',
+     f'<text x="{W/2}" y="-7" text-anchor="middle" font-family="sans-serif" font-size="3.2">4 columns × 6 rows · 1 inch square grid</text>']
+for col in range(4):
+    x=12.7+col*25.4
+    svg.append(f'<path d="M{x},0 V{H}" stroke="#cbd5e1" stroke-width=".15" stroke-dasharray="1 1"/>')
+for row in range(6):
+    y=(H-5*25.4)/2+row*25.4
+    svg.append(f'<path d="M0,{y} H{W}" stroke="#cbd5e1" stroke-width=".15" stroke-dasharray="1 1"/>')
+for item in panel:
+    ref=item['reference'];x=item['x_mm'];y=item['y_mm']
+    color='#2563eb' if ref.startswith('VR') else '#059669' if ref.startswith('S') and ref in ('S1','S2','S3','S4') else '#b45309'
+    svg.extend([f'<circle cx="{x}" cy="{y}" r="3" fill="white" stroke="{color}" stroke-width=".4"/>',
+                f'<path d="M{x-1},{y} H{x+1} M{x},{y-1} V{y+1}" stroke="{color}" stroke-width=".2"/>',
+                f'<text x="{x}" y="{y-5}" text-anchor="middle" font-family="sans-serif" font-size="2">{escape(labels.get(ref,ref))}</text>',
+                f'<text x="{x}" y="{y+6}" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">{ref}</text>'])
+svg.extend([f'<text x="{W/2}" y="{H+6}" text-anchor="middle" font-family="sans-serif" font-size="2.2">25.4 mm center spacing horizontally and vertically</text>',
+            f'<text x="{W/2}" y="{H+11}" text-anchor="middle" font-family="sans-serif" font-size="1.9">Control centers only — not a panel drilling template</text>','</svg>'])
+(ROOT/'preview').mkdir(exist_ok=True)
+(ROOT/'preview/panel-grid.svg').write_text('\n'.join(svg)+'\n')
 print(json.dumps({key:report[key] for key in ['footprints','unplaced','courtyard_box_overlaps','outside_outline']},indent=2))

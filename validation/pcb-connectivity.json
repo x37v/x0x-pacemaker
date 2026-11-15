@@ -3,6 +3,11 @@
   "components": 133,
   "pads_checked": 387,
   "banana_clearance_cutouts": 11,
+  "panel_centers_checked": 23,
+  "panel_grid_mm": [
+    25.4,
+    25.4
+  ],
   "schematic_paths_unique": true,
   "unrouted": true,
   "errors": []

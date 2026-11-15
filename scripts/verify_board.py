@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independently compare every PCB pad with the exported schematic netlist."""
 import json
+import math
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
@@ -17,12 +18,26 @@ for net in schematic.findall('nets/net'):
 actual={}; refs=set();errors=[];paths=[]; banana_cutouts=0
 bananas={c.get('ref') for c in schematic.findall('components/comp') if c.find('libsource').get('part')=='Banana'}
 panel={p['reference']:p for p in json.loads((root/'validation/placement.json').read_text())['panel']}
+if len(panel)!=23 or len({(p['row'],p['column']) for p in panel.values()})!=23:
+    errors.append('Expected 23 distinct panel positions')
+for ref,p in panel.items():
+    if not (1<=p['row']<=6 and 1<=p['column']<=4):errors.append('Panel position outside 4x6 grid '+ref)
+    if abs(p['x_mm']-(12.7+(p['column']-1)*25.4))>1e-5 or abs(p['y_mm']-(8.89+(p['row']-1)*25.4))>1e-5:
+        errors.append('Panel position is not on the one-inch square grid '+ref)
 for fp in children(board,'footprint'):
     props={value(p[1]):value(p[2]) for p in children(fp,'property')}
     ref=props['Reference'];refs.add(ref)
     paths.append(value(child(fp,'path')[1]))
     side=value(child(fp,'layer')[1])
     if side!=('B.Cu' if ref in ('U7','J0','U6') else 'F.Cu'):errors.append('Wrong board side '+ref)
+    if ref in panel:
+        at=child(fp,'at');x,y=map(float,at[1:3])
+        if ref.startswith('VR'):
+            angle=math.radians(float(at[3]) if len(at)>3 else 0)
+            x+=2.5*math.cos(angle)-7.5*math.sin(angle)
+            y-=2.5*math.sin(angle)+7.5*math.cos(angle)
+        if abs(x-50-panel[ref]['x_mm'])>1e-5 or abs(y-40-panel[ref]['y_mm'])>1e-5:
+            errors.append('Panel control center is off grid '+ref)
     if ref in bananas:
         edges=[e for e in children(fp,'fp_arc')+children(fp,'fp_line')
                if value(child(e,'layer')[1])=='Edge.Cuts']
@@ -50,5 +65,6 @@ collect(board)
 if len(uuids)!=len(set(uuids)):errors.append('Duplicate board UUIDs')
 report={'status':'FAIL' if errors else 'PASS','components':len(refs),'pads_checked':len(expected),
         'banana_clearance_cutouts':banana_cutouts,
+        'panel_centers_checked':len(panel),'panel_grid_mm':[25.4,25.4],
         'schematic_paths_unique':len(paths)==len(set(paths)),'unrouted':True,'errors':errors}
 print(json.dumps(report,indent=2));sys.exit(bool(errors))

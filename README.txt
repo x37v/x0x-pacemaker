@@ -142,15 +142,13 @@ Mechanical layout brief and placement assumptions:
   Mount Teensy as an assembled module on through-hole headers/sockets.
   Allow for the larger footprints during the panel/PCB placement study.
   Input clamps D5..D12 now use leaded BAT41 (DO-35, cathode band = pin 1).
-- New panel, with columns on 1 inch (25.4 mm) centers. Prefer eight
-  control positions vertically; exact vertical pitch is still to be set.
-  The placement study uses 0.75 inch (19.05 mm) vertical spacing;
-  this pitch and the proposed four-column width need panel review.
-- Current inventory is eight pots, eleven bananas and four switches:
-  23 panel positions. Three columns of eight provide 24 positions;
-  four columns of six also provide 24. Four columns of eight would allow
-  more board area while retaining the preferred vertical grid.
-  Panel width, edge margins and exact control footprints remain open.
+- New panel, with four columns and six rows on a 1 inch by 1 inch
+  (25.4 x 25.4 mm) center grid. This applies to pot shafts, toggle centers
+  and banana body openings; support components occupy the spaces between.
+  The 23 controls occupy 23 of the 24 positions. The vacant bottom-row,
+  third-column position leaves room for the Teensy on the rear.
+  Centers are 12.7 mm from the board's left edge and 8.89 mm from the top
+  for column 1 / row 1. Panel margin and drilling details remain to be set.
   Preferred control families: Prism Random Voltage Generator BOM at
   https://www.mouser.com/en/Tools/Project/Share?AccessId=92d6719f9b
 - Target board height is approximately 5.7 inches (144.8 mm).
@@ -217,8 +215,9 @@ Build status and limits:
   Verify a sample connector at the chosen panel/PCB standoff; this opening
   clears the body section, not the larger front flange or retaining nut.
   Copper must respect the internal Edge.Cuts clearance. Courtyards on both
-  faces reserve the opening and wire connection. Bottom-row wire pads face
-  inward. The schematic still has only one electrical terminal per banana.
+  faces reserve the opening and wire connection. Wire-pad orientation is
+  chosen to keep the terminals and rear USB cable path clear. Most bottom
+  terminals face inward; VCA out points right and accent gate points up. The schematic still has only one electrical terminal per banana.
   J0 uses a draft MTA-156 footprint: verify the connector drawing before fab.
   J20/J22/J23 mounting holes and the U6 heatsink envelope remain provisional.
   Suggested packages: MCP6004-I/P PDIP-14; SN74AHCT125N PDIP-14;
@@ -238,15 +237,18 @@ Placement study:
   The first conservative three-column packing pass (76.2 x 144.78 mm)
   left four capacitors outside the outline; see validation/three-column-fit.json.
   This is evidence of a cramped first pass, not proof that three columns
-  are impossible. The current review draft uses four columns while keeping
-  eight rows: 101.6 x 144.78 mm board, with 25.4 x 19.05 mm panel grid.
+  are impossible. That was an earlier eight-row study. The current draft
+  uses four columns and six rows on a 101.6 x 144.78 mm board, with a
+  25.4 x 25.4 mm panel grid.
   All 133 footprints fit, with no courtyard bounding-box overlaps or
   components outside the outline. Rear Teensy, MTA and regulator areas
   are conservatively reserved against front-side component bodies.
-  USB cable access is reserved at the bottom edge. Heatsink volume is a
+  Teensy is horizontal on the rear near the vacant bottom-row position;
+  USB cable access is reserved toward the right edge. Heatsink volume is a
   provisional reservation, not a selected or thermally validated part.
   The panel-facing view is preview/pcb-front.svg; a native KiCad 3D preview
-  showing the actual cutouts is preview/pcb-front-3d.png. The rear view is
+  showing the actual cutouts is preview/pcb-front-3d.png. The panel-center
+  diagram is preview/panel-grid.svg. The rear view is
   preview/pcb-rear.svg. validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
   No tracks, vias or copper zones are present. A continuous ground plane
@@ -254,6 +256,16 @@ Placement study:
   Still needed: panel/standoff/bracket dimensions, final switch contact
   mapping, MTA drawing check, heatsink selection, local ADC/PWM route
   optimization and silkscreen cleanup. Do not manufacture this draft.
+
+Daughterboard option:
+  Prefer keeping Teensy on the main board. The six-row placement fits all
+  133 components with Teensy on the rear, so no daughterboard or ribbon
+  connector has been added. Routing and final assembly may still affect
+  the fit. A remote controller board remains an accepted fallback if needed.
+  If used, move the ADC input conditioning with Teensy, provide local power
+  bypassing and multiple ground returns, and plan the cable pinout to limit
+  coupling between PWM and CV. It adds connector/cable clearance and wiring
+  work; it is not automatically quieter than the present arrangement.
 
 Validation:
   KiCad 10.0.8 opens and exports all three sheets. ERC: zero errors/warnings.
@@ -267,7 +279,8 @@ Validation:
   See validation/connectivity.json and validation/erc.rpt.
   Footprint pad coverage/polarity checks pass for all 133 components.
   All 11 banana openings are closed internal outlines with offset wire pads;
-  their centers are checked against the panel grid.
+  all 23 pot, switch and banana centers are checked against the six-row,
+  one-inch square panel grid.
   PCB-to-netlist checks cover 387 pads; native schematic parity is clean.
   See validation/pcb-connectivity.json and validation/pcb-drc.json.
   PCB DRC still reports unrouted connections and silkscreen issues;
@@ -324,3 +337,6 @@ Design sources:
 
   Banana connector manufacturer drawing:
   https://www.cinch.com/media/drawings/products/rf-microwave/accessories/banana-and-tip-connectors/dr-ccs-john-108-0903-001.pdf
+
+  Mixed-signal grounding and inter-board return-path guidance:
+  https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf
