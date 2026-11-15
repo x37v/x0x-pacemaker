@@ -6,13 +6,13 @@
   },
   "ACCENT_CV1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "ACCENT_IN1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "C3": {
     "value": ".1uF",
@@ -91,13 +91,13 @@
   },
   "CUTOFF_CV1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "CV_IN1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "DECAY1": {
     "value": "Header 1x3",
@@ -106,8 +106,8 @@
   },
   "DECAY_CV1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "ENVMOD1": {
     "value": "Header 1x3",
@@ -116,13 +116,13 @@
   },
   "ENVMOD_CV1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "GATE_IN1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "J1": {
     "value": "Header 1x6",
@@ -311,8 +311,8 @@
   },
   "SLIDE_IN1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "TUNE1": {
     "value": "Header 1x3",
@@ -341,18 +341,18 @@
   },
   "VCA_OUT1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "VCF_IN1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "VCF_OUT1": {
     "value": "4mm banana",
-    "footprint": "pacemaker:Panel_Wire_Pin",
-    "status": "wire-pin termination; confirm pin diameter"
+    "footprint": "pacemaker:Cinch_108_0903_Panel_Clearance",
+    "status": "Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit"
   },
   "VOL1": {
     "value": "Header 1x3",

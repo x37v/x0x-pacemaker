@@ -205,7 +205,20 @@ Build status and limits:
   S1/S2 require three-position switching; MN24 is the related family
   candidate. Their center-state/contact mapping remains to be verified.
   Switch footprints reserve body space and provide wire holes, not lug pads.
-  Panel bananas connect by wire to single plated pin holes, not PCB sockets.
+  Panel bananas use Cinch/Johnson 108-0903-001 (other colors in the same
+  family share the mechanical arrangement). Each of the 11 footprints has
+  an unplated routed opening centered on the panel grid, plus a separate
+  plated wire-pin pad 7 mm from the center (1 mm drill, 2.4 mm pad).
+  The connector is secured to the panel; the PCB does not support it.
+  Cinch's panel opening is 8.33 mm diameter and 6.35 mm across flats.
+  The PCB opening is intentionally larger: 8.8 mm tall, 6.8 mm across the
+  vertical flats, matching the general Prism arrangement. This allowance
+  is a design choice, not a manufacturer-specified PCB footprint.
+  Verify a sample connector at the chosen panel/PCB standoff; this opening
+  clears the body section, not the larger front flange or retaining nut.
+  Copper must respect the internal Edge.Cuts clearance. Courtyards on both
+  faces reserve the opening and wire connection. Bottom-row wire pads face
+  inward. The schematic still has only one electrical terminal per banana.
   J0 uses a draft MTA-156 footprint: verify the connector drawing before fab.
   J20/J22/J23 mounting holes and the U6 heatsink envelope remain provisional.
   Suggested packages: MCP6004-I/P PDIP-14; SN74AHCT125N PDIP-14;
@@ -232,7 +245,8 @@ Placement study:
   are conservatively reserved against front-side component bodies.
   USB cable access is reserved at the bottom edge. Heatsink volume is a
   provisional reservation, not a selected or thermally validated part.
-  The panel-facing view is preview/pcb-front.svg; rear view is
+  The panel-facing view is preview/pcb-front.svg; a native KiCad 3D preview
+  showing the actual cutouts is preview/pcb-front-3d.png. The rear view is
   preview/pcb-rear.svg. validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
   No tracks, vias or copper zones are present. A continuous ground plane
@@ -252,6 +266,8 @@ Validation:
   external accent/decay socket in both stable positions.
   See validation/connectivity.json and validation/erc.rpt.
   Footprint pad coverage/polarity checks pass for all 133 components.
+  All 11 banana openings are closed internal outlines with offset wire pads;
+  their centers are checked against the panel grid.
   PCB-to-netlist checks cover 387 pads; native schematic parity is clean.
   See validation/pcb-connectivity.json and validation/pcb-drc.json.
   PCB DRC still reports unrouted connections and silkscreen issues;
@@ -305,3 +321,6 @@ Design sources:
   Control family drawings:
   https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheets/P09x.pdf
   https://www.nkkswitches.com/pdf/MN_ToggleSections_DP.pdf
+
+  Banana connector manufacturer drawing:
+  https://www.cinch.com/media/drawings/products/rf-microwave/accessories/banana-and-tip-connectors/dr-ccs-john-108-0903-001.pdf

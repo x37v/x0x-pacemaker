@@ -173,8 +173,8 @@
   "outside_outline": [],
   "placement": {
     "ACCENT1": {
-      "x_mm": 48.26,
-      "y_mm": 46.99,
+      "x_mm": 34.29,
+      "y_mm": 54.61,
       "rotation": 90,
       "side": "F",
       "role": "support"
@@ -208,37 +208,37 @@
       "role": "support"
     },
     "C12": {
-      "x_mm": 49.53,
+      "x_mm": 50.8,
       "y_mm": 39.37,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "C14": {
-      "x_mm": 38.1,
+      "x_mm": 29.21,
       "y_mm": 59.69,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C15": {
-      "x_mm": 46.99,
-      "y_mm": 50.8,
-      "rotation": 0,
+      "x_mm": 52.07,
+      "y_mm": 53.34,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C16": {
       "x_mm": 29.21,
-      "y_mm": 21.59,
+      "y_mm": 26.67,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C17": {
       "x_mm": 72.39,
-      "y_mm": 44.45,
-      "rotation": 90,
+      "y_mm": 33.02,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -257,71 +257,71 @@
       "role": "support"
     },
     "C20": {
-      "x_mm": 39.37,
-      "y_mm": 134.62,
+      "x_mm": 44.45,
+      "y_mm": 142.24,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C21": {
-      "x_mm": 62.230000000000004,
-      "y_mm": 97.79,
-      "rotation": 90,
+      "x_mm": 76.2,
+      "y_mm": 78.74,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "C22": {
-      "x_mm": 66.04,
-      "y_mm": 96.52,
+      "x_mm": 99.06,
+      "y_mm": 105.41,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C23": {
-      "x_mm": 52.07,
-      "y_mm": 88.9,
-      "rotation": 0,
-      "side": "F",
-      "role": "support"
-    },
-    "C24": {
-      "x_mm": 21.59,
-      "y_mm": 110.49,
+      "x_mm": 99.06,
+      "y_mm": 113.03,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
-    "C25": {
-      "x_mm": 43.18,
-      "y_mm": 138.43,
+    "C24": {
+      "x_mm": 26.67,
+      "y_mm": 139.7,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
+    "C25": {
+      "x_mm": 20.32,
+      "y_mm": 135.89000000000001,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
     "C26": {
-      "x_mm": 25.4,
-      "y_mm": 99.06,
+      "x_mm": 19.05,
+      "y_mm": 139.7,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "C27": {
-      "x_mm": 67.31,
-      "y_mm": 137.16,
-      "rotation": 0,
+      "x_mm": 99.06,
+      "y_mm": 97.79,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C28": {
-      "x_mm": 46.99,
-      "y_mm": 118.11,
+      "x_mm": 71.12,
+      "y_mm": 119.38,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C29": {
-      "x_mm": 73.66,
-      "y_mm": 109.22,
+      "x_mm": 55.88,
+      "y_mm": 106.68,
       "rotation": 90,
       "side": "F",
       "role": "support"
@@ -355,9 +355,9 @@
       "role": "support"
     },
     "C33": {
-      "x_mm": 16.51,
-      "y_mm": 101.6,
-      "rotation": 0,
+      "x_mm": 27.94,
+      "y_mm": 107.95,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
@@ -376,23 +376,23 @@
       "role": "support"
     },
     "C5": {
-      "x_mm": 10.16,
-      "y_mm": 72.39,
+      "x_mm": 5.08,
+      "y_mm": 57.15,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "C6": {
-      "x_mm": 7.62,
-      "y_mm": 66.04,
-      "rotation": 90,
+      "x_mm": 69.85,
+      "y_mm": 77.47,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "C7": {
-      "x_mm": 5.08,
-      "y_mm": 59.69,
-      "rotation": 90,
+      "x_mm": 72.39,
+      "y_mm": 48.26,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -404,9 +404,9 @@
       "role": "support"
     },
     "CUTOFF1": {
-      "x_mm": 22.86,
-      "y_mm": 25.4,
-      "rotation": 90,
+      "x_mm": 48.26,
+      "y_mm": 45.72,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -425,58 +425,58 @@
       "role": "panel"
     },
     "D10": {
-      "x_mm": 35.56,
-      "y_mm": 124.46000000000001,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "D11": {
-      "x_mm": 43.18,
-      "y_mm": 133.35,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "D12": {
-      "x_mm": 31.75,
-      "y_mm": 128.27,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "D5": {
-      "x_mm": 50.8,
-      "y_mm": 138.43,
-      "rotation": 0,
-      "side": "F",
-      "role": "support"
-    },
-    "D6": {
-      "x_mm": 35.56,
-      "y_mm": 134.62,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "D7": {
-      "x_mm": 50.8,
-      "y_mm": 142.24,
-      "rotation": 0,
-      "side": "F",
-      "role": "support"
-    },
-    "D8": {
-      "x_mm": 74.93,
+      "x_mm": 87.63,
       "y_mm": 95.25,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
-    "D9": {
-      "x_mm": 31.75,
-      "y_mm": 138.43,
+    "D11": {
+      "x_mm": 49.53,
+      "y_mm": 137.16,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "D12": {
+      "x_mm": 49.53,
+      "y_mm": 140.97,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "D5": {
+      "x_mm": 29.21,
+      "y_mm": 128.27,
       "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
+    "D6": {
+      "x_mm": 24.13,
+      "y_mm": 132.08,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "D7": {
+      "x_mm": 69.85,
+      "y_mm": 142.24,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
+    "D8": {
+      "x_mm": 87.63,
+      "y_mm": 91.44,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "D9": {
+      "x_mm": 24.13,
+      "y_mm": 135.89000000000001,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -495,7 +495,7 @@
       "role": "panel"
     },
     "ENVMOD1": {
-      "x_mm": 10.16,
+      "x_mm": 12.7,
       "y_mm": 54.61,
       "rotation": 90,
       "side": "F",
@@ -516,9 +516,9 @@
       "role": "support"
     },
     "FB2": {
-      "x_mm": 15.24,
-      "y_mm": 110.49,
-      "rotation": 90,
+      "x_mm": 19.05,
+      "y_mm": 107.95,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -531,28 +531,28 @@
     },
     "J0": {
       "x_mm": 6,
-      "y_mm": 109,
+      "y_mm": 114,
       "rotation": 180,
       "side": "B",
       "role": "rear power"
     },
     "J1": {
-      "x_mm": 22.86,
-      "y_mm": 57.15,
+      "x_mm": 25.4,
+      "y_mm": 46.99,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "J2": {
-      "x_mm": 38.1,
-      "y_mm": 67.31,
-      "rotation": 90,
+      "x_mm": 27.94,
+      "y_mm": 82.55,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "J20": {
-      "x_mm": 5.5,
-      "y_mm": 13,
+      "x_mm": 26,
+      "y_mm": 6,
       "rotation": 0,
       "side": "F",
       "role": "provisional mount"
@@ -572,29 +572,29 @@
       "role": "provisional mount"
     },
     "J3": {
-      "x_mm": 36.83,
-      "y_mm": 91.44,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "J6": {
-      "x_mm": 15.24,
-      "y_mm": 67.31,
+      "x_mm": 22.86,
+      "y_mm": 82.55,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
+    "J6": {
+      "x_mm": 69.85,
+      "y_mm": 64.77,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
     "J7": {
-      "x_mm": 34.29,
+      "x_mm": 24.13,
       "y_mm": 16.51,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "J8": {
-      "x_mm": 22.86,
-      "y_mm": 87.63,
+      "x_mm": 3.81,
+      "y_mm": 95.25,
       "rotation": 90,
       "side": "F",
       "role": "support"
@@ -607,324 +607,324 @@
       "role": "support"
     },
     "R20": {
-      "x_mm": 29.21,
-      "y_mm": 53.34,
-      "rotation": 90,
+      "x_mm": 55.88,
+      "y_mm": 54.61,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R21": {
-      "x_mm": 25.4,
-      "y_mm": 53.34,
+      "x_mm": 29.21,
+      "y_mm": 52.07,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R22": {
-      "x_mm": 38.1,
-      "y_mm": 71.12,
-      "rotation": 0,
+      "x_mm": 21.59,
+      "y_mm": 59.69,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R23": {
-      "x_mm": 19.05,
-      "y_mm": 64.77,
-      "rotation": 90,
+      "x_mm": 46.99,
+      "y_mm": 76.2,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R24": {
       "x_mm": 46.99,
-      "y_mm": 74.93,
+      "y_mm": 80.01,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R25": {
-      "x_mm": 50.8,
-      "y_mm": 71.12,
-      "rotation": 0,
+      "x_mm": 55.88,
+      "y_mm": 68.58,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R26": {
-      "x_mm": 54.61,
-      "y_mm": 67.31,
+      "x_mm": 36.83,
+      "y_mm": 36.83,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R27": {
       "x_mm": 46.99,
-      "y_mm": 78.74,
+      "y_mm": 83.82000000000001,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R28": {
-      "x_mm": 21.59,
-      "y_mm": 52.07,
+      "x_mm": 25.4,
+      "y_mm": 43.18,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R29": {
       "x_mm": 29.21,
-      "y_mm": 40.64,
+      "y_mm": 39.37,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R30": {
-      "x_mm": 35.56,
-      "y_mm": 36.83,
-      "rotation": 0,
+      "x_mm": 21.59,
+      "y_mm": 46.99,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R31": {
-      "x_mm": 22.86,
-      "y_mm": 83.82000000000001,
+      "x_mm": 6.35,
+      "y_mm": 71.12,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R32": {
-      "x_mm": 29.21,
-      "y_mm": 86.36,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R33": {
-      "x_mm": 46.99,
-      "y_mm": 82.55,
-      "rotation": 0,
-      "side": "F",
-      "role": "support"
-    },
-    "R34": {
-      "x_mm": 25.4,
-      "y_mm": 40.64,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R43": {
-      "x_mm": 22.86,
+      "x_mm": 33.02,
       "y_mm": 91.44,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
-    "R44": {
+    "R33": {
       "x_mm": 46.99,
-      "y_mm": 109.22,
+      "y_mm": 87.63,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "R34": {
+      "x_mm": 21.59,
+      "y_mm": 34.29,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
+    "R43": {
+      "x_mm": 2.54,
+      "y_mm": 72.39,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
+    "R44": {
+      "x_mm": 48.26,
+      "y_mm": 106.68,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R45": {
-      "x_mm": 50.8,
+      "x_mm": 52.07,
       "y_mm": 106.68,
-      "rotation": 0,
+      "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R46": {
-      "x_mm": 43.18,
+      "x_mm": 44.45,
       "y_mm": 110.49,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R47": {
-      "x_mm": 67.31,
-      "y_mm": 109.22,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R48": {
-      "x_mm": 50.8,
-      "y_mm": 102.87,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R49": {
-      "x_mm": 54.61,
-      "y_mm": 102.87,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R50": {
-      "x_mm": 58.42,
-      "y_mm": 102.87,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R51": {
-      "x_mm": 62.230000000000004,
-      "y_mm": 120.65,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R52": {
-      "x_mm": 46.99,
-      "y_mm": 96.52,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R53": {
-      "x_mm": 39.37,
-      "y_mm": 114.3,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R54": {
-      "x_mm": 43.18,
+      "x_mm": 44.45,
       "y_mm": 123.19,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
-    "R55": {
-      "x_mm": 71.12,
-      "y_mm": 101.6,
+    "R48": {
+      "x_mm": 49.53,
+      "y_mm": 92.71000000000001,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "R49": {
+      "x_mm": 62.230000000000004,
+      "y_mm": 93.98,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "R50": {
+      "x_mm": 69.85,
+      "y_mm": 107.95,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
-    "R56": {
-      "x_mm": 35.56,
-      "y_mm": 114.3,
+    "R51": {
+      "x_mm": 40.64,
+      "y_mm": 121.92,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
-    "R57": {
-      "x_mm": 31.75,
-      "y_mm": 113.03,
+    "R52": {
+      "x_mm": 69.85,
+      "y_mm": 90.17,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "R53": {
+      "x_mm": 73.66,
+      "y_mm": 107.95,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
-    "R58": {
-      "x_mm": 52.07,
+    "R54": {
+      "x_mm": 45.72,
       "y_mm": 129.54,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
-    "R59": {
-      "x_mm": 62.230000000000004,
-      "y_mm": 133.35,
+    "R55": {
+      "x_mm": 36.83,
+      "y_mm": 121.92,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
+    "R56": {
+      "x_mm": 74.93,
+      "y_mm": 93.98,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
+    "R57": {
+      "x_mm": 69.85,
+      "y_mm": 86.36,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
+    "R58": {
+      "x_mm": 71.12,
+      "y_mm": 132.08,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
+    "R59": {
+      "x_mm": 31.75,
+      "y_mm": 110.49,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
     "R60": {
-      "x_mm": 46.99,
-      "y_mm": 130.81,
+      "x_mm": 33.02,
+      "y_mm": 123.19,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R61": {
-      "x_mm": 39.37,
-      "y_mm": 127.0,
-      "rotation": 90,
-      "side": "F",
-      "role": "support"
-    },
-    "R62": {
       "x_mm": 33.02,
-      "y_mm": 96.52,
+      "y_mm": 127.0,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
+    "R62": {
+      "x_mm": 24.13,
+      "y_mm": 101.6,
+      "rotation": 90,
+      "side": "F",
+      "role": "support"
+    },
     "R63": {
-      "x_mm": 69.85,
-      "y_mm": 88.9,
+      "x_mm": 20.32,
+      "y_mm": 101.6,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R64": {
-      "x_mm": 49.53,
-      "y_mm": 134.62,
+      "x_mm": 46.99,
+      "y_mm": 133.35,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R65": {
-      "x_mm": 20.32,
-      "y_mm": 95.25,
+      "x_mm": 6.35,
+      "y_mm": 91.44,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R66": {
-      "x_mm": 63.5,
-      "y_mm": 72.39,
+      "x_mm": 69.85,
+      "y_mm": 82.55,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "R67": {
-      "x_mm": 21.59,
-      "y_mm": 39.37,
+      "x_mm": 25.4,
+      "y_mm": 30.48,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R68": {
-      "x_mm": 60.96,
-      "y_mm": 58.42,
-      "rotation": 0,
-      "side": "F",
-      "role": "support"
-    },
-    "R69": {
-      "x_mm": 67.31,
+      "x_mm": 69.85,
       "y_mm": 68.58,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
+    "R69": {
+      "x_mm": 69.85,
+      "y_mm": 72.39,
+      "rotation": 0,
+      "side": "F",
+      "role": "support"
+    },
     "R70": {
-      "x_mm": 25.4,
-      "y_mm": 113.03,
+      "x_mm": 6.35,
+      "y_mm": 109.22,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "R71": {
-      "x_mm": 8.89,
-      "y_mm": 104.14,
+      "x_mm": 2.54,
+      "y_mm": 109.22,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "RES1": {
-      "x_mm": 60.96,
-      "y_mm": 54.61,
+      "x_mm": 31.75,
+      "y_mm": 16.51,
       "rotation": 90,
       "side": "F",
       "role": "support"
     },
     "RES2": {
-      "x_mm": 67.31,
-      "y_mm": 62.230000000000004,
-      "rotation": 90,
+      "x_mm": 69.85,
+      "y_mm": 54.61,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -978,16 +978,16 @@
       "role": "support"
     },
     "U4": {
-      "x_mm": 26.67,
-      "y_mm": 57.15,
+      "x_mm": 21.59,
+      "y_mm": 63.5,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "U5": {
-      "x_mm": 41.910000000000004,
-      "y_mm": 62.230000000000004,
-      "rotation": 90,
+      "x_mm": 44.45,
+      "y_mm": 57.15,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },
@@ -1006,15 +1006,15 @@
       "role": "rear Teensy"
     },
     "U8": {
-      "x_mm": 50.8,
-      "y_mm": 110.49,
+      "x_mm": 59.69,
+      "y_mm": 111.76,
       "rotation": 0,
       "side": "F",
       "role": "support"
     },
     "U9": {
-      "x_mm": 66.04,
-      "y_mm": 113.03,
+      "x_mm": 48.26,
+      "y_mm": 110.49,
       "rotation": 0,
       "side": "F",
       "role": "support"
@@ -1022,7 +1022,7 @@
     "VCA_OUT1": {
       "x_mm": 63.5,
       "y_mm": 139.065,
-      "rotation": 0,
+      "rotation": 180,
       "side": "F",
       "role": "panel"
     },
@@ -1036,14 +1036,14 @@
     "VCF_OUT1": {
       "x_mm": 38.099999999999994,
       "y_mm": 139.065,
-      "rotation": 0,
+      "rotation": 180,
       "side": "F",
       "role": "panel"
     },
     "VOL1": {
-      "x_mm": 72.39,
-      "y_mm": 54.61,
-      "rotation": 90,
+      "x_mm": 77.47,
+      "y_mm": 53.34,
+      "rotation": 0,
       "side": "F",
       "role": "support"
     },

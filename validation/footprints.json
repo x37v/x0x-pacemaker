@@ -2,6 +2,7 @@
   "status": "PASS",
   "components": 133,
   "electrical_pads": 387,
+  "banana_clearance_cutouts": 11,
   "limits": "Pad coverage and explicit polarity checks; provisional mechanical parts still need manufacturer drawing verification.",
   "errors": []
 }

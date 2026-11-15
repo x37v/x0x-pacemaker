@@ -2,6 +2,7 @@
   "status": "PASS",
   "components": 133,
   "pads_checked": 387,
+  "banana_clearance_cutouts": 11,
   "schematic_paths_unique": true,
   "unrouted": true,
   "errors": []

@@ -14,13 +14,23 @@ for net in schematic.findall('nets/net'):
     name=net.get('name')
     if name.startswith('unconnected-'):name=name.replace('/','{slash}')
     for p in net.findall('node'):expected[(p.get('ref'),p.get('pin'))]=name
-actual={}; refs=set();errors=[];paths=[]
+actual={}; refs=set();errors=[];paths=[]; banana_cutouts=0
+bananas={c.get('ref') for c in schematic.findall('components/comp') if c.find('libsource').get('part')=='Banana'}
+panel={p['reference']:p for p in json.loads((root/'validation/placement.json').read_text())['panel']}
 for fp in children(board,'footprint'):
     props={value(p[1]):value(p[2]) for p in children(fp,'property')}
     ref=props['Reference'];refs.add(ref)
     paths.append(value(child(fp,'path')[1]))
     side=value(child(fp,'layer')[1])
     if side!=('B.Cu' if ref in ('U7','J0','U6') else 'F.Cu'):errors.append('Wrong board side '+ref)
+    if ref in bananas:
+        edges=[e for e in children(fp,'fp_arc')+children(fp,'fp_line')
+               if value(child(e,'layer')[1])=='Edge.Cuts']
+        if len(edges)!=4:errors.append('Missing banana body clearance '+ref)
+        else:banana_cutouts+=1
+        x,y=map(float,child(fp,'at')[1:3])
+        if abs(x-50-panel[ref]['x_mm'])>1e-5 or abs(y-40-panel[ref]['y_mm'])>1e-5:
+            errors.append('Banana body opening is off the panel grid '+ref)
     for pad in children(fp,'pad'):
         number=value(pad[1]);n=child(pad,'net')
         if number and n:actual[(ref,number)]=value(n[-1])
@@ -39,5 +49,6 @@ def collect(node):
 collect(board)
 if len(uuids)!=len(set(uuids)):errors.append('Duplicate board UUIDs')
 report={'status':'FAIL' if errors else 'PASS','components':len(refs),'pads_checked':len(expected),
+        'banana_clearance_cutouts':banana_cutouts,
         'schematic_paths_unique':len(paths)==len(set(paths)),'unrouted':True,'errors':errors}
 print(json.dumps(report,indent=2));sys.exit(bool(errors))

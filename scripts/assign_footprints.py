@@ -6,6 +6,7 @@ provisional until the preferred manufacturer part numbers are available.
 Legacy Eagle pad identifiers are preserved, never silently renumbered.
 """
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -49,8 +50,23 @@ def pad(num,x,y,drill=1,size=2,shape='circle'):
 def custom(name,body,descr):
     return save(name,parse(f'(footprint {q(name)} (version 20241229) (generator "pcbnew") (layer "F.Cu") (descr {q(descr)}) (attr through_hole) (property "Reference" "REF**" (at 0 -3) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15)))) (property "Value" {q(name)} (at 0 3) (layer "F.Fab") (effects (font (size 1 1) (thickness .15)))) {body})'))
 
-wire=custom('Panel_Wire_Pin',pad('1',0,0,1,2.4)+rect(-1.7,-1.7,1.7,1.7),
-            'Single plated hole for a wire pin to a panel banana; no PCB socket. Verify pin diameter.')
+# The connector is fixed to the PANEL. Its body passes through a nonplated
+# board cutout; only the separate wire pin is electrically attached to the PCB.
+# Cinch specifies a panel opening of 8.33 mm diameter / 6.35 mm across flats.
+# Our 8.8 / 6.8 mm PCB opening deliberately adds clearance. These allowances
+# require a physical fit check at the chosen panel-to-board spacing.
+banana_radius=4.4
+banana_flat=3.4
+banana_y=round(math.sqrt(banana_radius**2-banana_flat**2),6)
+cutout=(
+    f'(fp_arc (start {-banana_flat} {-banana_y}) (mid 0 {-banana_radius}) (end {banana_flat} {-banana_y}) (stroke (width .05) (type solid)) (layer "Edge.Cuts"))'
+    f'(fp_line (start {banana_flat} {-banana_y}) (end {banana_flat} {banana_y}) (stroke (width .05) (type solid)) (layer "Edge.Cuts"))'
+    f'(fp_arc (start {banana_flat} {banana_y}) (mid 0 {banana_radius}) (end {-banana_flat} {banana_y}) (stroke (width .05) (type solid)) (layer "Edge.Cuts"))'
+    f'(fp_line (start {-banana_flat} {banana_y}) (end {-banana_flat} {-banana_y}) (stroke (width .05) (type solid)) (layer "Edge.Cuts"))')
+wire=custom('Cinch_108_0903_Panel_Clearance',
+            cutout+pad('1',0,7,1,2.4,'rect')+rect(-3.9,-4.9,3.9,8.7)+
+            rect(-3.9,-4.9,3.9,8.7,'B.CrtYd'),
+            'Cinch 108-0903-001 PANEL-mounted banana: nonplated routed PCB clearance 8.8 mm high, 6.8 mm across flats. Separate pin 1 wire pad at (0,7), 1 mm drill. Origin is connector center, not solder pad. Panel opening per manufacturer 8.33/6.35 mm; PCB clearance and standoff require fit check. Not a PCB-mounted jack.')
 mta=custom('MTA156_640445_4_DRAFT',
            ''.join(pad(str(i+1),0,i*3.96,1.4,2.8,'rect' if i==0 else 'circle') for i in range(4))+
            rect(-3.81,-1.985,3.81,13.865,'F.Fab')+rect(-4.31,-2.485,4.31,14.365)+
@@ -97,7 +113,7 @@ for c in net.findall('components/comp'):
     mapping={'1':'P$1','2':'P$2','3':'P$3'} if old else None
     status='package assigned; exact BOM dimensions to verify'
     if ref.startswith('VR'):fp=pot;status='TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value'
-    elif part=='Banana':fp=wire;status='wire-pin termination; confirm pin diameter'
+    elif part=='Banana':fp=wire;status='Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit'
     elif ref in ('S1','S2'):fp=dpdt;status='NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending'
     elif ref in ('S3','S4'):fp=spdt;status='NKK MN12SS1W01 solder lug: wired PCB holes, not direct-mount pads; evaluate gold-contact variant for low-level CV'
     elif ref=='J0':fp=mta;status='DRAFT: verify header drawing orientation and hole size'

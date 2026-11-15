@@ -81,19 +81,24 @@ for row,refs in enumerate(grid):
         x=12.7+col*25.4
         if ref:
             # Pot library origin is terminal 1; shaft center is (2.5,-7.5).
-            fix(ref,x-2.5 if ref.startswith('VR') else x,y+7.5 if ref.startswith('VR') else y,role='panel')
+            # Banana origin is the clearance opening, not the wire pad. Rotate
+            # the bottom row to keep its solder terminal inside the board.
+            angle=180 if row==7 and 'Cinch_108_0903' in plan[ref]['footprint'] else 0
+            fix(ref,x-2.5 if ref.startswith('VR') else x,y+7.5 if ref.startswith('VR') else y,angle=angle,role='panel')
+            if 'Cinch_108_0903' in plan[ref]['footprint']:
+                fps[ref].Reference().SetPosition(v(OX+x,OY+y+(-10 if row==7 else 10)))
             panel.append({'reference':ref,'column':col+1,'row':row+1,'x_mm':x,'y_mm':y})
         line((OX+x-2,OY+y),(OX+x+2,OY+y),k.Dwgs_User,.05)
         line((OX+x,OY+y-2),(OX+x,OY+y+2),k.Dwgs_User,.05)
 # Rear modules are kept clear of front-side bodies/through-hole tails in this
 # conservative first study. Final connector/cable insertion volumes need 3D review.
 fix('U7',86,116,back=True,role='rear Teensy')
-fix('J0',6,109,angle=180,back=True,role='rear power')
+fix('J0',6,114,angle=180,back=True,role='rear power')
 # Keep regulator at an edge, with an explicit provisional heatsink reservation.
 fix('U6',50,10,back=True,role='rear regulator')
 reserved=[('U6 heatsink provisional',(39,3,61,19)),('USB access',(81,134,91,144.5))]
 # Grounded legacy mounting holes remain provisional; do not drill a panel from these.
-for ref,x,y in [('J20',5.5,13),('J22',5.5,H-6),('J23',W-6,H-6)]:fix(ref,x,y,role='provisional mount')
+for ref,x,y in [('J20',26,6),('J22',5.5,H-6),('J23',W-6,H-6)]:fix(ref,x,y,role='provisional mount')
 
 # Greedy courtyard packing, biased toward already placed connected devices and
 # sensible broad functional areas. No copper routing or ground fills are added.
