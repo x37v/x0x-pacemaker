@@ -9,6 +9,12 @@
     25.4
   ],
   "schematic_paths_unique": true,
-  "unrouted": true,
+  "unrouted": false,
+  "routing_objects": {
+    "segment": 216,
+    "arc": 0,
+    "via": 0,
+    "zone": 2
+  },
   "errors": []
 }

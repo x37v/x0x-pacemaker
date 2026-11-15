@@ -1,0 +1,25 @@
+{
+  "stage": "incomplete initial routing pass",
+  "copper_layers": 2,
+  "track_segments": 216,
+  "vias": 0,
+  "track_length_mm": 1688.83,
+  "segments_per_layer": {
+    "B.Cu": 171,
+    "F.Cu": 45
+  },
+  "ground_zones": 2,
+  "unconnected_items": 74,
+  "unconnected_ground_items": 0,
+  "drc_violations_by_type": {
+    "silk_overlap": 52,
+    "silk_over_copper": 11
+  },
+  "schematic_parity_issues": 0,
+  "limitations": [
+    "74 signal/power connections remain unrouted.",
+    "PWM/ADC/audio return paths need layout review.",
+    "Silkscreen and mechanical details remain provisional.",
+    "Full autorouter unavailable; prepared routing/pacemaker.dsn for continuation."
+  ]
+}

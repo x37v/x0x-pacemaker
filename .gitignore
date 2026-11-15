@@ -4,3 +4,9 @@
 ~*.lck
 *.bak
 __pycache__/
+
+# Local autorouter executables and transient exchange output
+tools/*
+!tools/.gitkeep
+routing/*.ses
+routing/*.log

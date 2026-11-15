@@ -278,11 +278,48 @@ Placement study:
   preview/pcb-rear.svg, with a 3D view at preview/pcb-rear-3d.png.
   validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
-  No tracks, vias or copper zones are present. A continuous ground plane
-  is intended for the routing phase. No fabrication files have been made.
+  The board now has an initial two-layer routing pass: 216 track segments
+  join 104 signal/power connections. Two filled GND pours connect every
+  ground pad, with thermal reliefs and isolated islands removed. There
+  are no vias yet; through-hole pads connect the layers. Native DRC still
+  reports 74 unconnected signal/power links and 63 silkscreen issues, but
+  no copper clearance, edge clearance or schematic parity violations.
+  This is an incomplete routing draft. No fabrication files have been made.
   Still needed: panel/standoff/bracket dimensions, final switch contact
   mapping, MTA drawing check, heatsink selection, local ADC/PWM route
   optimization and silkscreen cleanup. Do not manufacture this draft.
+
+
+Routing draft and continuation:
+  Placement checkpoint: 33f6a87; project-settings checkpoint: 174d832.
+  Default tracks/clearance: 0.25/0.25 mm; main supply tracks: 0.8 mm;
+  +3V3 tracks: 0.5 mm; proposed vias: 0.8 mm diameter / 0.4 mm drill.
+  Board-edge clearance: 0.5 mm. These are draft rules, not a selected
+  manufacturer's stackup or fabrication approval.
+  Initial paths use KiCad shape collision checks, prefer the rear layer,
+  and preserve all component positions. They are not optimized for noise:
+  review PWM/ADC/audio separation and local return paths before fabrication.
+  GND pours exist on both layers; these are interrupted by routing and
+  cutouts, so neither layer should be treated as an unbroken ground plane.
+  Native DRC confirms all GND pads are connected after the current fill.
+  A complete autorouter is not installed in this session, and shell
+  downloads are unavailable. The remaining routing can use the native
+  macOS Freerouting executable from its official release page:
+  https://github.com/freerouting/freerouting/releases/latest
+  Put the executable in tools/ (local binaries are not committed).
+  Run it locally with the prepared DSN, excluding the Ground net class:
+    tools/freerouting -de routing/pacemaker.dsn -do routing/pacemaker.ses -inc Ground
+  The DSN includes the initial tracks, two copper layers, supply net
+  classes and all 11 banana cutout keepouts. It deliberately omits pours;
+  KiCad refills the ground after session import. Do not manufacture DSN.
+  Using KiCad's bundled Python:
+    scripts/route_board.py import routing/pacemaker.ses
+  Then run native PCB DRC with schematic parity and inspect all remaining
+  connections and copper. A successful router exit does not prove DRC clean.
+  scripts/route_board.py prepare refreshes DSN from the current board and
+  refills ground; refill only updates pours. scripts/route_short_connections.py
+  is for an unrouted board only. build_placement.py now refuses to overwrite
+  tracks/pours unless --replace-routing is explicitly supplied.
 
 Daughterboard option:
   Prefer keeping Teensy on the main board. The six-row placement fits all
@@ -332,7 +369,7 @@ Footprint assignment (after exporting /tmp/pacemaker.net):
 Placement rebuild (OVERWRITES PCB; use only before manual layout edits):
   Run scripts/build_placement.py using KiCad's bundled Python with pcbnew.
   On this Mac: /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
-  Then: python3 scripts/verify_board.py /tmp/pacemaker.net
+  Then: python3 scripts/verify_board.py /tmp/pacemaker.net --routing
 
 scripts/convert_schematic.py recreates the ORIGINAL revision. Do not run
 it on this branch unless intentionally restoring the original circuit.

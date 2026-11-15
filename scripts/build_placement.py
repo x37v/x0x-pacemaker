@@ -6,6 +6,8 @@ Overwrites the PCB. Mechanical assumptions and checks are emitted alongside it.
 This is a placement study, not a fabrication release or routing optimization.
 """
 import json
+import re
+import sys
 import math
 from html import escape
 from pathlib import Path
@@ -13,6 +15,10 @@ import xml.etree.ElementTree as ET
 import pcbnew as k
 
 ROOT=Path(__file__).resolve().parents[1]
+existing=ROOT/'pacemaker.kicad_pcb'
+if existing.exists() and re.search(r'^\t\((segment|arc|via|zone)\b',existing.read_text(),re.M):
+    if '--replace-routing' not in sys.argv:
+        raise SystemExit('Board contains routing/pours. Use --replace-routing only to deliberately discard them.')
 W,H=101.6,144.78
 OX,OY=50,40
 net=ET.parse('/tmp/pacemaker.net').getroot()

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independently compare every PCB pad with the exported schematic netlist."""
 import json
+import argparse
 import math
 from pathlib import Path
 import sys
@@ -8,7 +9,11 @@ import xml.etree.ElementTree as ET
 from kicad_sexp import parse, child, children, value
 
 root=Path(__file__).resolve().parents[1]
-schematic=ET.parse(sys.argv[1]).getroot()
+cli=argparse.ArgumentParser()
+cli.add_argument('netlist')
+cli.add_argument('--routing',action='store_true',help='Allow routing and validate the two GND pours')
+args=cli.parse_args()
+schematic=ET.parse(args.netlist).getroot()
 board=parse((root/'pacemaker.kicad_pcb').read_text())
 expected={}
 for net in schematic.findall('nets/net'):
@@ -54,8 +59,20 @@ if refs!={p.get('ref') for p in schematic.findall('components/comp')}:errors.app
 if len(paths)!=len(set(paths)):errors.append('Duplicate schematic instance paths')
 for pin in set(expected)|set(actual):
     if expected.get(pin)!=actual.get(pin):errors.append({'pad':pin,'expected':expected.get(pin),'actual':actual.get(pin)})
-for typ in ('segment','arc','via','zone'):
-    if children(board,typ):errors.append('Unexpected routing object '+typ)
+routing_counts={typ:len(children(board,typ)) for typ in ('segment','arc','via','zone')}
+if args.routing:
+    zones=children(board,'zone')
+    if len(zones)!=2 or {value(child(z,'layer')[1]) for z in zones}!={'F.Cu','B.Cu'}:
+        errors.append('Expected one ground pour on each copper layer')
+    for z in zones:
+        if value(child(z,'net')[-1])!='GND':errors.append('Unexpected zone net')
+        if not children(z,'filled_polygon'):errors.append('Ground pour is not filled')
+    for typ in ('segment','arc'):
+        if any(value(child(t,'layer')[1]) not in ('F.Cu','B.Cu') for t in children(board,typ)):
+            errors.append('Routing outside the two copper layers')
+else:
+    for typ,count in routing_counts.items():
+        if count:errors.append('Unexpected routing object '+typ)
 uuids=[]
 def collect(node):
     for x in node:
@@ -67,5 +84,5 @@ if len(uuids)!=len(set(uuids)):errors.append('Duplicate board UUIDs')
 report={'status':'FAIL' if errors else 'PASS','components':len(refs),'pads_checked':len(expected),
         'banana_clearance_cutouts':banana_cutouts,
         'panel_centers_checked':len(panel),'panel_grid_mm':[25.4,25.4],
-        'schematic_paths_unique':len(paths)==len(set(paths)),'unrouted':True,'errors':errors}
+        'schematic_paths_unique':len(paths)==len(set(paths)),'unrouted':not args.routing,'routing_objects':routing_counts,'errors':errors}
 print(json.dumps(report,indent=2));sys.exit(bool(errors))
