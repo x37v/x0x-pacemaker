@@ -29,9 +29,8 @@ for fp in children(board,'footprint'):
     ref=props['Reference'];refs.add(ref)
     paths.append(value(child(fp,'path')[1]))
     side=value(child(fp,'layer')[1])
-    if side!=('B.Cu' if ref in ('U7','J0','U6','J1','J2','J3','J6','J7','J8',
-                                     'ACCENT1','CUTOFF1','DECAY1','ENVMOD1','RES1','RES2','TUNE1','VOL1',
-                                     'C5','C6','C7','C10','C11','C12','C30','C34','C35') else 'F.Cu'):errors.append('Wrong board side '+ref)
+    expected_side='F.Cu' if ref in panel or ref in ('J20','J22','J23') else 'B.Cu'
+    if side!=expected_side:errors.append('Wrong board side '+ref)
     if ref in panel:
         at=child(fp,'at');x,y=map(float,at[1:3])
         if ref.startswith('VR'):

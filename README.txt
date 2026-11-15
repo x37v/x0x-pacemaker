@@ -168,10 +168,10 @@ Mechanical layout brief and placement assumptions:
   Preferred control families: Prism Random Voltage Generator BOM at
   https://www.mouser.com/en/Tools/Project/Share?AccessId=92d6719f9b
 - Target board height is approximately 5.7 inches (144.8 mm).
-  Components, pots and switches face the panel; place Teensy, power
-  connector, heatsinked regulator, radial electrolytics and all x0x-heart
-  cable headers on the rear. Radial electrolytics: C5, C6, C7, C10, C11,
-  C12, C30, C34 and C35. Ceramic disc capacitors remain panel-facing.
+  Only pots, switches and banana jack footprints face the panel. All
+  support components mount on the rear: resistors, capacitors, diodes,
+  ICs, ferrite beads, Teensy, power connector, regulator and x0x-heart
+  headers. J20/J22/J23 are mechanical holes, not populated components.
   Rear x0x-heart headers: J1, J2, J3, J6, J7, J8, ACCENT1, CUTOFF1, DECAY1,
   ENVMOD1, RES1, RES2, TUNE1 and VOL1. Check through-hole tails, mating
   cable housings and rear module clearance; verify harness pin 1 from
@@ -263,18 +263,20 @@ Placement study:
   uses four columns and six rows on a 101.6 x 144.78 mm board, with a
   25.4 x 25.4 mm panel grid.
   All 133 footprints fit, with no courtyard bounding-box overlaps or
-  components outside the outline. Rear Teensy, MTA and regulator areas
-  are conservatively reserved against front-side component bodies. All 14
-  x0x-heart headers and all nine radial electrolytics also mount on the
-  rear with front-side tail clearance. Electrolytic polarity follows the
-  mirrored rear footprint markings; electrical pin numbers are unchanged.
+  components outside the outline. All 107 support components mount on
+  the rear; the 23 panel controls and three mechanical hole footprints
+  remain on the front. Packing conservatively keeps rear bodies clear
+  of the panel controls and their through-hole tails. Rear component
+  polarity and pin 1 follow the flipped footprint markings; electrical
+  pin numbers are unchanged.
   Teensy is horizontal on the rear near the vacant bottom-row position;
   USB cable access is reserved toward the right edge. Heatsink volume is a
   provisional reservation, not a selected or thermally validated part.
   The panel-facing view is preview/pcb-front.svg; a native KiCad 3D preview
   showing the actual cutouts is preview/pcb-front-3d.png. The panel-center
   diagram is preview/panel-grid.svg. The rear view is
-  preview/pcb-rear.svg. validation/placement.json contains control centers
+  preview/pcb-rear.svg, with a 3D view at preview/pcb-rear-3d.png.
+  validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
   No tracks, vias or copper zones are present. A continuous ground plane
   is intended for the routing phase. No fabrication files have been made.

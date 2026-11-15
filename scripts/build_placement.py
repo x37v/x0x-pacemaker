@@ -53,6 +53,13 @@ for a,b in [((OX,OY),(OX+W,OY)),((OX+W,OY),(OX+W,OY+H)),((OX+W,OY+H),(OX,OY+H)),
 def text(s,x,y,layer=k.Dwgs_User,size=1):
     t=k.PCB_TEXT(board);t.SetText(s);t.SetPosition(v(OX+x,OY+y));t.SetLayer(layer);t.SetTextSize(v(size,size));t.SetTextThickness(k.FromMM(.15));board.Add(t)
 
+GRID_PITCH=25.4
+grid=[['VR5','VR3','VR8','VR2'],['VR6','VR1','VR4','VR7'],
+      ['CUTOFF_CV1','ENVMOD_CV1','ACCENT_CV1','DECAY_CV1'],['S1','S2','S3','S4'],
+      ['CV_IN1','GATE_IN1','ACCENT_IN1','SLIDE_IN1'],['VCF_IN1','VCF_OUT1',None,'VCA_OUT1']]
+
+PANEL_REFS={ref for row in grid for ref in row if ref}
+MOUNT_REFS={'J20','J22','J23'}  # Mechanical holes, not populated parts.
 HEART_HEADERS={'J1','J2','J3','J6','J7','J8',
                'ACCENT1','CUTOFF1','DECAY1','ENVMOD1','RES1','RES2','TUNE1','VOL1'}
 RADIAL_CAPS={ref for ref,item in plan.items() if ':CP_Radial_' in item['footprint']}
@@ -62,26 +69,22 @@ def bbox(fp):
     bb=fp.GetCourtyard(fp.GetLayer()).BBox()
     return (mm(bb.GetX())-OX,mm(bb.GetY())-OY,mm(bb.GetRight())-OX,mm(bb.GetBottom())-OY)
 def move(ref,x,y,angle=0,back=False):
-    back=back or ref in HEART_HEADERS or ref in RADIAL_CAPS
+    back=back or ref not in PANEL_REFS | MOUNT_REFS
     fp=fps[ref]
     if back and fp.GetLayer()!=k.B_Cu:fp.Flip(v(0,0),k.FLIP_DIRECTION_LEFT_RIGHT)
     fp.SetOrientationDegrees(angle);fp.SetPosition(v(OX+x,OY+y))
     return bbox(fp)
 def fix(ref,x,y,angle=0,back=False,role='support'):
-    back=back or ref in HEART_HEADERS or ref in RADIAL_CAPS
+    back=back or ref not in PANEL_REFS | MOUNT_REFS
     if ref in HEART_HEADERS and role=='support':role='rear x0x-heart header'
     if ref in RADIAL_CAPS and role=='support':role='rear radial electrolytic'
+    if back and role=='support':role='rear support'
     bb=move(ref,x,y,angle,back);placed[ref]=(x,y,angle,'B' if back else 'F');boxes[ref]=bb;roles[ref]=role
     fps[ref].Reference().SetPosition(v(OX+(bb[0]+bb[2])/2,OY+bb[1]-.65))
     fps[ref].Reference().SetTextAngle(k.EDA_ANGLE(0,k.DEGREES_T))
     return bb
 def overlap(a,b,gap=.25):return a[0]<b[2]+gap and a[2]>b[0]-gap and a[1]<b[3]+gap and a[3]>b[1]-gap
 def inside(a):return a[0]>=.7 and a[1]>=.7 and a[2]<=W-.7 and a[3]<=H-.7
-
-GRID_PITCH=25.4
-grid=[['VR5','VR3','VR8','VR2'],['VR6','VR1','VR4','VR7'],
-      ['CUTOFF_CV1','ENVMOD_CV1','ACCENT_CV1','DECAY_CV1'],['S1','S2','S3','S4'],
-      ['CV_IN1','GATE_IN1','ACCENT_IN1','SLIDE_IN1'],['VCF_IN1','VCF_OUT1',None,'VCA_OUT1']]
 
 labels={'VR1':'Decay','VR2':'Volume','VR3':'Resonance','VR4':'Accent',
         'VR5':'Cutoff','VR6':'Env mod','VR7':'Tune','VR8':'Res>Acc',
@@ -169,7 +172,7 @@ for ref in remaining:
 
 text('PLACEMENT STUDY - UNROUTED',W/2,-7,size=1.5)
 text('101.6 x 144.78 mm | 1 inch x 1 inch panel grid | 6 rows',W/2,-3,size=1)
-text('F = panel-facing; B = headers, radial electrolytics, Teensy and power',W/2,H+4,size=1)
+text('F = pots, switches and jacks; B = all support components',W/2,H+4,size=1)
 text('NOT FOR FABRICATION: switch wiring, brackets, heatsink and standoff TBD',W/2,H+7,size=1)
 for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)
