@@ -80,7 +80,7 @@ labels={'VR1':'Decay','VR2':'Volume','VR3':'Resonance','VR4':'Accent',
         'VR5':'Cutoff','VR6':'Env mod','VR7':'Tune','VR8':'Res>Acc',
         'S1':'Waveform','S2':'VCF source',
         'S3':'Accent CV / Full','S4':'Decay CV / Full',
-        'CV_IN1':'Pitch CV','GATE_IN1':'Gate','ACCENT_IN1':'Accent gate','SLIDE_IN1':'Slide',
+        'CV_IN1':'V/Oct','GATE_IN1':'Gate','ACCENT_IN1':'Accent','SLIDE_IN1':'Slide',
         'ENVMOD_CV1':'Env CV','CUTOFF_CV1':'Cutoff CV','ACCENT_CV1':'Accent CV','DECAY_CV1':'Decay CV',
         'VCF_IN1':'VCF in','VCF_OUT1':'VCF out','VCA_OUT1':'VCA out'}
 

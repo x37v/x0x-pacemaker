@@ -41192,7 +41192,7 @@
 			)
 		)
 	)
-	(gr_text "Pitch CV"
+	(gr_text "V/Oct"
 		(at 62.7 145.49 0)
 		(layer "Dwgs.User")
 		(uuid "4c0d2a42-d327-4090-8456-ae37a22b6869")
@@ -41357,7 +41357,7 @@
 			)
 		)
 	)
-	(gr_text "Accent gate"
+	(gr_text "Accent"
 		(at 113.5 145.49 0)
 		(layer "Dwgs.User")
 		(uuid "0cf4774e-2935-442a-93e1-f11833c64831")

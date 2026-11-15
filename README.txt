@@ -154,7 +154,7 @@ Mechanical layout brief and placement assumptions:
     Row 2: Env mod | Decay | Accent | Tune
     Row 3: Cutoff CV | Env CV | Accent CV | Decay CV
     Row 4: Waveform | VCF source | Accent CV / Full | Decay CV / Full
-    Row 5: Pitch CV | Gate | Accent gate | Slide
+    Row 5: V/Oct | Gate | Accent | Slide
     Row 6: VCF in | VCF out | vacant | VCA out
   S1 (Waveform) selects saw, both waveforms, or square. S2 (VCF source)
   selects the internal oscillator, both sources, or external VCF input.

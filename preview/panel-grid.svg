@@ -78,7 +78,7 @@
 <text x="88.89999999999999" y="91.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">S4</text>
 <circle cx="12.7" cy="110.49" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M11.7,110.49 H13.7 M12.7,109.49 V111.49" stroke="#b45309" stroke-width=".2"/>
-<text x="12.7" y="105.49" text-anchor="middle" font-family="sans-serif" font-size="2">Pitch CV</text>
+<text x="12.7" y="105.49" text-anchor="middle" font-family="sans-serif" font-size="2">V/Oct</text>
 <text x="12.7" y="116.49" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">CV_IN1</text>
 <circle cx="38.099999999999994" cy="110.49" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M37.099999999999994,110.49 H39.099999999999994 M38.099999999999994,109.49 V111.49" stroke="#b45309" stroke-width=".2"/>
@@ -86,7 +86,7 @@
 <text x="38.099999999999994" y="116.49" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">GATE_IN1</text>
 <circle cx="63.5" cy="110.49" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M62.5,110.49 H64.5 M63.5,109.49 V111.49" stroke="#b45309" stroke-width=".2"/>
-<text x="63.5" y="105.49" text-anchor="middle" font-family="sans-serif" font-size="2">Accent gate</text>
+<text x="63.5" y="105.49" text-anchor="middle" font-family="sans-serif" font-size="2">Accent</text>
 <text x="63.5" y="116.49" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">ACCENT_IN1</text>
 <circle cx="88.89999999999999" cy="110.49" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M87.89999999999999,110.49 H89.89999999999999 M88.89999999999999,109.49 V111.49" stroke="#b45309" stroke-width=".2"/>
