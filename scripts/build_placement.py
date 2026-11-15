@@ -72,9 +72,17 @@ def overlap(a,b,gap=.25):return a[0]<b[2]+gap and a[2]>b[0]-gap and a[1]<b[3]+ga
 def inside(a):return a[0]>=.7 and a[1]>=.7 and a[2]<=W-.7 and a[3]<=H-.7
 
 GRID_PITCH=25.4
-grid=[['VR1','VR5','VR3','VR7'],['VR6','VR4','VR8','VR2'],
-      ['ENVMOD_CV1','CUTOFF_CV1','ACCENT_CV1','DECAY_CV1'],['S1','S2','S3','S4'],
+grid=[['VR5','VR3','VR8','VR2'],['VR6','VR1','VR4','VR7'],
+      ['CUTOFF_CV1','ENVMOD_CV1','ACCENT_CV1','DECAY_CV1'],['S1','S2','S3','S4'],
       ['CV_IN1','GATE_IN1','ACCENT_IN1','SLIDE_IN1'],['VCF_IN1','VCF_OUT1',None,'VCA_OUT1']]
+
+labels={'VR1':'Decay','VR2':'Volume','VR3':'Resonance','VR4':'Accent',
+        'VR5':'Cutoff','VR6':'Env mod','VR7':'Tune','VR8':'Res>Acc',
+        'S1':'Waveform','S2':'VCF source',
+        'S3':'Accent CV / Full','S4':'Decay CV / Full',
+        'CV_IN1':'Pitch CV','GATE_IN1':'Gate','ACCENT_IN1':'Accent gate','SLIDE_IN1':'Slide',
+        'ENVMOD_CV1':'Env CV','CUTOFF_CV1':'Cutoff CV','ACCENT_CV1':'Accent CV','DECAY_CV1':'Decay CV',
+        'VCF_IN1':'VCF in','VCF_OUT1':'VCF out','VCA_OUT1':'VCA out'}
 
 panel=[]
 for row,refs in enumerate(grid):
@@ -91,6 +99,7 @@ for row,refs in enumerate(grid):
             fix(ref,x-2.5 if ref.startswith('VR') else x,y+7.5 if ref.startswith('VR') else y,angle=angle,role='panel')
             if 'Cinch_108_0903' in plan[ref]['footprint']:
                 fps[ref].Reference().SetPosition(v(OX+x,OY+y+(-10 if row==len(grid)-1 else 10)))
+            text(labels[ref],x,y-5,size=1)
             panel.append({'reference':ref,'column':col+1,'row':row+1,'x_mm':x,'y_mm':y})
         line((OX+x-2,OY+y),(OX+x+2,OY+y),k.Dwgs_User,.05)
         line((OX+x,OY+y-2),(OX+x,OY+y+2),k.Dwgs_User,.05)
@@ -172,12 +181,6 @@ report={'stage':'unrouted placement study','board_mm':[W,H], 'grid_pitch_mm':[GR
         'limits':['Courtyard packing is not routing or assembly validation.','Control wiring and mechanical mounting are provisional.','No tracks, vias, copper zones or manufacturing outputs.']}
 (ROOT/'validation/placement.json').write_text(json.dumps(report,indent=2)+'\n')
 # Panel-center drawing for grid review, deliberately not a drilling template.
-labels={'VR1':'Decay','VR2':'Volume','VR3':'Resonance 1','VR4':'Accent',
-        'VR5':'Cutoff','VR6':'Env mod','VR7':'Tune','VR8':'Resonance 2',
-        'S3':'Accent CV / Full','S4':'Decay CV / Full',
-        'CV_IN1':'Pitch CV','GATE_IN1':'Gate','ACCENT_IN1':'Accent gate','SLIDE_IN1':'Slide',
-        'ENVMOD_CV1':'Env CV','CUTOFF_CV1':'Cutoff CV','ACCENT_CV1':'Accent CV','DECAY_CV1':'Decay CV',
-        'VCF_IN1':'VCF in','VCF_OUT1':'VCF out','VCA_OUT1':'VCA out'}
 svg=[f'<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1140" viewBox="-8 -14 {W+16} {H+30}">',
      '<rect x="-8" y="-14" width="100%" height="100%" fill="#f9fafb"/>',
      f'<rect x="0" y="0" width="{W}" height="{H}" fill="white" stroke="#334155" stroke-width=".3"/>',

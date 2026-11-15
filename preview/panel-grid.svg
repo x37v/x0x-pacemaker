@@ -14,44 +14,44 @@
 <path d="M0,135.89 H101.6" stroke="#cbd5e1" stroke-width=".15" stroke-dasharray="1 1"/>
 <circle cx="12.7" cy="8.89" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M11.7,8.89 H13.7 M12.7,7.890000000000001 V9.89" stroke="#2563eb" stroke-width=".2"/>
-<text x="12.7" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Decay</text>
-<text x="12.7" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR1</text>
+<text x="12.7" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Cutoff</text>
+<text x="12.7" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR5</text>
 <circle cx="38.099999999999994" cy="8.89" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M37.099999999999994,8.89 H39.099999999999994 M38.099999999999994,7.890000000000001 V9.89" stroke="#2563eb" stroke-width=".2"/>
-<text x="38.099999999999994" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Cutoff</text>
-<text x="38.099999999999994" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR5</text>
+<text x="38.099999999999994" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Resonance</text>
+<text x="38.099999999999994" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR3</text>
 <circle cx="63.5" cy="8.89" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M62.5,8.89 H64.5 M63.5,7.890000000000001 V9.89" stroke="#2563eb" stroke-width=".2"/>
-<text x="63.5" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Resonance 1</text>
-<text x="63.5" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR3</text>
+<text x="63.5" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Res&gt;Acc</text>
+<text x="63.5" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR8</text>
 <circle cx="88.89999999999999" cy="8.89" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M87.89999999999999,8.89 H89.89999999999999 M88.89999999999999,7.890000000000001 V9.89" stroke="#2563eb" stroke-width=".2"/>
-<text x="88.89999999999999" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Tune</text>
-<text x="88.89999999999999" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR7</text>
+<text x="88.89999999999999" y="3.8900000000000006" text-anchor="middle" font-family="sans-serif" font-size="2">Volume</text>
+<text x="88.89999999999999" y="14.89" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR2</text>
 <circle cx="12.7" cy="34.29" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M11.7,34.29 H13.7 M12.7,33.29 V35.29" stroke="#2563eb" stroke-width=".2"/>
 <text x="12.7" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Env mod</text>
 <text x="12.7" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR6</text>
 <circle cx="38.099999999999994" cy="34.29" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M37.099999999999994,34.29 H39.099999999999994 M38.099999999999994,33.29 V35.29" stroke="#2563eb" stroke-width=".2"/>
-<text x="38.099999999999994" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Accent</text>
-<text x="38.099999999999994" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR4</text>
+<text x="38.099999999999994" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Decay</text>
+<text x="38.099999999999994" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR1</text>
 <circle cx="63.5" cy="34.29" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M62.5,34.29 H64.5 M63.5,33.29 V35.29" stroke="#2563eb" stroke-width=".2"/>
-<text x="63.5" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Resonance 2</text>
-<text x="63.5" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR8</text>
+<text x="63.5" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Accent</text>
+<text x="63.5" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR4</text>
 <circle cx="88.89999999999999" cy="34.29" r="3" fill="white" stroke="#2563eb" stroke-width=".4"/>
 <path d="M87.89999999999999,34.29 H89.89999999999999 M88.89999999999999,33.29 V35.29" stroke="#2563eb" stroke-width=".2"/>
-<text x="88.89999999999999" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Volume</text>
-<text x="88.89999999999999" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR2</text>
+<text x="88.89999999999999" y="29.29" text-anchor="middle" font-family="sans-serif" font-size="2">Tune</text>
+<text x="88.89999999999999" y="40.29" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">VR7</text>
 <circle cx="12.7" cy="59.69" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M11.7,59.69 H13.7 M12.7,58.69 V60.69" stroke="#b45309" stroke-width=".2"/>
-<text x="12.7" y="54.69" text-anchor="middle" font-family="sans-serif" font-size="2">Env CV</text>
-<text x="12.7" y="65.69" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">ENVMOD_CV1</text>
+<text x="12.7" y="54.69" text-anchor="middle" font-family="sans-serif" font-size="2">Cutoff CV</text>
+<text x="12.7" y="65.69" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">CUTOFF_CV1</text>
 <circle cx="38.099999999999994" cy="59.69" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M37.099999999999994,59.69 H39.099999999999994 M38.099999999999994,58.69 V60.69" stroke="#b45309" stroke-width=".2"/>
-<text x="38.099999999999994" y="54.69" text-anchor="middle" font-family="sans-serif" font-size="2">Cutoff CV</text>
-<text x="38.099999999999994" y="65.69" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">CUTOFF_CV1</text>
+<text x="38.099999999999994" y="54.69" text-anchor="middle" font-family="sans-serif" font-size="2">Env CV</text>
+<text x="38.099999999999994" y="65.69" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">ENVMOD_CV1</text>
 <circle cx="63.5" cy="59.69" r="3" fill="white" stroke="#b45309" stroke-width=".4"/>
 <path d="M62.5,59.69 H64.5 M63.5,58.69 V60.69" stroke="#b45309" stroke-width=".2"/>
 <text x="63.5" y="54.69" text-anchor="middle" font-family="sans-serif" font-size="2">Accent CV</text>
@@ -62,11 +62,11 @@
 <text x="88.89999999999999" y="65.69" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">DECAY_CV1</text>
 <circle cx="12.7" cy="85.08999999999999" r="3" fill="white" stroke="#059669" stroke-width=".4"/>
 <path d="M11.7,85.08999999999999 H13.7 M12.7,84.08999999999999 V86.08999999999999" stroke="#059669" stroke-width=".2"/>
-<text x="12.7" y="80.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="2">S1</text>
+<text x="12.7" y="80.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="2">Waveform</text>
 <text x="12.7" y="91.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">S1</text>
 <circle cx="38.099999999999994" cy="85.08999999999999" r="3" fill="white" stroke="#059669" stroke-width=".4"/>
 <path d="M37.099999999999994,85.08999999999999 H39.099999999999994 M38.099999999999994,84.08999999999999 V86.08999999999999" stroke="#059669" stroke-width=".2"/>
-<text x="38.099999999999994" y="80.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="2">S2</text>
+<text x="38.099999999999994" y="80.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="2">VCF source</text>
 <text x="38.099999999999994" y="91.08999999999999" text-anchor="middle" font-family="sans-serif" font-size="1.7" fill="#475569">S2</text>
 <circle cx="63.5" cy="85.08999999999999" r="3" fill="white" stroke="#059669" stroke-width=".4"/>
 <path d="M62.5,85.08999999999999 H64.5 M63.5,84.08999999999999 V86.08999999999999" stroke="#059669" stroke-width=".2"/>

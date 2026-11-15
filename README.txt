@@ -149,6 +149,22 @@ Mechanical layout brief and placement assumptions:
   third-column position leaves room for the Teensy on the rear.
   Centers are 12.7 mm from the board's left edge and 8.89 mm from the top
   for column 1 / row 1. Panel margin and drilling details remain to be set.
+  Front-view control order, left to right:
+    Row 1: Cutoff | Resonance | Res>Acc | Volume
+    Row 2: Env mod | Decay | Accent | Tune
+    Row 3: Cutoff CV | Env CV | Accent CV | Decay CV
+    Row 4: Waveform | VCF source | Accent CV / Full | Decay CV / Full
+    Row 5: Pitch CV | Gate | Accent gate | Slide
+    Row 6: VCF in | VCF out | vacant | VCA out
+  S1 (Waveform) selects saw, both waveforms, or square. S2 (VCF source)
+  selects the internal oscillator, both sources, or external VCF input.
+  These describe the intended modes; physical toggle direction still
+  requires the final switch contact/wiring check.
+  VR3 (RES1) is Resonance, controlling filter feedback. VR8 (RES2) is
+  Res>Acc, controlling how much accent affects cutoff (see section 3
+  of the x0x-heart manual). Original Pacemaker pot wiring is retained:
+  https://www.openmusiclabs.com/wiki/x0x-heart/attachments/x0xheartmanual.pdf
+  Functional labels also appear on the PCB's Dwgs.User layer.
   Preferred control families: Prism Random Voltage Generator BOM at
   https://www.mouser.com/en/Tools/Project/Share?AccessId=92d6719f9b
 - Target board height is approximately 5.7 inches (144.8 mm).
