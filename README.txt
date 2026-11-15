@@ -135,6 +135,34 @@ Firmware requirements (firmware is not included in this schematic revision):
   mode, or 0 V in CV mode with no patch. The switches are entirely analog;
   firmware reads the selected input normally. Pitch is not sampled or generated.
 
+Mechanical layout brief (pending PCB implementation):
+- Through-hole components are preferred. Use axial resistors and diodes,
+  leaded capacitors and ferrite beads, DIP ICs (with socket clearance),
+  and through-hole connectors where suitable parts are available.
+  Mount Teensy as an assembled module on through-hole headers/sockets.
+  Allow for the larger footprints during the panel/PCB placement study.
+  The current BAS70H input clamps are surface-mount: a suitable leaded
+  replacement still needs selection and electrical/pin-map verification.
+- New panel, with columns on 1 inch (25.4 mm) centers. Prefer eight
+  control positions vertically; exact vertical pitch is still to be set.
+  Six rows remain an option if placement requires it.
+- Current inventory is eight pots, eleven bananas and four switches:
+  23 panel positions. Three columns of eight provide 24 positions;
+  four columns of six also provide 24. Four columns of eight would allow
+  more board area while retaining the preferred vertical grid.
+  Panel width, edge margins and exact control footprints remain open.
+- Target board height is approximately 5.7 inches (144.8 mm).
+  Components, pots and switches face the panel; plan Teensy and power
+  connector on the rear. Check through-hole tails and rear module clearance.
+- Cabinet depth is generous. Mount x0x-heart perpendicular to the panel
+  using the owner's bracket attached through pots or banana sockets.
+  Bracket dimensions and mounting clearances are needed before final layout.
+- Replace J0 with a four-position MTA-156 power connector. In the supplied
+  reference image, the triangle-marked end is positive, followed by 0 V,
+  0 V and negative. Verify pad numbering and viewing side against the
+  selected header drawing. The current schematic still has the original
+  ten-pin header; this mechanical brief does not change its pinout.
+
 Noise and layout:
 - Keep a continuous ground reference; place digital supply/return loops
   locally so PWM and Teensy currents do not share narrow audio/CV traces.
@@ -146,6 +174,19 @@ Noise and layout:
 - Linear U6 removes an added switching converter, but Teensy itself still
   has digital switching activity and an onboard switching core supply.
   Confirm audio noise and PWM feedthrough with the actual layout and load.
+- Agreed input filtering, not yet added to the schematic: series ferrite beads
+  on positive and negative supplies near the MTA input, with local bulk
+  and ceramic capacitors on the circuit side. Connect both 0 V contacts
+  directly to the continuous ground plane; no bead in the ground path.
+  Prefer leaded power ferrite beads. Consider a separate filtered +5 V
+  branch feeding Teensy VIN to reduce
+  conducted digital noise on shared supplies. Keep regulator-required
+  bypass capacitors at the regulator, ahead of any downstream branch bead.
+  Select beads by impedance versus frequency under actual DC load, low
+  DC resistance and adequate current capacity. Check filter resonance
+  and damping with the selected capacitors; reserve a bypass option for
+  prototype comparisons. Beads primarily address high-frequency noise,
+  not hum or a guaranteed reduction of the proposed 100 kHz PWM carrier.
 
 Build status and limits:
   Native schematic only: the PCB is empty and footprint assignments are
@@ -191,6 +232,8 @@ it on this branch unless intentionally restoring the original circuit.
 On this Mac, kicad-cli is /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli.
 
 Design sources:
+  Ferrite filtering, DC bias and resonance/damping considerations:
+  https://www.analog.com/en/resources/analog-dialogue/articles/ferrite-beads-demystified.html
   Original circuit, assembly/calibration notes, attribution:
   https://www.openmusiclabs.com/wiki/EuroAdapter/
   https://www.openmusiclabs.com/wiki/x0x-heart/attachments/x0xheartmanual.pdf
