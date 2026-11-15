@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source": "reference/pacemaker-eagle6.sch",
+  "source_sha256": "f23c72e49723034e0bf4e0cd9d2961d92a499aa178c383d493e4bb7efd7a444b",
+  "components": 109,
+  "connected_nets": 87,
+  "connected_component_pins": 337,
+  "intentionally_unconnected_pins": 7,
+  "errors": []
+}

@@ -1,64 +1,151 @@
-x0x-heart pacemaker — KiCad schematic
+x0x-heart pacemaker — Teensy 4.0 revision
 
-Open pacemaker.kicad_pro in KiCad, then open pacemaker.kicad_sch.
-The schematic contains editable symbols, wires and junctions on one A3 sheet.
-pacemaker.pdf is a printable preview.
+Open pacemaker.kicad_pro in KiCad, then pacemaker.kicad_sch.
+Enter the "Teensy CV controller" sheet for the new ADC/PWM circuit.
+pacemaker.pdf contains both printable A3 sheets. All symbols are editable
+and embedded; pacemaker.kicad_sym supplies the same project-local symbols.
 
-The original circuit is by guest / Open Music Labs, dated 2014-02-24.
-Project and original design files:
-https://www.openmusiclabs.com/wiki/EuroAdapter/
-Requested schematic image:
-https://www.openmusiclabs.com/wiki/EuroAdapter/attachments/pacemaker_sch.png
+Git history:
+  main         Original verified redraw, commit 6665b8e.
+  teensy-4.0   This redesign, based on that baseline.
+No remote repository has been configured.
 
-This conversion used the user-supplied pacemaker.sch (Eagle 4.11 binary),
-archived unchanged as reference/pacemaker-eagle4.sch. The decoded Eagle XML
-is reference/pacemaker-eagle6.sch. It includes the original symbol graphics,
-component values, pad mappings, net membership and placements.
+What changed:
+- Replaced U2/LM339, U3/LM555 and their CV conversion network with U7/Teensy
+  4.0, four buffered ADC inputs, and four 5 V hardware-PWM output channels.
+- Removed 37 obsolete parts and added 46 parts; 118 physical components total.
+- Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAS70H
+  clamps limit excursions; MCP6004 buffers drive the Teensy's internal ADC.
+  Each input has a 1 nF filter (~2.65 kHz) and a 100 ohm / 1 nF ADC network.
+- 74AHCT125 converts the four 3.3 V PWM signals to 5 V. The x0x-heart's
+  downstream digital switching inputs still require PWM; no DAC is needed.
+- Pitch CV remains an exclusive direct connection from CV_IN1 to J1 pin 5.
+  The original audio stages, pots, switches, gate/slide/accent logic, and
+  jack normalization are preserved.
+- Supply labels are +V_IN / -V_IN: use either +/-12 V or +/-15 V DC.
+  The same BOM serves both. C10/C12 are specified as 100 uF / 35 V.
+- U6 remains a LINEAR L7805CV regulator for the noise-sensitive design.
+  Input/output ceramic bypass capacitors were added. Fit a heatsink.
 
-The binary-to-XML step used Eagle Exhumer's GPL-3.0 eagle_bin.py:
-https://github.com/z2labs/eagle-exhumer/blob/main/plugins/eagle_bin.py
-It decoded all 2,819 records without reported warnings or dropped records.
-The decoder is not required to open this project or rebuild from the XML.
+Supply and range:
+  J0 pins 1/2 = -V_IN; 3..8 = GND; 9/10 = +V_IN.
+  Changing between +/-12 V and +/-15 V does not change the intended CV
+  range, logic levels, analog gains or frequency responses. It changes
+  TL072 clipping headroom and regulator dissipation. There is no range switch.
+  These are bipolar supplies with a common 0 V; do not connect 24/30 V
+  across a rail and GND.
 
-The KiCad schematic embeds its symbols. pacemaker.kicad_sym and sym-lib-table
-also provide a project-local library for editing and placing symbols.
+  Budget about 150–200 mA at +5 V for the Teensy, x0x-heart and logic;
+  this is a planning estimate, not a measured maximum. No USB-host devices
+  or extra loads are included. At 200 mA, U6 dissipates about 2 W from
+  +15 V or 1.4 W from +12 V, plus quiescent loss. A <=20 C/W heatsink is
+  a starting point at 50 C ambient and this load, assuming about 1 C/W
+  mounting interface and 5 C/W junction-to-case. Verify temperature in the
+  actual enclosure, with supply tolerance and measured worst-case current.
 
-Conversion details:
-- All 109 physical components, their values and original package pin names
-  are preserved. Original package names are stored in Eagle_Package fields.
-- The original layout and symbol drawings are retained, with repositioned
-  text for readability. Multi-unit components use KiCad unit letters;
-  for example, the main VR6 pot symbol is displayed as VR6A.
-- KiCad requires numbered references. The 17 names without a numeric suffix
-  gained a trailing 1 (ENVMOD_CV -> ENVMOD_CV1, TUNE -> TUNE1, etc.).
-  Every component retains its original name in the Eagle_Reference field.
-- Supply net names PE, V+ and V- become GND, +12V and -12V. They connect
-  through native power symbols. Anonymous nets use KiCad-generated names.
-- Seven unused pins are explicitly marked no-connect.
-- Electrical pin types were corrected for the LM339, 555, logic gates,
-  7805, switches and jacks. Three PWR_FLAG symbols describe external power
-  arriving through J0. These changes do not change circuit connections.
+  Cut the Teensy VUSB-to-VIN link before connecting USB and external power
+  together. Supply U7 VIN from the regulated +5 V rail. USB is then for
+  data/programming; the assembly requires its external bipolar supply.
+  Do not feed +/-12 V or +/-15 V into the Teensy, logic or ADC pins.
 
-Validation with KiCad CLI 10.0.8:
-- 109 component identities and all specified values match the Eagle XML.
-- All 87 connected nets and 337 connected component pins match exactly.
-- All seven intentionally unconnected component pins match.
-- ERC: zero errors and zero warnings.
-See validation/connectivity.json and validation/erc.rpt.
-The binary decoding could not be independently cross-checked against an
-Eagle-generated XML export or a board file; neither was supplied.
+Pin map (GPIO numbers used by firmware):
+  Function    ADC pin       PWM pin     Destination after 5 V buffer
+  Env mod     14 / A0       2           J3 pin 3
+  Cutoff      15 / A1       3           J3 pin 2
+  Accent      16 / A2       4           U5 pin 4
+  Decay       17 / A3       5           U5 pin 2
 
-This is a schematic conversion. PCB layout and KiCad footprint assignments
-are not included. Assign footprints and check package pin numbering before
-using Update PCB from Schematic; some original pad names use Eagle's P$ form.
+  U7 symbol PIN NUMBERS are physical header positions, not GPIO IDs:
+  with USB at top, left side top-to-bottom is 1..14, right side
+  bottom-to-top is 15..28. GPIO 14/15/16/17 are pads 16/17/18/19;
+  GPIO 2/3/4/5 are pads 4/5/6/7; VIN=28, 3V3=26, GND=1 and 27.
+  Underside pads are unused and not modeled. A future footprint must
+  match this numbering explicitly; do not assume another Teensy footprint
+  uses it. The mapping follows PJRC's Teensy 4.0 reference card.
 
-Rebuild (overwrites the schematic, symbol library and library table):
-  python3 scripts/convert_schematic.py
+Firmware requirements (firmware is not included in this schematic revision):
+- Read A0..A3 at a fixed, suitably fast control rate; 8 kHz/channel is a
+  starting point. Select ADC acquisition/averaging for settling and noise.
+- Start with 100 kHz hardware PWM, using analogWriteFrequency on GPIO
+  2, 3, 4 and 5. Pins 2/3 share a timer frequency, but have independent
+  duties. The other two outputs use different timer submodules. Arrange
+  synchronized carriers if beating or coupling is measurable.
+- Start with 10-bit PWM resolution; a higher requested resolution does
+  not necessarily increase the timer's physical resolution at 100 kHz.
+- Map the original documented 0.5..4.5 V CV window to 0..100% duty,
+  clipping outside it; ADC-pin equivalents are nominally 0.3..2.7 V.
+  Increasing input means increasing HIGH duty before U5 logic. This is
+  an endpoint target, not an exact reproduction of the 555's curved ramp.
+  Measure ADC reference and calibrate offsets/gain on each assembled board.
+- Use constant LOW/HIGH at endpoints to avoid narrow unwanted PWM pulses.
+  Initialize all four outputs and handle reset/recovery deliberately.
+  Pulldowns hold raw PWM LOW during reset; this does not mute the retained
+  audio path or override the downstream accent/decay logic.
+- Unpatched env/cutoff inputs read 0 V, accent/decay read regulated +5 V.
+  Pitch CV is not sampled or generated by the Teensy.
 
-Check an edited schematic without rebuilding it:
+Noise and layout:
+- Keep a continuous ground reference; place digital supply/return loops
+  locally so PWM and Teensy currents do not share narrow audio/CV traces.
+  Do not route PWM across an ADC node or beside pitch/audio signals.
+- Place C28 at U8 and C29 at U9 supply pins; C30 at Teensy VIN and C31
+  near its 3V3 connection. Place the ADC RC networks near their ADC pins.
+- Keep the four 5 V PWM routes short; R60..R63 damp edges at the drivers.
+  Use ground returns alongside any PWM wiring to the x0x-heart.
+- Linear U6 removes an added switching converter, but Teensy itself still
+  has digital switching activity and an onboard switching core supply.
+  Confirm audio noise and PWM feedthrough with the actual layout and load.
+
+Build status and limits:
+  Native schematic only: the PCB is empty and footprint assignments are
+  still pending. Original pads retain Eagle P$ names; these also need
+  checking against physical footprints before board layout.
+  Suggested packages: MCP6004-I/P PDIP-14; SN74AHCT125N PDIP-14;
+  L7805CV TO-220; BAS70H SOD123F (1=K, 2=A). Do not substitute a plain
+  BAS70 SOT23 without changing its pad map. Match capacitor voltage ratings.
+  Firmware, PCB layout and hardware validation remain to be done.
+
+  The four ADC input networks limit current for accidental +/-15 V input
+  excursions while powered; this is not an ESD or hot-plug qualification.
+  R64 loads 3V3 to absorb small clamp currents and reduce phantom powering.
+  On a prototype, check all four CV inputs driven together, supply-off
+  behavior, clamp currents, reset states, and ADC settling before connecting
+  valuable equipment. Negative CV clips to the low end; it is not measured
+  as a bipolar modulation range. Other original jacks retain their original
+  protection circuitry and are not covered by the new ADC input network.
+
+Validation:
+  KiCad 10.0.8 opens and exports both sheets. ERC: zero errors/warnings.
+  All 252 pins on the 72 retained original components retain the original
+  net-group connectivity (78 groups, including unused pins). Independent
+  checks also cover the complete new channel nets, rail membership,
+  component values, diode polarity and direct pitch connection.
+  See validation/connectivity.json and validation/erc.rpt.
+  Original baseline reports are validation/original-*. The old conversion
+  notes are reference/README-original.txt. ERC does not verify analog
+  performance, thermal behavior, assembly or firmware.
+
+Rebuild (overwrites both schematics and local symbol library):
+  python3 scripts/build_teensy.py
+Check without overwriting an edited schematic:
   kicad-cli sch export netlist --format kicadxml -o /tmp/pacemaker.net pacemaker.kicad_sch
-  python3 scripts/verify_schematic.py /tmp/pacemaker.net
+  python3 scripts/verify_teensy.py /tmp/pacemaker.net
   kicad-cli sch erc --exit-code-violations -o /tmp/pacemaker-erc.rpt pacemaker.kicad_sch
 
-On this Mac, kicad-cli is located at:
-  /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+scripts/convert_schematic.py recreates the ORIGINAL revision. Do not run
+it on this branch unless intentionally restoring the original circuit.
+On this Mac, kicad-cli is /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli.
+
+Design sources:
+  Original circuit, assembly/calibration notes, attribution:
+  https://www.openmusiclabs.com/wiki/EuroAdapter/
+  https://www.openmusiclabs.com/wiki/x0x-heart/attachments/x0xheartmanual.pdf
+  PJRC board, header pinout, USB isolation and PWM timer documentation:
+  https://www.pjrc.com/store/teensy40.html
+  https://www.pjrc.com/teensy/card10a_rev2_web.pdf
+  https://www.pjrc.com/teensy/td_pulse.html
+  Component data sheets:
+  https://www.st.com/resource/en/datasheet/l78.pdf
+  https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf
+  https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf
+  https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf

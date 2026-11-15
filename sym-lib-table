@@ -1,1 +1,1 @@
-(sym_lib_table (version 7) (lib (name "pacemaker")(type "KiCad")(uri "${KIPRJMOD}/pacemaker.kicad_sym")(options "")(descr "Original Open Music Labs pacemaker symbols")))
+(sym_lib_table (version 7) (lib (name "pacemaker")(type "KiCad")(uri "${KIPRJMOD}/pacemaker.kicad_sym")(options "")(descr "Pacemaker original and Teensy revision symbols")))

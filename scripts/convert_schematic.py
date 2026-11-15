@@ -234,7 +234,8 @@ embedded=[]
 for name,s in SYMBOLS.items():
     embedded.append(s.replace('(symbol '+q(name), '(symbol '+q('pacemaker:'+name),1))
 out=f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {NS}) (paper "A3")\n(title_block (title "x0x-heart pacemaker") (date "2014-02-24") (rev "KiCad redraw") (company "Open Music Labs") (comment 1 "Converted from the original Eagle schematic; original circuit and pin mapping preserved."))\n(lib_symbols\n'+ '\n'.join(embedded)+')\n'+ '\n'.join(items)+f'\n(sheet_instances (path "/" (page "1"))) (embedded_fonts no))\n'
-(ROOT/'pacemaker.kicad_sch').write_text(out)
-(ROOT/'pacemaker.kicad_sym').write_text('(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor")\n'+'\n'.join(SYMBOLS.values())+'\n)\n')
-(ROOT/'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "pacemaker")(type "KiCad")(uri "${KIPRJMOD}/pacemaker.kicad_sym")(options "")(descr "Original Open Music Labs pacemaker symbols")))\n')
-print(f'Wrote {len(PARTS)-len(SUPPLY)} components, {len(SUPPLY)} supply symbols, {len(INST)} instances, {wirecount} wires, {len(SYMBOLS)} embedded library symbols.')
+if __name__ == '__main__':
+    (ROOT/'pacemaker.kicad_sch').write_text(out)
+    (ROOT/'pacemaker.kicad_sym').write_text('(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor")\n'+'\n'.join(SYMBOLS.values())+'\n)\n')
+    (ROOT/'sym-lib-table').write_text('(sym_lib_table (version 7) (lib (name "pacemaker")(type "KiCad")(uri "${KIPRJMOD}/pacemaker.kicad_sym")(options "")(descr "Original Open Music Labs pacemaker symbols")))\n')
+    print(f'Wrote {len(PARTS)-len(SUPPLY)} components, {len(SUPPLY)} supply symbols, {len(INST)} instances, {wirecount} wires, {len(SYMBOLS)} embedded library symbols.')

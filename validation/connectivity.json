@@ -1,10 +1,12 @@
 {
   "status": "PASS",
-  "source": "reference/pacemaker-eagle6.sch",
-  "source_sha256": "f23c72e49723034e0bf4e0cd9d2961d92a499aa178c383d493e4bb7efd7a444b",
-  "components": 109,
-  "connected_nets": 87,
-  "connected_component_pins": 337,
-  "intentionally_unconnected_pins": 7,
+  "original_components_retained": 72,
+  "obsolete_components_removed": 37,
+  "new_components": 46,
+  "total_components": 118,
+  "retained_original_pins_checked": 252,
+  "retained_original_net_groups_checked": 78,
+  "controller_channels_checked": 4,
+  "external_pitch_direct": true,
   "errors": []
 }
