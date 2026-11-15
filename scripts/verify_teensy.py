@@ -15,7 +15,9 @@ root=Path(__file__).resolve().parents[1]
 source=ET.parse(root/'reference/pacemaker-eagle6.sch').getroot().find('drawing/schematic')
 netlist=ET.parse(sys.argv[1]).getroot()
 removed={'U2','U3','C1','C2','C4','C8','C13'}|{f'R{i}' for i in list(range(1,19))+list(range(35,43))}|{f'D{i}' for i in range(1,5)}
-parts={p.get('name'):p for p in source.findall('parts/part') if p.get('library')!='supply2' and p.get('name') not in removed}
+jack_names={p.get('name') for p in source.findall('parts/part') if 'JACK' in p.get('deviceset','')}
+banana_refs={name+'1' for name in jack_names}
+parts={p.get('name'):p for p in source.findall('parts/part') if p.get('library')!='supply2' and p.get('name') not in removed|jack_names}
 refs={name:name if name[-1].isdigit() else name+'1' for name in parts}
 libs={l.get('name'):l for l in source.findall('libraries/library')}
 pinmap={}; original_pins=set()
@@ -40,7 +42,8 @@ projected=[pins & original_pins for pins in actual.values() if pins & original_p
 if collections.Counter(projected)!=collections.Counter(expected_original):
     errors.append({'original_topology_changed':{'missing':[sorted(x) for x in set(expected_original)-set(projected)],'unexpected':[sorted(x) for x in set(projected)-set(expected_original)]}})
 components={c.get('ref'):c for c in netlist.findall('components/comp')}
-newrefs={'U7','U8','U9'}|{f'R{i}' for i in range(44,65)}|{f'C{i}' for i in range(18,32)}|{f'D{i}' for i in range(5,13)}
+newrefs={'U7','U8','U9'}|{f'R{i}' for i in range(44,70)}|{f'C{i}' for i in range(18,32)}|{f'D{i}' for i in range(5,13)}
+newrefs |= banana_refs|{'S3','S4'}
 if set(components)!=set(refs.values())|newrefs:errors.append('Component inventory mismatch')
 for name,p in parts.items():
     expected={'U6':'L7805CV + heatsink','C10':'100uF/35V','C12':'100uF/35V'}.get(name,p.get('value'))
@@ -63,7 +66,12 @@ channels=[('ENV','ENVMOD_CV1','16','4','3','2','1','2','3',('J3','3')),
 for i,(name,jack,adc,pwm,non,inv,out,bi,bo,dest) in enumerate(channels):
     rin,rsh,rs,rpd=(f'R{44+4*i+j}' for j in range(4));cin,cout=f'C{20+2*i}',f'C{21+2*i}'
     hi,lo=f'D{5+2*i}',f'D{6+2*i}';rout=f'R{60+i}'
-    check('CV_'+name,[(jack,'P$1'),(rin,'1')])
+    if name in ('ACCENT','DECAY'):
+        sw,pulldown=('S3','R68') if name=='ACCENT' else ('S4','R69')
+        check('CV_'+name,[('S3' if name=='ACCENT' else 'S4','2'),(rin,'1')])
+        check('CV_'+name+'_EXT',[(jack,'1'),(sw,'1'),(pulldown,'2')])
+    else:
+        check('CV_'+name,[(jack,'1'),(rin,'1')])
     check('SENSE_'+name,[(rin,'2'),(rsh,'2'),(cin,'2'),(hi,'2'),(lo,'1'),('U8',non)])
     group([('U8',inv),('U8',out),(rs,'1')])
     check('ADC_'+name,[(rs,'2'),(cout,'2'),('U7',adc)])
@@ -74,15 +82,58 @@ for i,(name,jack,adc,pwm,non,inv,out,bi,bo,dest) in enumerate(channels):
         if components[ref].findtext('value')!=expected:errors.append({'new_value_mismatch':ref})
 # Every original rail member is preserved; check all added rail members exactly.
 for oldname,name,extras in [
-    ('PE','GND', [('U7','1'),('U7','27'),('U8','11'),('R64','2')]+[('U9',p) for p in ('1','4','7','10','13')]+[(f'R{i}','1') for i in (45,49,53,57)]+[(f'R{i}','2') for i in (47,51,55,59)]+[(f'D{i}','2') for i in (6,8,10,12)]+[(f'C{i}','1') for i in range(18,32)]),
-    ('+5V','+5V',[('U7','28'),('U9','14'),('C19','2'),('C29','2'),('C30','2')]),
+    ('PE','GND', [('U7','1'),('U7','27'),('U8','11'),('R64','2')]+[(f'R{i}','1') for i in range(65,70)]+[('U9',p) for p in ('1','4','7','10','13')]+[(f'R{i}','1') for i in (45,49,53,57)]+[(f'R{i}','2') for i in (47,51,55,59)]+[(f'D{i}','2') for i in (6,8,10,12)]+[(f'C{i}','1') for i in range(18,32)]),
+    ('+5V','+5V',[('U7','28'),('U9','14'),('C19','2'),('C29','2'),('C30','2'),('S3','3'),('S4','3')]),
     ('V+','+V_IN',[('C18','2')]),('V-','-V_IN',[])]:
     orig=set()
     net=next(x for x in source.findall('sheets/sheet/nets/net') if x.get('name')==oldname)
     for pr in net.findall('segment/pinref'):orig.update(pinmap.get((pr.get('part'),pr.get('gate'),pr.get('pin')),set()))
     check(name,orig|set(extras))
 check('+3V3',[('U7','26'),('U8','4'),('R64','1'),('C28','2'),('C31','2')]+[(f'D{i}','1') for i in (5,7,9,11)])
-# External pitch must remain a direct, exclusive connection.
-group([('CV_IN1','P$1'),('J1','5')])
-report={'status':'FAIL' if errors else 'PASS','original_components_retained':len(parts),'obsolete_components_removed':len(removed),'new_components':len(newrefs),'total_components':len(components),'retained_original_pins_checked':len(original_pins),'retained_original_net_groups_checked':len(expected_original),'controller_channels_checked':4,'external_pitch_direct':not any('missing_exact_group' in e and ('CV_IN1','P$1') in e['missing_exact_group'] for e in errors if isinstance(e,dict)),'errors':errors}
+# Banana terminals and replacement idle bias. Each socket has exactly one pin.
+check('PITCH_CV',[('CV_IN1','1'),('J1','5'),('R67','2')])
+check('GATE_IN',[('GATE_IN1','1'),('R31','P$2'),('R43','P$1')])
+check('ACCENT_GATE',[('ACCENT_IN1','1'),('R32','P$2'),('R65','2')])
+check('SLIDE_GATE',[('SLIDE_IN1','1'),('R33','P$2'),('R66','2')])
+for jack,res in [('VCF_IN1','R19'),('VCF_OUT1','R24'),('VCA_OUT1','R27')]:
+    group([(jack,'1'),(res,'P$2')])
+for ref in banana_refs:
+    pins={p for nodes in actual.values() for r,p in nodes if r==ref}
+    if pins!={'1'}:errors.append({'banana_pin_map':ref,'actual':sorted(pins)})
+for ref,expected in [('R65','100k'),('R66','100k'),('R67','1M'),('R68','1M'),('R69','1M'),('S3','CV / FULL (BBM)'),('S4','CV / FULL (BBM)')]:
+    if components[ref].findtext('value')!=expected:errors.append({'banana_value_mismatch':ref})
+
+# Evaluate the two source switches independently in both stable positions.
+# They must select only one source, leave an unpatched CV input grounded
+# through resistors, and keep +5 V disconnected from the external terminal.
+switch_results=[]
+for ch,sw,jack,rin,rsh,pull in [('ACCENT','S3','ACCENT_CV1','R52','R53','R68'),('DECAY','S4','DECAY_CV1','R56','R57','R69')]:
+    node_net={pin:name for name,nodes in actual.items() for pin in nodes}
+    required=[(sw,'1'),(sw,'2'),(sw,'3'),(jack,'1'),(rin,'1'),(rin,'2'),(rsh,'1'),(rsh,'2'),(pull,'1'),(pull,'2')]
+    if any(pin not in node_net for pin in required):continue
+    ext=node_net[(jack,'1')];sel=node_net[(rin,'1')]
+    for mode,contact in [('CV','1'),('FULL','3')]:
+        parent={name:name for name in actual}
+        def find(a):
+            while parent[a]!=a:a=parent[a]
+            return a
+        def join(a,b):parent[find(a)]=find(b)
+        join(node_net[(sw,'2')],node_net[(sw,contact)])
+        full= find(sel)==find('+5V')
+        external= find(sel)==find(ext)
+        rail_on_socket=find(ext)==find('+5V')
+        if (full,external,rail_on_socket)!=(mode=='FULL',mode=='CV',False):
+            errors.append({'selector_state':sw,'mode':mode,'full':full,'external':external,'rail_on_socket':rail_on_socket})
+        # DC path to ground through the divider and external-socket bleed.
+        for ref in (rin,rsh,pull):join(node_net[(ref,'1')],node_net[(ref,'2')])
+        dc_return=find(ext)==find('GND') and find(sel)==find('GND')
+        if not dc_return:errors.append({'missing_dc_return':sw,'mode':mode})
+        switch_results.append({'switch':sw,'mode':mode,'socket_isolated_from_5v':not rail_on_socket,'dc_return_present':dc_return})
+
+report={'status':'FAIL' if errors else 'PASS','original_components_retained':len(parts),
+        'obsolete_components_removed':len(removed),'switched_jacks_replaced':len(banana_refs),
+        'new_or_replaced_components':len(newrefs),'total_components':len(components),
+        'retained_original_pins_checked':len(original_pins),
+        'retained_original_net_groups_checked':len(expected_original),
+        'controller_channels_checked':4,'selector_states':switch_results,'errors':errors}
 print(json.dumps(report,indent=2));sys.exit(bool(errors))

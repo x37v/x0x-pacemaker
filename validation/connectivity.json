@@ -1,12 +1,38 @@
 {
   "status": "PASS",
-  "original_components_retained": 72,
+  "original_components_retained": 61,
   "obsolete_components_removed": 37,
-  "new_components": 46,
-  "total_components": 118,
-  "retained_original_pins_checked": 252,
-  "retained_original_net_groups_checked": 78,
+  "switched_jacks_replaced": 11,
+  "new_or_replaced_components": 64,
+  "total_components": 125,
+  "retained_original_pins_checked": 208,
+  "retained_original_net_groups_checked": 72,
   "controller_channels_checked": 4,
-  "external_pitch_direct": true,
+  "selector_states": [
+    {
+      "switch": "S3",
+      "mode": "CV",
+      "socket_isolated_from_5v": true,
+      "dc_return_present": true
+    },
+    {
+      "switch": "S3",
+      "mode": "FULL",
+      "socket_isolated_from_5v": true,
+      "dc_return_present": true
+    },
+    {
+      "switch": "S4",
+      "mode": "CV",
+      "socket_isolated_from_5v": true,
+      "dc_return_present": true
+    },
+    {
+      "switch": "S4",
+      "mode": "FULL",
+      "socket_isolated_from_5v": true,
+      "dc_return_present": true
+    }
+  ],
   "errors": []
 }

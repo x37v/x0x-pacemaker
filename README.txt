@@ -1,4 +1,4 @@
-x0x-heart pacemaker — Teensy 4.0 revision
+x0x-heart pacemaker — Teensy 4.0 / banana revision
 
 Open pacemaker.kicad_pro in KiCad, then pacemaker.kicad_sch.
 Enter the "Teensy CV controller" sheet for the new ADC/PWM circuit.
@@ -13,19 +13,69 @@ No remote repository has been configured.
 What changed:
 - Replaced U2/LM339, U3/LM555 and their CV conversion network with U7/Teensy
   4.0, four buffered ADC inputs, and four 5 V hardware-PWM output channels.
-- Removed 37 obsolete parts and added 46 parts; 118 physical components total.
+- Removed 37 obsolete conversion parts; replaced 11 switched jacks with
+  banana sockets. There are now 125 physical components.
 - Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAS70H
   clamps limit excursions; MCP6004 buffers drive the Teensy's internal ADC.
   Each input has a 1 nF filter (~2.65 kHz) and a 100 ohm / 1 nF ADC network.
 - 74AHCT125 converts the four 3.3 V PWM signals to 5 V. The x0x-heart's
   downstream digital switching inputs still require PWM; no DAC is needed.
-- Pitch CV remains an exclusive direct connection from CV_IN1 to J1 pin 5.
-  The original audio stages, pots, switches, gate/slide/accent logic, and
-  jack normalization are preserved.
+- Pitch CV remains directly wired from CV_IN1 to J1 pin 5, with a new 1M
+  pulldown to define the unplugged state. No pitch is sampled or generated.
+  The original audio stages, pots, waveform switches and downstream
+  gate/slide/accent logic retain their connectivity. Jack normalization
+  is replaced by resistors and two explicit source-selector switches.
 - Supply labels are +V_IN / -V_IN: use either +/-12 V or +/-15 V DC.
   The same BOM serves both. C10/C12 are specified as 100 uF / 35 V.
 - U6 remains a LINEAR L7805CV regulator for the noise-sensitive design.
   Input/output ceramic bypass capacitors were added. Fit a heatsink.
+
+Banana panel interface:
+  All eleven signal sockets are ordinary, unswitched, single-terminal 4 mm
+  bananas. This includes VCF audio input and VCF/VCA audio outputs. Signal
+  sockets have only pin 1: no grounded sleeve, ring or switched contact.
+  Use insulated panel sockets. Modules need a common circuit 0 V through
+  their power wiring or an existing system ground connection; banana patch
+  cables carry no ground conductor. No separate ground banana is fitted.
+  The internal J0 power-header pinout is unchanged.
+
+  Input                 Unpatched behavior / replacement for normalization
+  Env mod / cutoff CV   ADC divider pulls input to 0 V (250k DC path).
+  Accent / decay CV     S3 / S4 selects CV or FULL, independently.
+  Gate                  R43, existing 100k pulldown: LOW.
+  Accent gate / slide   R65 / R66, new 100k pulldowns: LOW.
+  Pitch                 R67, new 1M pulldown: nominal 0 V.
+  VCF audio input       Existing R19 + R20 gives a 200k DC path to ground.
+
+  S3 = accent CV source; S4 = decay CV source. Use SPDT ON-ON,
+  non-shorting (break-before-make) switches, with the following pin map:
+    1 = CV: external banana signal
+    2 = COM: selected signal to the existing 100k ADC input resistor
+    3 = FULL: regulated +5 V
+  Identify the physical common lug with the actual switch data sheet or
+  a continuity meter before assigning a footprint or wiring the panel.
+  The drawn switch position selects CV. FULL restores the original +5 V
+  normalized behavior and disconnects the external socket. There is no
+  automatic plug detection: select FULL manually when that default is wanted.
+  In CV mode, an unpatched socket produces zero duty; negative CV clips low.
+  FULL requests maximum raw PWM duty; existing downstream logic still applies.
+
+  R68/R69 are 1M pulldowns on the external accent/decay sockets. They keep
+  those socket nodes defined even when FULL disconnects them from the ADC.
+  The socket load in CV mode is 1M || 250k = 200k; in FULL mode it is 1M.
+  The selected CV-to-ADC voltage ratio remains 0.6 with a low-impedance source.
+  Neither stable switch position connects +5 V to the external socket.
+  The specified break-before-make action also avoids briefly tying a patched
+  source to +5 V while moving the switch.
+
+  R67 adds a 1M shunt load to external pitch CV, in addition to the x0x-heart
+  input load. A source with appreciable output resistance can therefore
+  suffer additional pitch error. Calibrate with the intended source and
+  patch loading, or add a high-input-impedance pitch buffer in a later
+  revision if required. At 0 V the voice may be below its useful pitch range;
+  the pulldown prevents an undefined input, not a guaranteed audible note.
+  Nominal CV ranges remain as documented below; banana connectors do not
+  make the four modulation ADC channels measure bipolar voltages.
 
 Supply and range:
   J0 pins 1/2 = -V_IN; 3..8 = GND; 9/10 = +V_IN.
@@ -81,8 +131,9 @@ Firmware requirements (firmware is not included in this schematic revision):
   Initialize all four outputs and handle reset/recovery deliberately.
   Pulldowns hold raw PWM LOW during reset; this does not mute the retained
   audio path or override the downstream accent/decay logic.
-- Unpatched env/cutoff inputs read 0 V, accent/decay read regulated +5 V.
-  Pitch CV is not sampled or generated by the Teensy.
+- Unpatched env/cutoff inputs read 0 V. Accent/decay read +5 V in FULL
+  mode, or 0 V in CV mode with no patch. The switches are entirely analog;
+  firmware reads the selected input normally. Pitch is not sampled or generated.
 
 Noise and layout:
 - Keep a continuous ground reference; place digital supply/return loops
@@ -111,15 +162,18 @@ Build status and limits:
   On a prototype, check all four CV inputs driven together, supply-off
   behavior, clamp currents, reset states, and ADC settling before connecting
   valuable equipment. Negative CV clips to the low end; it is not measured
-  as a bipolar modulation range. Other original jacks retain their original
+  as a bipolar modulation range. The gate, slide, pitch and audio interfaces retain their original
   protection circuitry and are not covered by the new ADC input network.
 
 Validation:
   KiCad 10.0.8 opens and exports both sheets. ERC: zero errors/warnings.
-  All 252 pins on the 72 retained original components retain the original
-  net-group connectivity (78 groups, including unused pins). Independent
-  checks also cover the complete new channel nets, rail membership,
-  component values, diode polarity and direct pitch connection.
+  All 208 pins on the 61 retained original non-jack components retain the
+  original net-group connectivity (72 groups, including unused pins).
+  Checks cover all new channel nets, rails, values, diode polarity, the
+  direct pitch connection plus its pulldown, all 11 banana terminal maps,
+  and both positions of each source switch. The selector checks verify
+  DC return paths and absence of a direct +5 V connection to either
+  external accent/decay socket in both stable positions.
   See validation/connectivity.json and validation/erc.rpt.
   Original baseline reports are validation/original-*. The old conversion
   notes are reference/README-original.txt. ERC does not verify analog

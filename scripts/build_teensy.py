@@ -13,6 +13,9 @@ ROOT=b.ROOT
 q,n,pt,uid,effects,prop,stroke=b.q,b.n,b.pt,b.uid,b.effects,b.prop,b.stroke
 REMOVE={'U2','U3','C1','C2','C4','C8','C13'}|{f'R{i}' for i in list(range(1,19))+list(range(35,43))}|{f'D{i}' for i in range(1,5)}
 NET_RENAME={'V+':'+V_IN','V-':'-V_IN','PE':'GND','N$32':'PWM_ENV_5V','N$33':'PWM_CUTOFF_5V','N$34':'PWM_ACCENT_5V','N$35':'PWM_DECAY_5V','N$44':'CV_ENV','N$43':'CV_ACCENT','N$42':'CV_CUTOFF','N$41':'CV_DECAY'}
+JACKS={name for name,part in b.PARTS.items() if 'JACK' in part.get('deviceset','')}
+REPLACE=REMOVE|JACKS
+NET_RENAME.update({'N$66':'GATE_IN','N$68':'ACCENT_GATE','N$70':'SLIDE_GATE','N$84':'PITCH_CV','N$36':'VCF_AUDIO_IN','N$59':'VCF_AUDIO_OUT','N$60':'VCA_AUDIO_OUT'})
 LIBS=dict(b.SYMBOLS)
 PINS={}
 seq=0
@@ -41,7 +44,7 @@ def pin(num,name,x,y,angle,kind='passive',length=2.54):
 def poly(points):return '(polyline (pts '+' '.join('(xy '+pt(p)+')' for p in points)+f') {stroke(.254)} (fill (type none)))'
 def rectangle(x1,y1,x2,y2):return f'(rectangle (start {x1} {y1}) (end {x2} {y2}) {stroke(.254)} (fill (type background)))'
 def lib(name,units,hide=False):
-    prefix={'R':'R','C':'C','Schottky':'D'}.get(name,'U')
+    prefix={'R':'R','C':'C','Schottky':'D','Banana':'J','SW_SPDT':'S'}.get(name,'U')
     LIBS[name]=f'(symbol {q(name)} (pin_names (offset 1.016){" (hide yes)" if hide else ""}) (in_bom yes) (on_board yes) '+prop('Reference',prefix,hide=True)+prop('Value',name,hide=True)+' '.join(f'(symbol {q(name+"_"+str(i)+"_1")} {s})' for i,s in enumerate(units,1))+')'
 
 def place(items,name,ref,val,x,y,unit=1,angle=0,path=None,fields=None):
@@ -64,6 +67,13 @@ def place(items,name,ref,val,x,y,unit=1,angle=0,path=None,fields=None):
 lib('R',[rectangle(-2.54,1.016,2.54,-1.016)+pin('1','',-5.08,0,0)+pin('2','',5.08,0,180)],True)
 lib('C',[poly([(-.762,-2.54),(-.762,2.54)])+poly([(.762,-2.54),(.762,2.54)])+pin('1','',-5.08,0,0,length=4.318)+pin('2','',5.08,0,180,length=4.318)],True)
 lib('Schottky',[poly([(-1.27,0),(1.27,1.905),(1.27,-1.905),(-1.27,0)])+poly([(-2.032,1.905),(-1.27,1.905),(-1.27,-1.905),(-.508,-1.905)])+pin('1','K',-5.08,0,0,length=3.81)+pin('2','A',5.08,0,180,length=3.81)],True)
+# One conductive terminal per socket: no sleeve or switching contact.
+lib('Banana',[f'(circle (center 0 0) (radius 1.778) {stroke(.508)} (fill (type none)))'+pin('1','',7.62,0,180,length=5.842)],True)
+lib('SW_SPDT',[poly([(5.08,0),(2.54,0),(-4.318,4.826)])+
+    f'(circle (center -5.08 5.08) (radius .762) {stroke(.254)} (fill (type none)))'+
+    f'(circle (center -5.08 -5.08) (radius .762) {stroke(.254)} (fill (type none)))'+
+    pin('1','CV',-10.16,5.08,0,length=5.08)+pin('2','COM',10.16,0,180,length=5.08)+
+    pin('3','FULL',-10.16,-5.08,0,length=5.08)])
 ops=[]
 for out,inv,non in [('1','2','3'),('7','6','5'),('8','9','10'),('14','13','12')]:
     ops.append(poly([(-5.08,5.08),(-5.08,-5.08),(5.08,0),(-5.08,5.08)])+pin(non,'+',-10.16,2.54,0,length=5.08)+pin(inv,'-',-10.16,-2.54,0,length=5.08)+pin(out,'OUT',10.16,0,180,'output',5.08))
@@ -86,11 +96,11 @@ lib('Teensy_4_0_Header28',[teensy])
 removed_supply=set(); segments=[]
 for net in b.SHEET.findall('nets/net'):
     for segment in net.findall('segment'):
-        prs=segment.findall('pinref'); affected=any(p.get('part') in REMOVE for p in prs)
+        prs=segment.findall('pinref'); affected=any(p.get('part') in REPLACE for p in prs)
         if affected:removed_supply.update(p.get('part') for p in prs if p.get('part') in b.SUPPLY)
         segments.append((net.get('name'),segment,affected))
-removed_ref={b.REF[r] for r in REMOVE|removed_supply}
-removed_pos={p for key,p in b.PIN_POS.items() if key[0] in REMOVE|removed_supply}
+removed_ref={b.REF[r] for r in REPLACE|removed_supply}
+removed_pos={p for key,p in b.PIN_POS.items() if key[0] in REPLACE|removed_supply}
 root=[]
 for s in b.items:
     node=parse(s); kind=node[0]
@@ -108,15 +118,28 @@ for s in b.items:
                 if property_value(node,'Reference') in ('C10','C12'):p[2]=q('100uF/35V')
     root.append(dump(node))
 for name,segment,affected in segments:
+    # Keep signal wires into retained circuitry, landing on the new socket's
+    # terminal at the exact old tip position. Only obsolete sleeve/normal
+    # wiring and the replaced CV converter wiring need reconstruction.
+    prs=segment.findall('pinref')
+    preserve_signal=name not in ('PE','+5V','V+','V-') and any(p.get('part') in JACKS for p in prs) and any(p.get('part') not in REPLACE|b.SUPPLY for p in prs)
+    if preserve_signal:
+        for w in segment.findall('wire'):wire(root,b.world(b.xy(w,'1')),b.world(b.xy(w,'2')))
+        for j in segment.findall('junction'):junction(root,b.world(b.xy(j)))
+        continue
     if affected:
         net=NET_RENAME.get(name,name)
         for pr in segment.findall('pinref'):
             key=pr.get('part'),pr.get('gate'),pr.get('pin')
-            if key[0] in REMOVE|b.SUPPLY:continue
+            if key[0] in REPLACE|b.SUPPLY:continue
             pos=b.PIN_POS[key]
-            dx=-5.08 if key[0] in ('J3','U5') else 5.08
-            end=(pos[0]+dx,pos[1])
-            wire(root,pos,end);label(root,net,end,180 if dx<0 else 0)
+            # Extend away from the body using the original pin orientation.
+            sy=b.INFO[key[0]][3][key[1]]
+            original_pin=next(p for p in sy.findall('pin') if p.get('name')==key[2])
+            a=math.radians(b.rotation(original_pin)[0])
+            dx,dy=b.transform((math.cos(a),math.sin(a)),b.INST[key[:2]])
+            end=(round(pos[0]-5.08*dx,6),round(pos[1]+5.08*dy,6))
+            wire(root,pos,end);label(root,net,end,180 if dx>0 else 0)
     else:
         for w in segment.findall('wire'):wire(root,b.world(b.xy(w,'1')),b.world(b.xy(w,'2')))
         for j in segment.findall('junction'):junction(root,b.world(b.xy(j)))
@@ -125,11 +148,53 @@ for name,segment,affected in segments:
 SHEET_ID=uid('controller-sheet'); CHILD_ID=uid('controller-root')
 root.append(f'(sheet (at 83.82 63.5) (size 66.04 27.94) (stroke (width .254) (type default)) (fill (color 0 0 0 0)) (uuid {SHEET_ID}) '+prop('Sheetname','Teensy CV controller',(83.82,62.23),size=1.27,justify='left')+prop('Sheetfile','controller.kicad_sch',(83.82,92.71),size=1.27,justify='left')+f'(instances (project "pacemaker" (path "/{b.NS}" (page "2")))))')
 note(root,'TEENSY 4.0 REVISION\n4 CV inputs -> ADC -> hardware PWM\nPitch CV stays external and direct.',45.72,108,1.524)
-note(root,'Nominal CV range: 0 to +5 V\nUnpatched: env/cutoff = 0 V; accent/decay = +5 V\nJacks and downstream logic retained.',45.72,128)
+note(root,'BANANA INPUTS: defined idle levels; no switched jacks.',45.72,118.11)
 note(root,'SUPPLY: bipolar +/-12 V OR +/-15 V\nJ0: 1/2 = negative; 3..8 = GND; 9/10 = positive\nSame BOM for both supplies. No range switch.',262,207)
 note(root,'U6: LINEAR 5 V REGULATOR, HEATSINK REQUIRED\nAt +15 V / 200 mA: about 2 W plus quiescent loss.\nKeep Teensy/PWM supply loops away from audio.',165,259)
 note(root,'Original circuit: guest / Open Music Labs, 2014-02-24\nTeensy revision: external pitch; no DAC. Prototype schematic.',45,280,1.27)
 note(root,'External power via J0',365.76,210.82)
+
+# Panel sockets reuse original references, now with a single physical terminal.
+jack_net={
+    'ENVMOD_CV':'CV_ENV','CUTOFF_CV':'CV_CUTOFF',
+    'ACCENT_CV':'CV_ACCENT_EXT','DECAY_CV':'CV_DECAY_EXT',
+    'GATE_IN':'GATE_IN','ACCENT_IN':'ACCENT_GATE','SLIDE_IN':'SLIDE_GATE',
+    'CV_IN':'PITCH_CV','VCF_IN':'VCF_AUDIO_IN',
+    'VCF_OUT':'VCF_AUDIO_OUT','VCA_OUT':'VCA_AUDIO_OUT'}
+for name,net in jack_net.items():
+    oldtip=b.PIN_POS[(name,'G$1','5')]
+    output=name in ('VCF_OUT','VCA_OUT')
+    x=oldtip[0]+(7.62 if output else -7.62);y=oldtip[1]
+    ps=place(root,'Banana',b.REF[name],'4mm banana',x,y,angle=180 if output else 0)
+    if name in ('ENVMOD_CV','CUTOFF_CV','ACCENT_CV','DECAY_CV'):
+        end=(oldtip[0]+5.08,y)
+        wire(root,ps['1'],end);label(root,net,end)
+    elif name in ('GATE_IN','ACCENT_IN','SLIDE_IN','CV_IN'):
+        # The preserved original wire continues rightward from the tip.
+        tap=(oldtip[0]+2.54,y);end=(tap[0],y+(7.62 if name=='CV_IN' else -7.62))
+        wire(root,tap,end);junction(root,tap);label(root,net,end)
+
+# Resistors replace the absent grounded switch contacts. R43 already biases gate.
+for ref,val,net,x in [('R65','100k','ACCENT_GATE',60.96),
+                     ('R66','100k','SLIDE_GATE',101.6),
+                     ('R67','1M','PITCH_CV',142.24)]:
+    ps=place(root,'R',ref,val,x,134.62,angle=90,fields=((x+8.89,133.35),(x+8.89,135.89)))
+    top=(x,127);bottom=(x,142.24)
+    wire(root,ps['2'],top);label(root,net,top)
+    wire(root,ps['1'],bottom);label(root,'GND',bottom)
+
+# Manual source selection preserves the original +5 V normals without
+# pulling the patched source toward +5 V. Use break-before-make ON-ON switches.
+for ch,ref,pull,y in [('ACCENT','S3','R68',182.88),('DECAY','S4','R69',233.68)]:
+    sw=place(root,'SW_SPDT',ref,'CV / FULL (BBM)',91.44,y+2.54,
+             fields=((91.44,y-7.62),(91.44,y+12.7)))
+    for number,net in [('1','CV_'+ch+'_EXT'),('2','CV_'+ch),('3','+5V')]:
+        pos=sw[number];end=(pos[0]+(5.08 if number=='2' else -2.54),pos[1])
+        wire(root,pos,end);label(root,net,end,0 if number=='2' else 180)
+    ps=place(root,'R',pull,'1M',63.5,y+15.24,angle=90,
+             fields=((72.39,y+13.97),(72.39,y+16.51)))
+    label(root,'CV_'+ch+'_EXT',ps['2']);label(root,'GND',ps['1'])
+note(root,'S3/S4: CV = external input; FULL = original +5 V default.\nUse non-shorting (break-before-make) SPDT ON-ON switches.\nCV mode unpatched = 0 V; FULL isolates the banana socket.',45.72,263.525,1.016)
 
 # Add local regulator bypass caps below the existing power stage.
 for ref,val,x,rail in [('C18','330nF/50V',294.64,'+V_IN'),('C19','100nF/25V',330.2,'+5V')]:
@@ -203,13 +268,13 @@ for ref,val,x,rail in [('C28','100nF',68.58,'+3V3'),('C29','100nF',132.08,'+5V')
     ps=c(ref,val,x,251.46);connect_net(rail,ps['2'],0,-7.62);connect_net('GND',ps['1'],0,7.62)
 # A bleed load keeps small clamp-injection currents from raising an unloaded rail.
 bleed=r('R64','1k',205.74,274.32);connect_net('+3V3',bleed['1'],-2.54);connect_net('GND',bleed['2'],2.54)
-note(ctrl,'ADC scale = 0.6 x CV; input load 250k; input pole ~2.65 kHz.\nFirmware: calibrate 0.5..4.5 V to 0..100% duty to emulate original.\nStart with 100 kHz PWM on GPIO 2,3,4,5; verify carrier bleed on hardware.\nClamp currents are limited by 100k; verify powered/unpowered overrange on bench.',20.32,279.4,1.016)
+note(ctrl,'ADC scale = 0.6 x CV; divider load 250k; pole ~2.65 kHz.\nFirmware: calibrate 0.5..4.5 V to 0..100% duty to emulate original.\nStart with 100 kHz PWM on GPIO 2,3,4,5; verify carrier bleed on hardware.\nClamp currents are limited by 100k; verify powered/unpowered overrange on bench.',20.32,279.4,1.016)
 
 def write_sheet(path,items,uuid,page,title):
     embeds=[s.replace('(symbol '+q(name),'(symbol '+q('pacemaker:'+name),1) for name,s in LIBS.items()]
-    content=f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {uuid}) (paper "A3") (title_block (title {q(title)}) (date "2026-11-15") (rev "Teensy 4.0 prototype") (company "Based on Open Music Labs pacemaker") (comment 1 "Bipolar +/-12 V or +/-15 V; external pitch; linear +5 V supply.")) (lib_symbols '+ '\n'.join(embeds)+')\n'+'\n'.join(items)+f'\n(sheet_instances (path "/" (page {q(page)}))) (embedded_fonts no))\n'
+    content=f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {uuid}) (paper "A3") (title_block (title {q(title)}) (date "2026-11-15") (rev "T4 banana proto") (company "Based on Open Music Labs pacemaker") (comment 1 "Bipolar +/-12 V or +/-15 V; banana sockets; linear +5 V supply.")) (lib_symbols '+ '\n'.join(embeds)+')\n'+'\n'.join(items)+f'\n(sheet_instances (path "/" (page {q(page)}))) (embedded_fonts no))\n'
     (ROOT/path).write_text(content)
 write_sheet('pacemaker.kicad_sch',root,str(b.NS),'1','Pacemaker - analog paths and interfaces')
 write_sheet('controller.kicad_sch',ctrl,CHILD_ID,'2','Pacemaker - Teensy CV to PWM controller')
 (ROOT/'pacemaker.kicad_sym').write_text('(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor")\n'+'\n'.join(LIBS.values())+')\n')
-print('Generated two sheets; removed',len(REMOVE),'obsolete parts; retained original analog/pitch/gate topology.')
+print('Generated two sheets; replaced 11 switched jacks with banana sockets, added bias resistors and source switches.')
