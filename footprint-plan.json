@@ -1,0 +1,667 @@
+{
+  "ACCENT1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "ACCENT_CV1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "ACCENT_IN1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "C3": {
+    "value": ".1uF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C5": {
+    "value": "1uF/50V",
+    "footprint": "pacemaker:CP_Radial_D5.0mm_P2.50mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C6": {
+    "value": "1uF/50V",
+    "footprint": "pacemaker:CP_Radial_D5.0mm_P2.50mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C7": {
+    "value": "1uF/50V",
+    "footprint": "pacemaker:CP_Radial_D5.0mm_P2.50mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C9": {
+    "value": ".1uF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C10": {
+    "value": "100uF/35V",
+    "footprint": "pacemaker:CP_Radial_D6.3mm_P2.50mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C11": {
+    "value": "100uF/10V",
+    "footprint": "pacemaker:CP_Radial_D6.3mm_P2.50mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C12": {
+    "value": "100uF/35V",
+    "footprint": "pacemaker:CP_Radial_D6.3mm_P2.50mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C14": {
+    "value": ".1uF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C15": {
+    "value": ".1uF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C16": {
+    "value": "100pF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C17": {
+    "value": "100pF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C18": {
+    "value": "330nF/50V",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C19": {
+    "value": "100nF/25V",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "CUTOFF1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "CUTOFF_CV1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "CV_IN1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "DECAY1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "DECAY_CV1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "ENVMOD1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "ENVMOD_CV1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "GATE_IN1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "J1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x06_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "J2": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x06_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "J3": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "J6": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "J7": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x02_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "J8": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x02_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "J20": {
+    "value": "~",
+    "footprint": "pacemaker:MountingHole_3.2mm_M3_Pad_Eagle",
+    "status": "PROVISIONAL grounded mounting hole; bracket location pending"
+  },
+  "J22": {
+    "value": "~",
+    "footprint": "pacemaker:MountingHole_3.2mm_M3_Pad_Eagle",
+    "status": "PROVISIONAL grounded mounting hole; bracket location pending"
+  },
+  "J23": {
+    "value": "~",
+    "footprint": "pacemaker:MountingHole_3.2mm_M3_Pad_Eagle",
+    "status": "PROVISIONAL grounded mounting hole; bracket location pending"
+  },
+  "R19": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R20": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R21": {
+    "value": "150k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R22": {
+    "value": "220k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R23": {
+    "value": "220k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R24": {
+    "value": "1k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R25": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R26": {
+    "value": "12k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R27": {
+    "value": "1k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R28": {
+    "value": "100K",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R29": {
+    "value": "2.2k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R30": {
+    "value": "220k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R31": {
+    "value": "10k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R32": {
+    "value": "10k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R33": {
+    "value": "10k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R34": {
+    "value": "470k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R43": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal_Eagle",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R65": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R66": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R67": {
+    "value": "1M",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R68": {
+    "value": "1M",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R69": {
+    "value": "1M",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "RES1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "RES2": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "S1": {
+    "value": "~",
+    "footprint": "pacemaker:NKK_MN24_Panel_Wires_DRAFT",
+    "status": "NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending"
+  },
+  "S2": {
+    "value": "~",
+    "footprint": "pacemaker:NKK_MN24_Panel_Wires_DRAFT",
+    "status": "NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending"
+  },
+  "S3": {
+    "value": "CV / FULL (BBM)",
+    "footprint": "pacemaker:NKK_MN12_Panel_Wires",
+    "status": "NKK MN12SS1W01 solder lug: wired PCB holes, not direct-mount pads; evaluate gold-contact variant for low-level CV"
+  },
+  "S4": {
+    "value": "CV / FULL (BBM)",
+    "footprint": "pacemaker:NKK_MN12_Panel_Wires",
+    "status": "NKK MN12SS1W01 solder lug: wired PCB holes, not direct-mount pads; evaluate gold-contact variant for low-level CV"
+  },
+  "SLIDE_IN1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "TUNE1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "U1": {
+    "value": "TL072",
+    "footprint": "pacemaker:DIP-8_W7.62mm_Socket",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "U4": {
+    "value": "74HC14",
+    "footprint": "pacemaker:DIP-14_W7.62mm_Socket",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "U5": {
+    "value": "74HC00",
+    "footprint": "pacemaker:DIP-14_W7.62mm_Socket",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "U6": {
+    "value": "L7805CV + heatsink",
+    "footprint": "pacemaker:TO-220-3_Vertical_Eagle",
+    "status": "pin map 1 IN, 2 GND/tab, 3 OUT; heatsink envelope pending"
+  },
+  "VCA_OUT1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "VCF_IN1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "VCF_OUT1": {
+    "value": "4mm banana",
+    "footprint": "pacemaker:Panel_Wire_Pin",
+    "status": "wire-pin termination; confirm pin diameter"
+  },
+  "VOL1": {
+    "value": "~",
+    "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
+    "status": "2.54 mm cable header; check x0x-heart harness orientation"
+  },
+  "VR1": {
+    "value": "1MA",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR2": {
+    "value": "50kA",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR3": {
+    "value": "50kB",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR4": {
+    "value": "50kB",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR5": {
+    "value": "50kA",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR6": {
+    "value": "50kA",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR7": {
+    "value": "50kB",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "VR8": {
+    "value": "50kB",
+    "footprint": "pacemaker:Potentiometer_TT_P0915N_Eagle",
+    "status": "TT P0915N family; stock footprint remapped to original CCW/wiper/CW pins; choose required taper/value"
+  },
+  "C20": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C21": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C22": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C23": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C24": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C25": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C26": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C27": {
+    "value": "1nF C0G",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C28": {
+    "value": "100nF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C29": {
+    "value": "100nF",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C30": {
+    "value": "10uF/10V",
+    "footprint": "pacemaker:CP_Radial_D5.0mm_P2.50mm_Positive2",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C31": {
+    "value": "1uF/10V",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "D5": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D6": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D7": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D8": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D9": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D10": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D11": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "D12": {
+    "value": "BAT41",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "BAT41; pad 1 cathode, pad 2 anode"
+  },
+  "R44": {
+    "value": "100k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R45": {
+    "value": "150k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R46": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R47": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R48": {
+    "value": "100k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R49": {
+    "value": "150k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R50": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R51": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R52": {
+    "value": "100k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R53": {
+    "value": "150k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R54": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R55": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R56": {
+    "value": "100k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R57": {
+    "value": "150k 0.1%",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R58": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R59": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R60": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R61": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R62": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R63": {
+    "value": "100R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R64": {
+    "value": "1k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "U7": {
+    "value": "Teensy 4.0",
+    "footprint": "pacemaker:Teensy40_Header28",
+    "status": "header numbering checked; socket height/USB clearance pending"
+  },
+  "U8": {
+    "value": "MCP6004",
+    "footprint": "pacemaker:DIP-14_W7.62mm_Socket",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "U9": {
+    "value": "74AHCT125",
+    "footprint": "pacemaker:DIP-14_W7.62mm_Socket",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C32": {
+    "value": "100nF/50V",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C33": {
+    "value": "100nF/50V",
+    "footprint": "pacemaker:C_Disc_D5.0mm_W2.5mm_P5.00mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C34": {
+    "value": "47uF/35V",
+    "footprint": "pacemaker:CP_Radial_D6.3mm_P2.50mm_Positive2",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "C35": {
+    "value": "47uF/35V",
+    "footprint": "pacemaker:CP_Radial_D6.3mm_P2.50mm",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "FB1": {
+    "value": "28C0236-0JW-10",
+    "footprint": "pacemaker:LairdTech_28C0236-0JW-10",
+    "status": "manufacturer-specific library footprint"
+  },
+  "FB2": {
+    "value": "28C0236-0JW-10",
+    "footprint": "pacemaker:LairdTech_28C0236-0JW-10",
+    "status": "manufacturer-specific library footprint"
+  },
+  "J0": {
+    "value": "MTA-156 / 640445-4",
+    "footprint": "pacemaker:MTA156_640445_4_DRAFT",
+    "status": "DRAFT: verify header drawing orientation and hole size"
+  },
+  "R70": {
+    "value": "2.2R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R71": {
+    "value": "2.2R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  }
+}

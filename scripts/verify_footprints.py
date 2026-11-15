@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Check complete symbol-to-pad coverage and polarity-sensitive mappings."""
+import json
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+from kicad_sexp import parse, children, child, value
+
+root=Path(__file__).resolve().parents[1]
+net=ET.parse(sys.argv[1]).getroot()
+plan=json.loads((root/'footprint-plan.json').read_text())
+errors=[]; pads={}
+for c in net.findall('components/comp'):
+    ref=c.get('ref'); fp=c.findtext('footprint')
+    if fp!=plan[ref]['footprint']:errors.append('Assignment mismatch '+ref)
+    node=parse((root/'pacemaker.pretty'/(fp.split(':')[1]+'.kicad_mod')).read_text())
+    pads[ref]={value(p[1]):p for p in children(node,'pad') if value(p[1])}
+    part=c.find('libsource').get('part')
+    expected={p.get('num') for p in net.findall("libparts/libpart[@part='%s']/pins/pin"%part)}
+    if set(pads[ref])!=expected:errors.append({'pin_coverage':ref,'expected':sorted(expected),'actual':sorted(pads[ref])})
+    if any(p[2]!='thru_hole' for p in pads[ref].values()):errors.append('Non-THT pad '+ref)
+
+def at(ref,p):return tuple(map(float,child(pads[ref][p],'at')[1:3]))
+def square(ref,p):return pads[ref][p][3] in ('rect','roundrect')
+for ref in ['C5','C6','C7','C10','C11','C12']:
+    if not square(ref,'P$1'):errors.append('Positive pad mismatch '+ref)
+for ref,p in [('C30','2'),('C34','2'),('C35','1')]+[(f'D{i}','1') for i in range(5,13)]:
+    if not square(ref,p):errors.append('Polarized pad mismatch '+ref)
+if at('U7','1')!=(-7.62,-16.51) or at('U7','28')!=(7.62,-16.51) or at('U7','14')!=(-7.62,16.51) or at('U7','15')!=(7.62,16.51):errors.append('Teensy physical header map')
+for i in range(4):
+    if at('J0',str(i+1))!=(0,i*3.96):errors.append('MTA physical header map')
+report={'status':'FAIL' if errors else 'PASS','components':len(pads),'electrical_pads':sum(map(len,pads.values())),
+        'limits':'Pad coverage and explicit polarity checks; provisional mechanical parts still need manufacturer drawing verification.',
+        'errors':errors}
+print(json.dumps(report,indent=2));sys.exit(bool(errors))

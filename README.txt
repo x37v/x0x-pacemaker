@@ -150,6 +150,8 @@ Mechanical layout brief (pending PCB implementation):
   four columns of six also provide 24. Four columns of eight would allow
   more board area while retaining the preferred vertical grid.
   Panel width, edge margins and exact control footprints remain open.
+  Preferred control families: Prism Random Voltage Generator BOM at
+  https://www.mouser.com/en/Tools/Project/Share?AccessId=92d6719f9b
 - Target board height is approximately 5.7 inches (144.8 mm).
   Components, pots and switches face the panel; plan Teensy and power
   connector on the rear. Check through-hole tails and rear module clearance.
@@ -188,9 +190,21 @@ Noise and layout:
   guarantee of rail +/-0.3 V clamping or power-off protection.
 
 Build status and limits:
-  Native schematic only: the PCB is empty and footprint assignments are
-  still pending. Original pads retain Eagle P$ names; these also need
-  checking against physical footprints before board layout.
+  The PCB is empty pending the placement phase. All 133 components now
+  have project-local through-hole footprints in pacemaker.pretty. Original
+  Eagle P$ pad names are preserved using explicitly remapped footprints.
+  footprint-plan.json records each assignment and its verification limits.
+  Pots use the TT P0915N family, based on P0915N-FC20BR50K. Preserve each
+  original value/taper: VR1 1M audio; VR2/5/6 50k audio; VR3/4/7/8 50k linear.
+  S3/S4 use wired terminations for the panel-mounted NKK MN12SS1W01.
+  Its suffix 01 denotes solder lugs, not PCB pins. Evaluate the gold-contact
+  variant for these low-current signals before final BOM selection.
+  S1/S2 require three-position switching; MN24 is the related family
+  candidate. Their center-state/contact mapping remains to be verified.
+  Switch footprints reserve body space and provide wire holes, not lug pads.
+  Panel bananas connect by wire to single plated pin holes, not PCB sockets.
+  J0 uses a draft MTA-156 footprint: verify the connector drawing before fab.
+  J20/J22/J23 mounting holes and the U6 heatsink envelope remain provisional.
   Suggested packages: MCP6004-I/P PDIP-14; SN74AHCT125N PDIP-14;
   L7805CV TO-220; BAT41 DO-35 (1=K, 2=A). Match capacitor voltage ratings.
   Firmware, PCB layout and hardware validation remain to be done.
@@ -225,6 +239,12 @@ Check without overwriting an edited schematic:
   python3 scripts/verify_teensy.py /tmp/pacemaker.net
   kicad-cli sch erc --exit-code-violations -o /tmp/pacemaker-erc.rpt pacemaker.kicad_sch
 
+Footprint assignment (after exporting /tmp/pacemaker.net):
+  python3 scripts/assign_footprints.py
+  Re-export the netlist, then run:
+  python3 scripts/verify_footprints.py /tmp/pacemaker.net
+  Schematic rebuilds preserve assignments from footprint-plan.json.
+
 scripts/convert_schematic.py recreates the ORIGINAL revision. Do not run
 it on this branch unless intentionally restoring the original circuit.
 On this Mac, kicad-cli is /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli.
@@ -248,3 +268,7 @@ Design sources:
   Power entry parts:
   https://www.te.com/en/product-640445-4.html
   https://www.laird.com/products/inductive-components-emc-components-and-ferrite-cores/ferrite-beads-on-wire/28c0236-series/28c0236-0jw-10
+
+  Control family drawings:
+  https://www.ttelectronics.com/TTElectronics/media/ProductFiles/Datasheets/P09x.pdf
+  https://www.nkkswitches.com/pdf/MN_ToggleSections_DP.pdf

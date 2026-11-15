@@ -10,6 +10,7 @@ import convert_schematic as b
 from kicad_sexp import parse,dump,child,children,value,property_value
 
 ROOT=b.ROOT
+FOOTPRINTS=json.loads((ROOT/'footprint-plan.json').read_text()) if (ROOT/'footprint-plan.json').exists() else {}
 q,n,pt,uid,effects,prop,stroke=b.q,b.n,b.pt,b.uid,b.effects,b.prop,b.stroke
 REMOVE={'U2','U3','C1','C2','C4','C8','C13'}|{f'R{i}' for i in list(range(1,19))+list(range(35,43))}|{f'D{i}' for i in range(1,5)}
 NET_RENAME={'V+':'+V_IN','V-':'-V_IN','PE':'GND','N$32':'PWM_ENV_5V','N$33':'PWM_CUTOFF_5V','N$34':'PWM_ACCENT_5V','N$35':'PWM_DECAY_5V','N$44':'CV_ENV','N$43':'CV_ACCENT','N$42':'CV_CUTOFF','N$41':'CV_DECAY'}
@@ -279,7 +280,7 @@ used={'1':'GND','27':'GND','28':'+5V','26':'+3V3','16':'ADC_ENV','17':'ADC_CUTOF
 for num,pos in t.items():
     if num in used:connect_net(used[num],pos,-5.08 if int(num)<=14 else 5.08,0,180 if int(num)<=14 else 0)
     else:nc(ctrl,pos,'U7:'+num)
-note(ctrl,'U7 pin numbers = 28 header positions, NOT GPIO IDs.\nUSB-up: left top-to-bottom 1..14; right bottom-to-top 15..28.\nUnderside pads are unused. Footprint assignment pending.',233.68,121.92,1.016)
+note(ctrl,'U7 pin numbers = 28 header positions, NOT GPIO IDs.\nUSB-up: left top-to-bottom 1..14; right bottom-to-top 15..28.\nUnderside pads unused. Match physical header numbering.',233.68,121.92,1.016)
 note(ctrl,'CUT THE TEENSY VUSB-VIN LINK BEFORE CONNECTING USB.\nExternal +5 V supplies VIN; USB is for data/programming.\nDo not power this assembly through USB.',233.68,134.62,1.27)
 for i,ch in enumerate(channels):
     y=157.48+i*22.86
@@ -303,6 +304,17 @@ bleed=r('R64','1k',205.74,274.32);connect_net('+3V3',bleed['1'],-2.54);connect_n
 note(ctrl,'ADC scale = 0.6 x CV; divider load 250k; pole ~2.65 kHz.\nFirmware: calibrate 0.5..4.5 V to 0..100% duty to emulate original.\nStart with 100 kHz PWM on GPIO 2,3,4,5; verify carrier bleed on hardware.\nClamp currents are limited by 100k; verify powered/unpowered overrange on bench.',20.32,279.4,1.016)
 
 def write_sheet(path,items,uuid,page,title):
+    if FOOTPRINTS:
+        assigned=[]
+        for item in items:
+            node=parse(item)
+            if node[0]=='symbol':
+                ref=property_value(node,'Reference')
+                if ref in FOOTPRINTS:
+                    for field in children(node,'property'):
+                        if value(field[1])=='Footprint':field[2]=q(FOOTPRINTS[ref]['footprint'])
+            assigned.append(dump(node))
+        items=assigned
     embeds=[s.replace('(symbol '+q(name),'(symbol '+q('pacemaker:'+name),1) for name,s in LIBS.items()]
     content=f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {uuid}) (paper "A3") (title_block (title {q(title)}) (date "2026-11-15") (rev "T4 banana proto") (company "Based on Open Music Labs pacemaker") (comment 1 "Bipolar +/-12 V or +/-15 V; banana sockets; linear +5 V supply.")) (lib_symbols '+ '\n'.join(embeds)+')\n'+'\n'.join(items)+f'\n(sheet_instances (path "/" (page {q(page)}))) (embedded_fonts no))\n'
     (ROOT/path).write_text(content)
