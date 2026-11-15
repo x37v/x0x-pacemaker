@@ -1,6 +1,6 @@
 {
   "ACCENT1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
@@ -85,7 +85,7 @@
     "status": "package assigned; exact BOM dimensions to verify"
   },
   "CUTOFF1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
@@ -100,7 +100,7 @@
     "status": "wire-pin termination; confirm pin diameter"
   },
   "DECAY1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
@@ -110,7 +110,7 @@
     "status": "wire-pin termination; confirm pin diameter"
   },
   "ENVMOD1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
@@ -125,47 +125,47 @@
     "status": "wire-pin termination; confirm pin diameter"
   },
   "J1": {
-    "value": "~",
+    "value": "Header 1x6",
     "footprint": "pacemaker:PinHeader_1x06_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "J2": {
-    "value": "~",
+    "value": "Header 1x6",
     "footprint": "pacemaker:PinHeader_1x06_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "J3": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "J6": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "J7": {
-    "value": "~",
+    "value": "Header 1x2",
     "footprint": "pacemaker:PinHeader_1x02_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "J8": {
-    "value": "~",
+    "value": "Header 1x2",
     "footprint": "pacemaker:PinHeader_1x02_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "J20": {
-    "value": "~",
+    "value": "Ground mount (provisional)",
     "footprint": "pacemaker:MountingHole_3.2mm_M3_Pad_Eagle",
     "status": "PROVISIONAL grounded mounting hole; bracket location pending"
   },
   "J22": {
-    "value": "~",
+    "value": "Ground mount (provisional)",
     "footprint": "pacemaker:MountingHole_3.2mm_M3_Pad_Eagle",
     "status": "PROVISIONAL grounded mounting hole; bracket location pending"
   },
   "J23": {
-    "value": "~",
+    "value": "Ground mount (provisional)",
     "footprint": "pacemaker:MountingHole_3.2mm_M3_Pad_Eagle",
     "status": "PROVISIONAL grounded mounting hole; bracket location pending"
   },
@@ -280,22 +280,22 @@
     "status": "package assigned; exact BOM dimensions to verify"
   },
   "RES1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "RES2": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
   "S1": {
-    "value": "~",
+    "value": "ON-ON-ON",
     "footprint": "pacemaker:NKK_MN24_Panel_Wires_DRAFT",
     "status": "NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending"
   },
   "S2": {
-    "value": "~",
+    "value": "ON-ON-ON",
     "footprint": "pacemaker:NKK_MN24_Panel_Wires_DRAFT",
     "status": "NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending"
   },
@@ -315,7 +315,7 @@
     "status": "wire-pin termination; confirm pin diameter"
   },
   "TUNE1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },
@@ -355,7 +355,7 @@
     "status": "wire-pin termination; confirm pin diameter"
   },
   "VOL1": {
-    "value": "~",
+    "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
     "status": "2.54 mm cable header; check x0x-heart harness orientation"
   },

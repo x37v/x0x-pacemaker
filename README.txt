@@ -2,7 +2,7 @@ x0x-heart pacemaker — Teensy 4.0 / banana revision
 
 Open pacemaker.kicad_pro in KiCad, then pacemaker.kicad_sch.
 Enter the "Teensy CV controller" sheet for the new ADC/PWM circuit.
-pacemaker.pdf contains both printable A3 sheets. All symbols are editable
+pacemaker.pdf contains all three printable A3 sheets. All symbols are editable
 and embedded; pacemaker.kicad_sym supplies the same project-local symbols.
 
 Git history:
@@ -14,7 +14,7 @@ What changed:
 - Replaced U2/LM339, U3/LM555 and their CV conversion network with U7/Teensy
   4.0, four buffered ADC inputs, and four 5 V hardware-PWM output channels.
 - Removed 37 obsolete conversion parts; replaced 11 switched jacks with
-  banana sockets. There are now 125 physical components.
+  banana sockets. There are now 133 physical components.
 - Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAT41
   clamps limit excursions; MCP6004 buffers drive the Teensy's internal ADC.
   Each input has a 1 nF filter (~2.65 kHz) and a 100 ohm / 1 nF ADC network.
@@ -78,7 +78,8 @@ Banana panel interface:
   make the four modulation ADC channels measure bipolar voltages.
 
 Supply and range:
-  J0 pins 1/2 = -V_IN; 3..8 = GND; 9/10 = +V_IN.
+  J0 pins: 1 = +V_RAW, 2/3 = GND, 4 = -V_RAW.
+  FB1/FB2 feed the filtered +V_IN/-V_IN rails.
   Changing between +/-12 V and +/-15 V does not change the intended CV
   range, logic levels, analog gains or frequency responses. It changes
   TL072 clipping headroom and regulator dissipation. There is no range switch.
@@ -109,8 +110,7 @@ Pin map (GPIO numbers used by firmware):
   with USB at top, left side top-to-bottom is 1..14, right side
   bottom-to-top is 15..28. GPIO 14/15/16/17 are pads 16/17/18/19;
   GPIO 2/3/4/5 are pads 4/5/6/7; VIN=28, 3V3=26, GND=1 and 27.
-  Underside pads are unused and not modeled. A future footprint must
-  match this numbering explicitly; do not assume another Teensy footprint
+  Underside pads are unused and not modeled. The project-local footprint matches this numbering; do not assume another Teensy footprint
   uses it. The mapping follows PJRC's Teensy 4.0 reference card.
 
 Firmware requirements (firmware is not included in this schematic revision):
@@ -135,7 +135,7 @@ Firmware requirements (firmware is not included in this schematic revision):
   mode, or 0 V in CV mode with no patch. The switches are entirely analog;
   firmware reads the selected input normally. Pitch is not sampled or generated.
 
-Mechanical layout brief (pending PCB implementation):
+Mechanical layout brief and placement assumptions:
 - Through-hole components are preferred. Use axial resistors and diodes,
   leaded capacitors and ferrite beads, DIP ICs (with socket clearance),
   and through-hole connectors where suitable parts are available.
@@ -144,7 +144,8 @@ Mechanical layout brief (pending PCB implementation):
   Input clamps D5..D12 now use leaded BAT41 (DO-35, cathode band = pin 1).
 - New panel, with columns on 1 inch (25.4 mm) centers. Prefer eight
   control positions vertically; exact vertical pitch is still to be set.
-  Six rows remain an option if placement requires it.
+  The placement study uses 0.75 inch (19.05 mm) vertical spacing;
+  this pitch and the proposed four-column width need panel review.
 - Current inventory is eight pots, eleven bananas and four switches:
   23 panel positions. Three columns of eight provide 24 positions;
   four columns of six also provide 24. Four columns of eight would allow
@@ -153,8 +154,8 @@ Mechanical layout brief (pending PCB implementation):
   Preferred control families: Prism Random Voltage Generator BOM at
   https://www.mouser.com/en/Tools/Project/Share?AccessId=92d6719f9b
 - Target board height is approximately 5.7 inches (144.8 mm).
-  Components, pots and switches face the panel; plan Teensy and power
-  connector on the rear. Check through-hole tails and rear module clearance.
+  Components, pots and switches face the panel; place Teensy, power
+  connector and the heatsinked regulator on the rear. Check through-hole tails and rear module clearance.
 - Cabinet depth is generous. Mount x0x-heart perpendicular to the panel
   using the owner's bracket attached through pots or banana sockets.
   Bracket dimensions and mounting clearances are needed before final layout.
@@ -190,10 +191,12 @@ Noise and layout:
   guarantee of rail +/-0.3 V clamping or power-off protection.
 
 Build status and limits:
-  The PCB is empty pending the placement phase. All 133 components now
+  pacemaker.kicad_pcb contains an UNROUTED placement study. All 133 components
   have project-local through-hole footprints in pacemaker.pretty. Original
   Eagle P$ pad names are preserved using explicitly remapped footprints.
   footprint-plan.json records each assignment and its verification limits.
+  Local stock footprint copies derive from the KiCad 10 footprint library;
+  modified pad numbers preserve this project's legacy symbol mapping.
   Pots use the TT P0915N family, based on P0915N-FC20BR50K. Preserve each
   original value/taper: VR1 1M audio; VR2/5/6 50k audio; VR3/4/7/8 50k linear.
   S3/S4 use wired terminations for the panel-mounted NKK MN12SS1W01.
@@ -207,7 +210,7 @@ Build status and limits:
   J20/J22/J23 mounting holes and the U6 heatsink envelope remain provisional.
   Suggested packages: MCP6004-I/P PDIP-14; SN74AHCT125N PDIP-14;
   L7805CV TO-220; BAT41 DO-35 (1=K, 2=A). Match capacitor voltage ratings.
-  Firmware, PCB layout and hardware validation remain to be done.
+  Firmware, placement refinement, routing and hardware validation remain.
 
   The four ADC input networks limit current for accidental +/-15 V input
   excursions while powered; this is not an ESD or hot-plug qualification.
@@ -217,6 +220,26 @@ Build status and limits:
   valuable equipment. Negative CV clips to the low end; it is not measured
   as a bipolar modulation range. The gate, slide, pitch and audio interfaces retain their original
   protection circuitry and are not covered by the new ADC input network.
+
+Placement study:
+  The first conservative three-column packing pass (76.2 x 144.78 mm)
+  left four capacitors outside the outline; see validation/three-column-fit.json.
+  This is evidence of a cramped first pass, not proof that three columns
+  are impossible. The current review draft uses four columns while keeping
+  eight rows: 101.6 x 144.78 mm board, with 25.4 x 19.05 mm panel grid.
+  All 133 footprints fit, with no courtyard bounding-box overlaps or
+  components outside the outline. Rear Teensy, MTA and regulator areas
+  are conservatively reserved against front-side component bodies.
+  USB cable access is reserved at the bottom edge. Heatsink volume is a
+  provisional reservation, not a selected or thermally validated part.
+  The panel-facing view is preview/pcb-front.svg; rear view is
+  preview/pcb-rear.svg. validation/placement.json contains control centers
+  and all component coordinates. This is NOT a panel drilling template.
+  No tracks, vias or copper zones are present. A continuous ground plane
+  is intended for the routing phase. No fabrication files have been made.
+  Still needed: panel/standoff/bracket dimensions, final switch contact
+  mapping, MTA drawing check, heatsink selection, local ADC/PWM route
+  optimization and silkscreen cleanup. Do not manufacture this draft.
 
 Validation:
   KiCad 10.0.8 opens and exports all three sheets. ERC: zero errors/warnings.
@@ -228,6 +251,11 @@ Validation:
   DC return paths and absence of a direct +5 V connection to either
   external accent/decay socket in both stable positions.
   See validation/connectivity.json and validation/erc.rpt.
+  Footprint pad coverage/polarity checks pass for all 133 components.
+  PCB-to-netlist checks cover 387 pads; native schematic parity is clean.
+  See validation/pcb-connectivity.json and validation/pcb-drc.json.
+  PCB DRC still reports unrouted connections and silkscreen issues;
+  the board is intentionally not fabrication-ready.
   Original baseline reports are validation/original-*. The old conversion
   notes are reference/README-original.txt. ERC does not verify analog
   performance, thermal behavior, assembly or firmware.
@@ -244,6 +272,11 @@ Footprint assignment (after exporting /tmp/pacemaker.net):
   Re-export the netlist, then run:
   python3 scripts/verify_footprints.py /tmp/pacemaker.net
   Schematic rebuilds preserve assignments from footprint-plan.json.
+
+Placement rebuild (OVERWRITES PCB; use only before manual layout edits):
+  Run scripts/build_placement.py using KiCad's bundled Python with pcbnew.
+  On this Mac: /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
+  Then: python3 scripts/verify_board.py /tmp/pacemaker.net
 
 scripts/convert_schematic.py recreates the ORIGINAL revision. Do not run
 it on this branch unless intentionally restoring the original circuit.

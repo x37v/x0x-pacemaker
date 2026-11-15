@@ -47,6 +47,7 @@ newrefs |= banana_refs|{'S3','S4','J0','FB1','FB2','R70','R71','C32','C33','C34'
 if set(components)!=set(refs.values())|newrefs:errors.append('Component inventory mismatch')
 for name,p in parts.items():
     expected={'U6':'L7805CV + heatsink','C10':'100uF/35V','C12':'100uF/35V'}.get(name,p.get('value'))
+    expected={'ACCENT1': 'Header 1x3', 'CUTOFF1': 'Header 1x3', 'DECAY1': 'Header 1x3', 'ENVMOD1': 'Header 1x3', 'RES1': 'Header 1x3', 'RES2': 'Header 1x3', 'TUNE1': 'Header 1x3', 'VOL1': 'Header 1x3', 'J3': 'Header 1x3', 'J6': 'Header 1x3', 'J1': 'Header 1x6', 'J2': 'Header 1x6', 'J7': 'Header 1x2', 'J8': 'Header 1x2', 'J20': 'Ground mount (provisional)', 'J22': 'Ground mount (provisional)', 'J23': 'Ground mount (provisional)', 'S1': 'ON-ON-ON', 'S2': 'ON-ON-ON'}.get(refs[name],expected)
     actualvalue=components[refs[name]].findtext('value')
     if actualvalue=='~':actualvalue=''
     if expected is not None and expected!=actualvalue:errors.append({'value_changed':name,'expected':expected,'actual':actualvalue})

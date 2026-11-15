@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Independently compare every PCB pad with the exported schematic netlist."""
+import json
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+from kicad_sexp import parse, child, children, value
+
+root=Path(__file__).resolve().parents[1]
+schematic=ET.parse(sys.argv[1]).getroot()
+board=parse((root/'pacemaker.kicad_pcb').read_text())
+expected={}
+for net in schematic.findall('nets/net'):
+    name=net.get('name')
+    if name.startswith('unconnected-'):name=name.replace('/','{slash}')
+    for p in net.findall('node'):expected[(p.get('ref'),p.get('pin'))]=name
+actual={}; refs=set();errors=[];paths=[]
+for fp in children(board,'footprint'):
+    props={value(p[1]):value(p[2]) for p in children(fp,'property')}
+    ref=props['Reference'];refs.add(ref)
+    paths.append(value(child(fp,'path')[1]))
+    side=value(child(fp,'layer')[1])
+    if side!=('B.Cu' if ref in ('U7','J0','U6') else 'F.Cu'):errors.append('Wrong board side '+ref)
+    for pad in children(fp,'pad'):
+        number=value(pad[1]);n=child(pad,'net')
+        if number and n:actual[(ref,number)]=value(n[-1])
+if refs!={p.get('ref') for p in schematic.findall('components/comp')}:errors.append('Component inventory mismatch')
+if len(paths)!=len(set(paths)):errors.append('Duplicate schematic instance paths')
+for pin in set(expected)|set(actual):
+    if expected.get(pin)!=actual.get(pin):errors.append({'pad':pin,'expected':expected.get(pin),'actual':actual.get(pin)})
+for typ in ('segment','arc','via','zone'):
+    if children(board,typ):errors.append('Unexpected routing object '+typ)
+uuids=[]
+def collect(node):
+    for x in node:
+        if isinstance(x,list):
+            if x[0]=='uuid':uuids.append(value(x[1]))
+            else:collect(x)
+collect(board)
+if len(uuids)!=len(set(uuids)):errors.append('Duplicate board UUIDs')
+report={'status':'FAIL' if errors else 'PASS','components':len(refs),'pads_checked':len(expected),
+        'schematic_paths_unique':len(paths)==len(set(paths)),'unrouted':True,'errors':errors}
+print(json.dumps(report,indent=2));sys.exit(bool(errors))

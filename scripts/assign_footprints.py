@@ -34,6 +34,8 @@ def save(name,node):
 
 def copy(lib,name,mapping=None,suffix=''):
     node=parse((SYSTEM/(lib+'.pretty')/(name+'.kicad_mod')).read_text())
+    if lib=='MountingHole':
+        child(node,'attr')[:]=['attr','through_hole']
     for pad in children(node,'pad'):
         if mapping and value(pad[1]) in mapping:pad[1]=q(mapping[value(pad[1])])
     return save(name+suffix,node)
@@ -52,7 +54,7 @@ wire=custom('Panel_Wire_Pin',pad('1',0,0,1,2.4)+rect(-1.7,-1.7,1.7,1.7),
 mta=custom('MTA156_640445_4_DRAFT',
            ''.join(pad(str(i+1),0,i*3.96,1.4,2.8,'rect' if i==0 else 'circle') for i in range(4))+
            rect(-3.81,-1.985,3.81,13.865,'F.Fab')+rect(-4.31,-2.485,4.31,14.365)+
-           '(fp_text user "+  0  0  -" (at 5 5.94 90) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15))))',
+           ''.join(f'(fp_text user "{label}" (at 5 {i*3.96} 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15))))' for i,label in enumerate(['+','0V','0V','-'])),
            'TE 640445-4: 3.96 mm pitch; nominal 15.85 x 7.62 mm body. DRAFT: verify drill and friction-lock orientation against customer drawing before fabrication. Pin 1 positive.')
 teensy=custom('Teensy40_Header28',
              ''.join(pad(str(i+1),-7.62,-16.51+i*2.54,1,1.8,'rect' if i==0 else 'circle')+pad(str(28-i),7.62,-16.51+i*2.54,1,1.8) for i in range(14))+
@@ -84,9 +86,9 @@ for pp in children(node,'pad'):
 pot=save('Potentiometer_TT_P0915N_Eagle',node)
 # These are wire termination footprints, NOT solder-lug PCB land patterns.
 # Envelope reserves the panel switch body; actual panel standoff still TBD.
-spdt=custom('NKK_MN12_Panel_Wires', ''.join(pad(str(i+1),0,(i-1)*2.54,1,2) for i in range(3))+rect(-4.5,-7,4.5,7),
+spdt=custom('NKK_MN12_Panel_Wires', ''.join(pad(str(i+1),0,(i-1)*2.54,1,2) for i in range(3))+rect(-4.5,-7,4.5,7)+rect(-4.5,-7,4.5,7,'F.Fab'),
             'Panel-mounted MN12SS1W01 solder-lug switch, wired to three PCB holes. 2 common, 1 CV, 3 FULL. Body envelope only; not a direct-mount footprint.')
-dpdt=custom('NKK_MN24_Panel_Wires_DRAFT', ''.join(pad('P$'+str(i+1),-2.54 if i<3 else 2.54,(-2.54+i*2.54) if i<3 else (10.16-i*2.54),1,2) for i in range(6))+rect(-7,-7,7,7),
+dpdt=custom('NKK_MN24_Panel_Wires_DRAFT', ''.join(pad('P$'+str(i+1),-2.54 if i<3 else 2.54,(-2.54+i*2.54) if i<3 else (10.16-i*2.54),1,2) for i in range(6))+rect(-7,-7,7,7)+rect(-7,-7,7,7,'F.Fab'),
             'DRAFT wired termination for three-position double-pole switch. MN24 family candidate; original Eagle P$ terminal IDs preserved. Verify center-state/contact wiring before assembly; not a direct-mount footprint.')
 
 for c in net.findall('components/comp'):

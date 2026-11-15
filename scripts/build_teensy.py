@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the two-sheet Teensy revision. Overwrites schematic/library files.
+"""Generate the three-sheet Teensy revision. Overwrites schematic/library files.
 
 The original converter provides untouched source geometry and pin mappings.
 Removed conversion circuitry is replaced with named nets to a controller sheet.
@@ -19,6 +19,7 @@ REPLACE=REMOVE|JACKS|{'J0'}
 NET_RENAME.update({'N$66':'GATE_IN','N$68':'ACCENT_GATE','N$70':'SLIDE_GATE','N$84':'PITCH_CV','N$36':'VCF_AUDIO_IN','N$59':'VCF_AUDIO_OUT','N$60':'VCA_AUDIO_OUT'})
 LIBS=dict(b.SYMBOLS)
 PINS={}
+MECHANICAL_VALUES={'ACCENT1': 'Header 1x3', 'CUTOFF1': 'Header 1x3', 'DECAY1': 'Header 1x3', 'ENVMOD1': 'Header 1x3', 'RES1': 'Header 1x3', 'RES2': 'Header 1x3', 'TUNE1': 'Header 1x3', 'VOL1': 'Header 1x3', 'J3': 'Header 1x3', 'J6': 'Header 1x3', 'J1': 'Header 1x6', 'J2': 'Header 1x6', 'J7': 'Header 1x2', 'J8': 'Header 1x2', 'J20': 'Ground mount (provisional)', 'J22': 'Ground mount (provisional)', 'J23': 'Ground mount (provisional)', 'S1': 'ON-ON-ON', 'S2': 'ON-ON-ON'}
 seq=0
 
 def label(items,name,pos,angle=0):
@@ -119,6 +120,7 @@ for s in b.items:
         for p in children(node,'property'):
             if value(p[1])=='Value':
                 p[2]=q({'+12V':'+V_IN','-12V':'-V_IN'}.get(value(p[2]),value(p[2])))
+                if property_value(node,'Reference') in MECHANICAL_VALUES:p[2]=q(MECHANICAL_VALUES[property_value(node,'Reference')])
                 if property_value(node,'Reference')=='U6':p[2]=q('L7805CV + heatsink')
                 if property_value(node,'Reference') in ('C10','C12'):p[2]=q('100uF/35V')
     root.append(dump(node))

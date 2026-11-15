@@ -1,0 +1,26 @@
+{
+  "stage": "unrouted placement study",
+  "board_mm": [
+    76.2,
+    144.78
+  ],
+  "footprints": 133,
+  "unplaced": [
+    "C31",
+    "C32",
+    "C33",
+    "C9"
+  ],
+  "courtyard_box_overlaps": [],
+  "outside_outline": [
+    "C31",
+    "C32",
+    "C33",
+    "C9"
+  ],
+  "limits": [
+    "Courtyard packing is not routing or assembly validation.",
+    "Control wiring and mechanical mounting are provisional.",
+    "No tracks, vias, copper zones or manufacturing outputs."
+  ]
+}
