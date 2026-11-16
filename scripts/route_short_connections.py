@@ -16,7 +16,7 @@ b=k.LoadBoard(str(ROOT/'pacemaker.kicad_pcb'))
 assert not list(b.GetTracks()), 'Run only on the unrouted placement'
 M=k.FromMM
 CLEAR=M(.27)  # slight margin above the 0.25 mm design rule
-EDGE=M(.52)
+EDGE=M(.52)  # conservative margin above OSH Park 2-layer 0.381 mm minimum
 def point(p):return p.x,p.y
 def box(shape):
     bb=shape.BBox();return bb.GetX(),bb.GetY(),bb.GetRight(),bb.GetBottom()

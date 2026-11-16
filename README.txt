@@ -294,8 +294,25 @@ Routing draft and continuation:
   Placement checkpoint: 33f6a87; project-settings checkpoint: 174d832.
   Default tracks/clearance: 0.25/0.25 mm; main supply tracks: 0.8 mm;
   +3V3 tracks: 0.5 mm; proposed vias: 0.8 mm diameter / 0.4 mm drill.
-  Board-edge clearance: 0.5 mm. These are draft rules, not a selected
-  manufacturer's stackup or fabrication approval.
+  Fabrication target: OSH Park standard 2-layer, nominal 1.6 mm / 1 oz.
+  KiCad manufacturing limits follow OSH Park's published 2-layer rules:
+    Track width / copper clearance / connection width: 0.1524 mm (6 mil).
+    Annular ring: 0.127 mm (5 mil); via diameter: 0.508 mm (20 mil).
+    Through drill: 0.254 mm (10 mil).
+    Copper-to-hole and hole-to-hole: 0.127 mm (5 mil).
+    Copper-to-edge: 0.381 mm (15 mil), including all internal cutouts.
+  The net classes retain the wider routing defaults above. Initial routing
+  keeps at least 0.5 mm edge clearance, and ground outlines remain inset
+  0.5 mm. The 0.8/0.4 mm via default has a 0.2 mm annular ring.
+  Use ordinary through vias only; this service does not offer blind or
+  buried vias. No microvias are planned, despite KiCad's required numeric
+  microvia-limit fields. The 6.8 mm-wide banana openings exceed OSH Park's
+  1.01 mm interior milling tool diameter; final connector fit still needs
+  the existing mechanical review.
+  Sources checked 2026-11-15:
+    https://docs.oshpark.com/services/two-layer/
+    https://docs.oshpark.com/design-tools/kicad/kicad-design-rules/
+  These settings do not constitute fabrication approval.
   Initial paths use KiCad shape collision checks, prefer the rear layer,
   and preserve all component positions. They are not optimized for noise:
   review PWM/ADC/audio separation and local return paths before fabrication.

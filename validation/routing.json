@@ -21,5 +21,22 @@
     "PWM/ADC/audio return paths need layout review.",
     "Silkscreen and mechanical details remain provisional.",
     "Full autorouter unavailable; prepared routing/pacemaker.dsn for continuation."
-  ]
+  ],
+  "fabrication_target": "OSH Park standard 2-layer (1.6 mm, 1 oz)",
+  "rules_verified_on": "2026-11-15",
+  "fabrication_rule_sources": [
+    "https://docs.oshpark.com/services/two-layer/",
+    "https://docs.oshpark.com/design-tools/kicad/kicad-design-rules/"
+  ],
+  "manufacturing_minima_mm": {
+    "min_clearance": 0.1524,
+    "min_connection": 0.1524,
+    "min_copper_edge_clearance": 0.381,
+    "min_hole_clearance": 0.127,
+    "min_hole_to_hole": 0.127,
+    "min_through_hole_diameter": 0.254,
+    "min_track_width": 0.1524,
+    "min_via_annular_width": 0.127,
+    "min_via_diameter": 0.508
+  }
 }
