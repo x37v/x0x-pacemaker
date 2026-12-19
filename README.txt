@@ -280,6 +280,12 @@ Placement study:
   showing the actual cutouts is preview/pcb-front-3d.png. The panel-center
   diagram is preview/panel-grid.svg. The rear view is
   preview/pcb-rear.svg, with a 3D view at preview/pcb-rear-3d.png.
+  preview/silk-front.svg and preview/silk-rear.svg show only the printed
+  markings with Edge.Cuts for orientation. The rear view is mirrored.
+  Reference fields are on F.Silkscreen and B.Silkscreen. The project
+  footprints omit duplicate Fab references. Display silk with Fab for an
+  assembly drawing. Panel captions and clearance notes on Dwgs.User do
+  not print on the PCB.
   validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
   The two-layer board has 753 track segments, eight through vias and

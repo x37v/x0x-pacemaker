@@ -115,7 +115,7 @@ for row,refs in enumerate(grid):
             fix(ref,x-2.5 if ref.startswith('VR') else x,y+7.5 if ref.startswith('VR') else y,angle=angle,role='panel')
             if 'Cinch_108_0903' in plan[ref]['footprint']:
                 fps[ref].Reference().SetPosition(v(OX+x,OY+y+(-10 if row==len(grid)-1 else 10)))
-            text(labels[ref],x,y-5,size=1)
+            text(labels[ref],x,y+(4.65 if row==3 else -5),size=1)
             panel.append({'reference':ref,'column':col+1,'row':row+1,'x_mm':x,'y_mm':y})
         line((OX+x-2,OY+y),(OX+x+2,OY+y),k.Dwgs_User,.05)
         line((OX+x,OY+y-2),(OX+x,OY+y+2),k.Dwgs_User,.05)
@@ -210,7 +210,7 @@ text('F = pots, switches and jacks; B = all support components',W/2,H+4,size=1)
 text('NOT FOR FABRICATION: switch wiring, brackets, heatsink and standoff TBD',W/2,H+7,size=1)
 for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)
-    text(name,(b[0]+b[2])/2,b[3]+1,size=.7)
+    text(name,(b[0]+b[2])/2,(b[1]+1.5 if name.startswith("U6") else b[3]-1.3),size=.7)
 
 collisions=[]
 refs=list(boxes)

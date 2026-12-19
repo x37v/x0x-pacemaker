@@ -24,6 +24,11 @@ manifest={}
 
 def save(name,node):
     node[1]=q(name)
+    # The reference field already prints on silk. Avoid a second, often
+    # coincident designator when displaying Fab and silk together.
+    for text in children(node,'fp_text'):
+        if value(text[2])=='${REFERENCE}' and value(child(text,'layer')[1])=='F.Fab':
+            node.remove(text)
     # Avoid reusing library UUIDs across derived footprints.
     def strip(n):
         n[:]=[v for v in n if not (isinstance(v,list) and v[0]=='uuid')]
