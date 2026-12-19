@@ -3,10 +3,10 @@
   "original_components_retained": 60,
   "obsolete_components_removed": 37,
   "switched_jacks_replaced": 11,
-  "new_or_replaced_components": 73,
-  "total_components": 133,
+  "new_or_replaced_components": 79,
+  "total_components": 139,
   "retained_original_pins_checked": 198,
-  "retained_original_net_groups_checked": 72,
+  "retained_original_net_groups_checked": 74,
   "controller_channels_checked": 4,
   "selector_states": [
     {

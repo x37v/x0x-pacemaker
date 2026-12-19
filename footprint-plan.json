@@ -279,6 +279,11 @@
     "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
     "status": "package assigned; exact BOM dimensions to verify"
   },
+  "R72": {
+    "value": "100k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
   "RES1": {
     "value": "Header 1x3",
     "footprint": "pacemaker:PinHeader_1x03_P2.54mm_Vertical",
@@ -639,6 +644,11 @@
     "footprint": "pacemaker:CP_Radial_D6.3mm_P2.50mm",
     "status": "package assigned; exact BOM dimensions to verify"
   },
+  "D13": {
+    "value": "1N4148",
+    "footprint": "pacemaker:D_DO-35_SOD27_P7.62mm_Horizontal",
+    "status": "1N4148; pad 1 cathode, pad 2 anode"
+  },
   "FB1": {
     "value": "28C0236-0JW-10",
     "footprint": "pacemaker:LairdTech_28C0236-0JW-10",
@@ -654,6 +664,11 @@
     "footprint": "pacemaker:MTA156_640445_4_DRAFT",
     "status": "DRAFT: verify header drawing orientation and hole size"
   },
+  "JP1": {
+    "value": "Short = stock",
+    "footprint": "pacemaker:PinHeader_1x02_P2.54mm_Vertical",
+    "status": "2.54 mm decay bypass shunt"
+  },
   "R70": {
     "value": "2.2R",
     "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
@@ -661,6 +676,21 @@
   },
   "R71": {
     "value": "2.2R",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R73": {
+    "value": "499k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R74": {
+    "value": "180k",
+    "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+    "status": "package assigned; exact BOM dimensions to verify"
+  },
+  "R75": {
+    "value": "100k",
     "footprint": "pacemaker:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
     "status": "package assigned; exact BOM dimensions to verify"
   }

@@ -38,12 +38,23 @@ original_connected=set().union(*expected_original)
 expected_original.extend(frozenset({p}) for p in original_pins-original_connected)
 actual={net.get('name'):frozenset((p.get('ref'),p.get('pin')) for p in net.findall('node')) for net in netlist.findall('nets/net')}
 errors=[]
+# Two original pairs are split by the tune and decay options.
+for pair in [(('VR7','P$2'),('TUNE1','2')),(('VR1','P$3'),('DECAY1','3'))]:
+    expected_original.remove(frozenset(pair))
+    expected_original.extend(frozenset([pin]) for pin in pair)
 projected=[pins & original_pins for pins in actual.values() if pins & original_pins]
 if collections.Counter(projected)!=collections.Counter(expected_original):
     errors.append({'original_topology_changed':{'missing':[sorted(x) for x in set(expected_original)-set(projected)],'unexpected':[sorted(x) for x in set(projected)-set(expected_original)]}})
 components={c.get('ref'):c for c in netlist.findall('components/comp')}
 newrefs={'U7','U8','U9'}|{f'R{i}' for i in range(44,70)}|{f'C{i}' for i in range(18,32)}|{f'D{i}' for i in range(5,13)}
 newrefs |= banana_refs|{'S3','S4','J0','FB1','FB2','R70','R71','C32','C33','C34','C35'}
+options={'R72':'100k','R73':'499k','JP1':'Short = stock','R74':'180k','R75':'100k','D13':'1N4148'}
+newrefs.update(options)
+for ref,val in options.items():
+    if ref not in components or components[ref].findtext('value')!=val:
+        errors.append({'option_value':ref})
+dnp={r for r,c in components.items() if c.find("property[@name='dnp']") is not None}
+if dnp!={'D13','R75'}:errors.append({'unexpected_DNP':sorted(dnp)})
 if set(components)!=set(refs.values())|newrefs:errors.append('Component inventory mismatch')
 for name,p in parts.items():
     expected={'U6':'L7805CV + heatsink','C10':'100uF/35V','C12':'100uF/35V'}.get(name,p.get('value'))
@@ -58,6 +69,16 @@ def check(name,pins):
 def group(pins):
     wanted=frozenset(pins)
     if wanted not in actual.values():errors.append({'missing_exact_group':sorted(wanted)})
+
+group([('TUNE1','2'),('R72','1')])
+group([('VR7','P$2'),('R72','2')])
+check('DP',[('VR1','P$3'),('JP1','1'),('R73','1')])
+check('DH',[('DECAY1','3'),('JP1','2'),('R73','2')])
+check('RES_W',[('VR3','P$2'),('RES1','2'),('R30','P$1'),('R74','1')])
+check('VCF_MIX',[('U1','3'),('R30','P$2'),('R34','P$2'),('R74','2')])
+check('AW',[('ACCENT1','2'),('VR4','P$2'),('D13','2')])
+group([('D13','1'),('R75','2')])
+check('RA',[('RES2','3'),('VR8','P$1'),('R75','1')])
 
 # Pin numbering independently checked against PJRC's card (GPIO IDs differ).
 channels=[('ENV','ENVMOD_CV1','16','4','3','2','1','2','3',('J3','3')),

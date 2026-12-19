@@ -8,7 +8,6 @@ This is a placement study, not a fabrication release or routing optimization.
 import json
 import re
 import sys
-import math
 from html import escape
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -40,6 +39,7 @@ for c in net.findall('components/comp'):
     fp.SetReference(ref);fp.SetValue(c.findtext('value').replace('~',''))
     fp.SetFPID(k.LIB_ID('pacemaker',fpname))
     fp.SetAttributes(k.FP_THROUGH_HOLE)
+    fp.SetDNP(c.find("property[@name='dnp']") is not None)
     for field in c.findall('fields/field'):
         if field.get('name').startswith('Eagle_'):
             fp.SetField(field.get('name'),field.text or '')
@@ -125,56 +125,84 @@ fix('U7',63.5,125.8,angle=90,back=True,role='rear Teensy')
 fps['U7'].Reference().SetPosition(v(OX+63.5,OY+137.2))
 fix('J0',25.4,114,angle=180,back=True,role='rear power')
 # Keep regulator at an edge, with an explicit provisional heatsink reservation.
-fix('U6',88.9,99,back=True,role='rear regulator')
-reserved=[('U6 heatsink provisional',(78,93,100,104)),('USB access',(82.3,121.8,101,129.8))]
+fix('U6',5.08,99,back=True,role='rear regulator')
+reserved=[('U6 heatsink provisional',(1,93,23,104)),('USB access',(82.3,121.8,101,129.8))]
 # Grounded legacy mounting holes remain provisional; do not drill a panel from these.
 for ref,x,y in [('J20',26,23.5),('J22',26,H-6),('J23',5.5,48)]:fix(ref,x,y,role='provisional mount')
 
-# Greedy courtyard packing, biased toward already placed connected devices and
-# sensible broad functional areas. No copper routing or ground fills are added.
-connections={ref:set() for ref in fps}
-for n in net.findall('nets/net'):
-    members={p.get('ref') for p in n.findall('node')}
-    if len(members)>12:continue  # shared power/ground are not useful placement anchors
-    for ref in members:connections[ref].update(members-{ref})
-critical={'C28':('U8','4'),'C29':('U9','14'),'C30':('U7','28'),'C31':('U7','26'),
-          'C32':('FB1','2'),'C33':('FB2','2'),'C18':('U6','P$1'),'C19':('U6','P$3'),
-          'C3':('U1','8'),'C9':('U1','4'),'C14':('U4','14'),'C15':('U5','14')}
-def target(ref):
-    if ref in critical:
-        parent,pin=critical[ref]
-        if parent in placed:
-            pp=next(p for p in fps[parent].Pads() if p.GetNumber()==pin).GetPosition()
-            return mm(pp.x)-OX,mm(pp.y)-OY
-    if ref in ('FB1','FB2','C32','C33','C34','C35','R70','R71'):return (15,117)
-    if ref in ('C10','C11','C12','C18','C19'):return (85,98)
-    if ref in ('U8','U9') or (ref.startswith('R') and ref[1:].isdigit() and 44<=int(ref[1:])<=64) or (ref.startswith('C') and ref[1:].isdigit() and 20<=int(ref[1:])<=31) or ref.startswith('D'):return (48,110)
-    if ref in ('U1','C3','C9','C16','C17'):return (50,30)
-    return (32,64)
-def size(ref):
-    b=move(ref,0,0);return (b[2]-b[0])*(b[3]-b[1])
-remaining=sorted(set(fps)-set(placed),key=lambda ref:(0 if ref.startswith('U') or ref.startswith('FB') else 1 if ref in critical else 2,-size(ref),ref))
+# Keep the high impedance nodes around U8 on the ADC side of U7.
+# The PWM driver and logic occupy a separate strip by the right edge.
+fix('U8',47.625,83.185)
+fix('U9',80.01,88.265,angle=180)
+fix('U5',71.755,81.28)
+fix('U4',71.755,61.595)
+fix('U1',22.225,66.675)
+for i in range(4):
+    # Vertical cap, signal pad closest to Teensy. Keep clear of ACCENT_IN1.
+    fix('C'+str(21+2*i),46.355+3.81*i,109.22,angle=270)
+    fix('R'+str(46+4*i),46.355+3.81*i,96.2,angle=270)
+
+# Rear passives and connectors optimized for pad-to-pad distances.
+# Coordinates in mm relative to the upper left board corner, then degrees.
+for ref,pose in json.loads((ROOT/'rear-placement.json').read_text()).items():
+    assert ref not in placed,ref
+    fix(ref,*pose)
+assert set(placed)==set(fps)
 unplaced=[]
-for ref in remaining:
-    best=None
-    tx,ty=target(ref)
-    neighbors=[] if ref in critical else [placed[r] for r in connections[ref] if r in placed]
-    for angle in (0,90):
-        b=move(ref,0,0,angle)
-        x0=math.ceil((.8-b[0])/1.27);x1=math.floor((W-.8-b[2])/1.27)
-        y0=math.ceil((.8-b[1])/1.27);y1=math.floor((H-.8-b[3])/1.27)
-        for iy in range(y0,y1+1):
-            y=iy*1.27
-            for ix in range(x0,x1+1):
-                x=ix*1.27;bb=(x+b[0],y+b[1],x+b[2],y+b[3])
-                if any(overlap(bb,other) for other in boxes.values()):continue
-                if any(overlap(bb,other) for _,other in reserved):continue
-                score=math.hypot(x-tx,y-ty)
-                if neighbors:score+=sum(math.hypot(x-p[0],y-p[1]) for p in neighbors)/len(neighbors)
-                if best is None or score<best[0]:best=(score,x,y,angle)
-    if best:fix(ref,best[1],best[2],best[3])
+
+# Four GND pads with insufficient thermal spokes on the selected route.
+for ref,pin in [('U4','7'),('U5','7'),('U5','12'),('U5','13')]:
+    pad=fps[ref].FindPadByNumber(pin)
+    assert pad.GetNetname()=='GND'
+    pad.SetLocalZoneConnection(k.ZONE_CONNECTION_FULL)
+
+def silk_bounds(item):
+    bb=item.GetBoundingBox()
+    return mm(bb.GetX())-OX,mm(bb.GetY())-OY,mm(bb.GetRight())-OX,mm(bb.GetBottom())-OY
+
+# Keep designators close to their components, including inside the unfilled
+# body rectangle on axial resistors. Avoid holes and pads on either side.
+keep={layer:[] for layer in (k.F_SilkS,k.B_SilkS)}
+for fp in fps.values():
+    for pad in fp.Pads():
+        for obs in keep.values():obs.append(silk_bounds(pad))
+    for item in fp.GraphicalItems():
+        if item.GetLayer() in keep:keep[item.GetLayer()].append(silk_bounds(item))
+        if item.GetLayer()==k.Edge_Cuts:
+            for obs in keep.values():obs.append(silk_bounds(item))
+for ref in sorted(fps,key=lambda r:(not re.fullmatch('R[0-9]+',r),-len(r),r)):
+    fp=fps[ref]
+    field=fp.Reference()
+    layer=field.GetLayer()
+    x1,y1,x2,y2=boxes[ref]
+    cx,cy=(x1+x2)/2,(y1+y2)/2
+    if re.fullmatch('R[0-9]+',ref):
+        field.SetPosition(v(OX+cx,OY+cy))
+        field.SetTextAngleDegrees(90 if y2-y1>x2-x1 else 0)
     else:
-        unplaced.append(ref);fix(ref,W+15+(len(unplaced)%5)*18,10+(len(unplaced)//5)*20,role='OFF BOARD: needs space')
+        best=None
+        near=[a for a in keep[layer] if overlap(a,boxes[ref],10)]
+        for angle in (0,90):
+            field.SetTextAngleDegrees(angle)
+            field.SetPosition(v(OX+cx,OY+cy))
+            l,t,r,b=silk_bounds(field)
+            for dx in range(-24,25):
+                for dy in range(-24,25):
+                    x,y=dx*.25,dy*.25
+                    score=x*x+y*y+.5*bool(angle)
+                    if best and score>=best[0]:continue
+                    box=l+x,t+y,r+x,b+y
+                    if not inside(box) or any(overlap(box,a,.18) for a in near):continue
+                    best=(score,x,y,angle)
+        if best:
+            _,x,y,angle=best
+            field.SetPosition(v(OX+cx+x,OY+cy+y))
+            field.SetTextAngleDegrees(angle)
+        else:
+            # DIP centers and the narrow panel gap are clear in native DRC.
+            field.SetTextAngleDegrees(90)
+            field.SetPosition(v(OX+cx,OY+cy))
+    keep[layer].append(silk_bounds(field))
 
 text('PLACEMENT STUDY - UNROUTED',W/2,-7,size=1.5)
 text('101.6 x 144.78 mm | 1 inch x 1 inch panel grid | 6 rows',W/2,-3,size=1)
@@ -184,15 +212,20 @@ for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)
     text(name,(b[0]+b[2])/2,b[3]+1,size=.7)
 
-k.SaveBoard(str(ROOT/'pacemaker.kicad_pcb'),board)
 collisions=[]
 refs=list(boxes)
 for i,a in enumerate(refs):
     for b in refs[i+1:]:
         if overlap(boxes[a],boxes[b],0):collisions.append([a,b])
+outside=[r for r,b in boxes.items() if not inside(b)]
+obstructions=[(r,name) for r,b in boxes.items() for name,area in reserved
+              if r not in ('U6','U7') and overlap(b,area,0)]
+if collisions or outside or obstructions:
+    raise SystemExit(f'Placement failed: {collisions=} {outside=} {obstructions=}')
+k.SaveBoard(str(ROOT/'pacemaker.kicad_pcb'),board)
 report={'stage':'unrouted placement study','board_mm':[W,H], 'grid_pitch_mm':[GRID_PITCH,GRID_PITCH], 'grid_rows':len(grid), 'grid_columns':len(grid[0]), 'panel':panel,
         'footprints':len(fps),'unplaced':unplaced,'courtyard_box_overlaps':collisions,
-        'outside_outline':[r for r,b in boxes.items() if not inside(b)],
+        'outside_outline':outside,
         'placement':{ref:{'x_mm':p[0],'y_mm':p[1],'rotation':p[2],'side':p[3],'role':roles[ref]} for ref,p in sorted(placed.items())},
         'limits':['Courtyard packing is not routing or assembly validation.','Control wiring and mechanical mounting are provisional.','No tracks, vias, copper zones or manufacturing outputs.']}
 (ROOT/'validation/placement.json').write_text(json.dumps(report,indent=2)+'\n')

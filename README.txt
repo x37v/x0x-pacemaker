@@ -1,5 +1,8 @@
 x0x-heart pacemaker — Teensy 4.0 / banana revision
 
+See MODIFICATIONS.md for assembly options, the x0x-heart mod guide,
+layout comparisons and the prototype noise test plan.
+
 Open pacemaker.kicad_pro in KiCad, then pacemaker.kicad_sch.
 Enter the "Teensy CV controller" sheet for the new ADC/PWM circuit.
 pacemaker.pdf contains all three printable A3 sheets. All symbols are editable
@@ -14,7 +17,7 @@ What changed:
 - Replaced U2/LM339, U3/LM555 and their CV conversion network with U7/Teensy
   4.0, four buffered ADC inputs, and four 5 V hardware-PWM output channels.
 - Removed 37 obsolete conversion parts; replaced 11 switched jacks with
-  banana sockets. There are now 133 physical components.
+  banana sockets. There are now 139 footprints including two DNP options.
 - Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAT41
   clamps limit excursions; MCP6004 buffers drive the Teensy's internal ADC.
   Each input has a 1 nF filter (~2.65 kHz) and a 100 ohm / 1 nF ADC network.
@@ -22,8 +25,9 @@ What changed:
   downstream digital switching inputs still require PWM; no DAC is needed.
 - Pitch CV remains directly wired from CV_IN1 to J1 pin 5, with a new 1M
   pulldown to define the unplugged state. No pitch is sampled or generated.
-  The original audio stages, pots, waveform switches and downstream
-  gate/slide/accent logic retain their connectivity. Jack normalization
+  R72 narrows tuning and R73/JP1 extends decay. R74 adjusts the VCF output
+  mix. D13/R75 provide an optional accent branch, normally unpopulated.
+  Waveform switches and downstream gate/slide/accent logic are retained. Jack normalization
   is replaced by resistors and two explicit source-selector switches.
 - Supply labels are +V_IN / -V_IN: use either +/-12 V or +/-15 V DC.
   The same BOM serves both. C10/C12 are specified as 100 uF / 35 V.
@@ -211,7 +215,7 @@ Noise and layout:
   guarantee of rail +/-0.3 V clamping or power-off protection.
 
 Build status and limits:
-  pacemaker.kicad_pcb contains an UNROUTED placement study. All 133 components
+  pacemaker.kicad_pcb contains a routed prototype. All 139 components
   have project-local through-hole footprints in pacemaker.pretty. Original
   Eagle P$ pad names are preserved using explicitly remapped footprints.
   footprint-plan.json records each assignment and its verification limits.
@@ -262,8 +266,8 @@ Placement study:
   are impossible. That was an earlier eight-row study. The current draft
   uses four columns and six rows on a 101.6 x 144.78 mm board, with a
   25.4 x 25.4 mm panel grid.
-  All 133 footprints fit, with no courtyard bounding-box overlaps or
-  components outside the outline. All 107 support components mount on
+  All 139 footprints fit, with no courtyard bounding-box overlaps or
+  components outside the outline. All 113 support components mount on
   the rear; the 23 panel controls and three mechanical hole footprints
   remain on the front. Packing conservatively keeps rear bodies clear
   of the panel controls and their through-hole tails. Rear component
@@ -278,17 +282,11 @@ Placement study:
   preview/pcb-rear.svg, with a 3D view at preview/pcb-rear-3d.png.
   validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
-  The board now has an initial two-layer routing pass: 216 track segments
-  join 104 signal/power connections. Two filled GND pours connect every
-  ground pad, with thermal reliefs and isolated islands removed. There
-  are no vias yet; through-hole pads connect the layers. Native DRC still
-  reports 74 unconnected signal/power links and 63 silkscreen issues, but
-  no copper clearance, edge clearance or schematic parity violations.
-  This is an incomplete routing draft. No fabrication files have been made.
-  Still needed: panel/standoff/bracket dimensions, final switch contact
-  mapping, MTA drawing check, heatsink selection, local ADC/PWM route
-  optimization and silkscreen cleanup. Do not manufacture this draft.
-
+  The two-layer board has 753 track segments, eight through vias and
+  two filled GND pours. KiCad reports zero unconnected items, zero DRC
+  violations and zero schematic parity issues. Mechanical verification,
+  thermal tests and noise measurements remain open. Do not fabricate
+  until the provisional items have been resolved.
 
 Routing draft and continuation:
   Placement checkpoint: 33f6a87; project-settings checkpoint: 174d832.
@@ -313,34 +311,25 @@ Routing draft and continuation:
     https://docs.oshpark.com/services/two-layer/
     https://docs.oshpark.com/design-tools/kicad/kicad-design-rules/
   These settings do not constitute fabrication approval.
-  Initial paths use KiCad shape collision checks, prefer the rear layer,
-  and preserve all component positions. They are not optimized for noise:
-  review PWM/ADC/audio separation and local return paths before fabrication.
-  GND pours exist on both layers; these are interrupted by routing and
-  cutouts, so neither layer should be treated as an unbroken ground plane.
-  Native DRC confirms all GND pads are connected after the current fill.
-  A complete autorouter is not installed in this session, and shell
-  downloads are unavailable. The remaining routing can use the native
-  macOS Freerouting executable from its official release page:
-  https://github.com/freerouting/freerouting/releases/latest
-  Put the executable in tools/ (local binaries are not committed).
-  Run it locally with the prepared DSN, excluding the Ground net class:
-    tools/freerouting -de routing/pacemaker.dsn -do routing/pacemaker.ses -inc Ground
-  The DSN includes the initial tracks, two copper layers, supply net
-  classes and all 11 banana cutout keepouts. It deliberately omits pours;
-  KiCad refills the ground after session import. Do not manufacture DSN.
-  Using KiCad's bundled Python:
-    scripts/route_board.py import routing/pacemaker.ses
-  Then run native PCB DRC with schematic parity and inspect all remaining
-  connections and copper. A successful router exit does not prove DRC clean.
-  scripts/route_board.py prepare refreshes DSN from the current board and
-  refills ground; refill only updates pours. scripts/route_short_connections.py
-  is for an unrouted board only. build_placement.py now refuses to overwrite
-  tracks/pours unless --replace-routing is explicitly supplied.
+  Rear parts use the positions in scripts/build_placement.py and
+  rear-placement.json. Freerouting CLI 2.6.0 completed the initial
+  KiCad routes, including GND. Always refill the two ground pours
+  and run native DRC with schematic parity after routing changes.
+  Both ground fills contain interruptions. See MODIFICATIONS.md for
+  the sensitive-net measurements and remaining tradeoffs.
+
+  routing/pacemaker.dsn is an exchange snapshot of the routed root board.
+  scripts/route_board.py export refreshes it without saving the PCB.
+  The exchange keepouts around all 11 cutouts have 9% extra radial margin.
+  The cutouts themselves are unchanged. Use the PCB as the source of truth.
+  scripts/route_board.py prepare, import and refill rewrite the board
+  and recreate both GND pours. Use a copy to test new routing sessions.
+  scripts/route_short_connections.py is for an unrouted board only.
+  routing/candidate/ documents the previous unmodified comparison board.
 
 Daughterboard option:
   Prefer keeping Teensy on the main board. The six-row placement fits all
-  133 components with Teensy on the rear, so no daughterboard or ribbon
+  139 components with Teensy on the rear, so no daughterboard or ribbon
   connector has been added. Routing and final assembly may still affect
   the fit. A remote controller board remains an accepted fallback if needed.
   If used, move the ADC input conditioning with Teensy, provide local power
@@ -350,22 +339,22 @@ Daughterboard option:
 
 Validation:
   KiCad 10.0.8 opens and exports all three sheets. ERC: zero errors/warnings.
-  All 198 pins on the 60 retained original non-jack components retain the
-  original net-group connectivity (72 groups, including unused pins).
+  All 198 original pins on 60 retained components are checked against the
+  Eagle baseline with two intentional net splits for R72 and R73/JP1.
+  The verifier also checks the VCF mix, accent branch and DNP choices.
   Checks cover all new channel nets, rails, values, diode polarity, the
   direct pitch connection plus its pulldown, all 11 banana terminal maps,
   and both positions of each source switch. The selector checks verify
   DC return paths and absence of a direct +5 V connection to either
   external accent/decay socket in both stable positions.
   See validation/connectivity.json and validation/erc.rpt.
-  Footprint pad coverage/polarity checks pass for all 133 components.
+  Footprint pad coverage/polarity checks pass for all 139 components.
   All 11 banana openings are closed internal outlines with offset wire pads;
   all 23 pot, switch and banana centers are checked against the six-row,
   one-inch square panel grid.
-  PCB-to-netlist checks cover 387 pads; native schematic parity is clean.
+  PCB-to-netlist checks cover 399 pads; native schematic parity is clean.
   See validation/pcb-connectivity.json and validation/pcb-drc.json.
-  PCB DRC still reports unrouted connections and silkscreen issues;
-  the board is intentionally not fabrication-ready.
+  The board is a prototype pending mechanical and electrical tests.
   Original baseline reports are validation/original-*. The old conversion
   notes are reference/README-original.txt. ERC does not verify analog
   performance, thermal behavior, assembly or firmware.
@@ -386,7 +375,8 @@ Footprint assignment (after exporting /tmp/pacemaker.net):
 Placement rebuild (OVERWRITES PCB; use only before manual layout edits):
   Run scripts/build_placement.py using KiCad's bundled Python with pcbnew.
   On this Mac: /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
-  Then: python3 scripts/verify_board.py /tmp/pacemaker.net --routing
+  For placement only, run python3 scripts/verify_board.py /tmp/pacemaker.net
+  Add --routing after routing and filling both ground zones.
 
 scripts/convert_schematic.py recreates the ORIGINAL revision. Do not run
 it on this branch unless intentionally restoring the original circuit.

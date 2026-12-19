@@ -1,26 +1,20 @@
 {
-  "stage": "incomplete initial routing pass",
+  "stage": "fully connected two-layer prototype",
   "copper_layers": 2,
-  "track_segments": 216,
-  "vias": 0,
-  "track_length_mm": 1688.83,
+  "track_segments": 753,
+  "vias": 8,
+  "track_length_mm": 3942.37,
   "segments_per_layer": {
-    "B.Cu": 171,
-    "F.Cu": 45
+    "F.Cu": 245,
+    "B.Cu": 508
   },
   "ground_zones": 2,
-  "unconnected_items": 74,
+  "unconnected_items": 0,
   "unconnected_ground_items": 0,
-  "drc_violations_by_type": {
-    "silk_overlap": 52,
-    "silk_over_copper": 11
-  },
+  "drc_violations_by_type": {},
   "schematic_parity_issues": 0,
   "limitations": [
-    "74 signal/power connections remain unrouted.",
-    "PWM/ADC/audio return paths need layout review.",
-    "Silkscreen and mechanical details remain provisional.",
-    "Full autorouter unavailable; prepared routing/pacemaker.dsn for continuation."
+    "See MODIFICATIONS.md for noise, assembly and bench checks."
   ],
   "fabrication_target": "OSH Park standard 2-layer (1.6 mm, 1 oz)",
   "rules_verified_on": "2026-11-15",
@@ -38,5 +32,57 @@
     "min_track_width": 0.1524,
     "min_via_annular_width": 0.127,
     "min_via_diameter": 0.508
+  },
+  "adc_capacitor_to_pin_mm": {
+    "C21": 5.08,
+    "C23": 4.39,
+    "C25": 4.01,
+    "C27": 4.01
+  },
+  "net_copper_mm": {
+    "ADC_ACCENT": 14.62,
+    "ADC_CUTOFF": 15.15,
+    "ADC_DECAY": 14.62,
+    "ADC_ENV": 15.68,
+    "Net-(R24-2)": 83.7,
+    "Net-(R27-2)": 155.03,
+    "Net-(U9A-Y)": 3.26,
+    "Net-(U9B-Y)": 3.0,
+    "Net-(U9C-Y)": 3.55,
+    "Net-(U9D-Y)": 12.22,
+    "PITCH_CV": 10.8,
+    "PWM_ACCENT_3V3": 48.78,
+    "PWM_ACCENT_5V": 51.98,
+    "PWM_CUTOFF_3V3": 46.1,
+    "PWM_CUTOFF_5V": 3.87,
+    "PWM_DECAY_3V3": 78.48,
+    "PWM_DECAY_5V": 31.41,
+    "PWM_ENV_3V3": 55.64,
+    "PWM_ENV_5V": 4.65,
+    "SENSE_ACCENT": 30.35,
+    "SENSE_CUTOFF": 30.36,
+    "SENSE_DECAY": 59.7,
+    "SENSE_ENV": 42.31
+  },
+  "pwm_vs_adc_sense_pitch": {
+    "strict_crossings": 0,
+    "longest_parallel_segment_within_2mm": 0.79,
+    "pair": [
+      "PWM_DECAY_3V3",
+      "ADC_ENV"
+    ]
+  },
+  "pwm_including_U5_vs_audio": {
+    "strict_crossings": 0,
+    "longest_parallel_segment_within_2mm": 0.0,
+    "pair": null
+  },
+  "pwm_including_U5_vs_adc_sense_pitch_buffers": {
+    "strict_crossings": 0,
+    "longest_parallel_segment_within_2mm": 0.79,
+    "pair": [
+      "PWM_DECAY_3V3",
+      "ADC_ENV"
+    ]
   }
 }

@@ -35,6 +35,11 @@ def save(name,node):
 
 def copy(lib,name,mapping=None,suffix=''):
     node=parse((SYSTEM/(lib+'.pretty')/(name+'.kicad_mod')).read_text())
+    if lib=='Diode_THT':
+        # The cathode band and square pad remain. The extra K ran into adjacent parts.
+        for text in children(node,'fp_text'):
+            if value(text[2])=='K' and value(child(text,'layer')[1])=='F.SilkS':
+                node.remove(text)
     if lib=='MountingHole':
         child(node,'attr')[:]=['attr','through_hole']
     for pad in children(node,'pad'):
@@ -70,7 +75,7 @@ wire=custom('Cinch_108_0903_Panel_Clearance',
 mta=custom('MTA156_640445_4_DRAFT',
            ''.join(pad(str(i+1),0,i*3.96,1.4,2.8,'rect' if i==0 else 'circle') for i in range(4))+
            rect(-3.81,-1.985,3.81,13.865,'F.Fab')+rect(-4.31,-2.485,4.31,14.365)+
-           ''.join(f'(fp_text user "{label}" (at 5 {i*3.96} 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15))))' for i,label in enumerate(['+','0V','0V','-'])),
+           ''.join(f'(fp_text user "{label}" (at 3 {i*3.96} 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness .15))))' for i,label in enumerate(['+','0V','0V','-'])),
            'TE 640445-4: 3.96 mm pitch; nominal 15.85 x 7.62 mm body. DRAFT: verify drill and friction-lock orientation against customer drawing before fabrication. Pin 1 positive.')
 teensy=custom('Teensy40_Header28',
              ''.join(pad(str(i+1),-7.62,-16.51+i*2.54,1,1.8,'rect' if i==0 else 'circle')+pad(str(28-i),7.62,-16.51+i*2.54,1,1.8) for i in range(14))+
@@ -116,12 +121,13 @@ for c in net.findall('components/comp'):
     elif part=='Banana':fp=wire;status='Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit'
     elif ref in ('S1','S2'):fp=dpdt;status='NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending'
     elif ref in ('S3','S4'):fp=spdt;status='NKK MN12SS1W01 solder lug: wired PCB holes, not direct-mount pads; evaluate gold-contact variant for low-level CV'
+    elif ref=='JP1':fp=copy('Connector_PinHeader_2.54mm','PinHeader_1x02_P2.54mm_Vertical');status='2.54 mm decay bypass shunt'
     elif ref=='J0':fp=mta;status='DRAFT: verify header drawing orientation and hole size'
     elif ref=='U7':fp=teensy;status='header numbering checked; socket height/USB clearance pending'
     elif ref.startswith('FB'):fp=copy('Ferrite_THT','LairdTech_28C0236-0JW-10');status='manufacturer-specific library footprint'
     elif re.fullmatch(r'R[0-9]+',ref):
         fp=copy('Resistor_THT','R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',mapping,'_Eagle' if old else '')
-    elif re.fullmatch(r'D[0-9]+',ref):fp=copy('Diode_THT','D_DO-35_SOD27_P7.62mm_Horizontal');status='BAT41; pad 1 cathode, pad 2 anode'
+    elif re.fullmatch(r'D[0-9]+',ref):fp=copy('Diode_THT','D_DO-35_SOD27_P7.62mm_Horizontal');status=val+'; pad 1 cathode, pad 2 anode'
     elif re.fullmatch(r'C[0-9]+',ref):
         pol='CAPACITOR-POL' in part or ref in ('C30','C34','C35')
         if pol:

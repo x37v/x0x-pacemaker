@@ -20,6 +20,7 @@ for net in schematic.findall('nets/net'):
     name=net.get('name')
     if name.startswith('unconnected-'):name=name.replace('/','{slash}')
     for p in net.findall('node'):expected[(p.get('ref'),p.get('pin'))]=name
+dnp={c.get('ref') for c in schematic.findall('components/comp') if c.find("property[@name='dnp']") is not None}
 actual={}; refs=set();errors=[];paths=[]; banana_cutouts=0
 bananas={c.get('ref') for c in schematic.findall('components/comp') if c.find('libsource').get('part')=='Banana'}
 panel={p['reference']:p for p in json.loads((root/'validation/placement.json').read_text())['panel']}
@@ -32,6 +33,8 @@ for ref,p in panel.items():
 for fp in children(board,'footprint'):
     props={value(p[1]):value(p[2]) for p in children(fp,'property')}
     ref=props['Reference'];refs.add(ref)
+    if ('dnp' in (child(fp,'attr') or [])) != (ref in dnp):
+        errors.append('DNP mismatch '+ref)
     paths.append(value(child(fp,'path')[1]))
     side=value(child(fp,'layer')[1])
     expected_side='F.Cu' if ref in panel or ref in ('J20','J22','J23') else 'B.Cu'

@@ -1,7 +1,7 @@
 {
   "method": "KiCad geometry-checked initial paths; no vias",
-  "connections_added": 104,
-  "segments": 216,
+  "connections_added": 156,
+  "segments": 328,
   "ground": "filled separately",
   "requires_native_drc": true
 }

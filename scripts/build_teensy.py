@@ -46,7 +46,7 @@ def pin(num,name,x,y,angle,kind='passive',length=2.54):
 def poly(points):return '(polyline (pts '+' '.join('(xy '+pt(p)+')' for p in points)+f') {stroke(.254)} (fill (type none)))'
 def rectangle(x1,y1,x2,y2):return f'(rectangle (start {x1} {y1}) (end {x2} {y2}) {stroke(.254)} (fill (type background)))'
 def lib(name,units,hide=False):
-    prefix={'R':'R','C':'C','C_POL':'C','C_POL_REV':'C','Schottky':'D','Banana':'J','SW_SPDT':'S','MTA156_4':'J','Ferrite':'FB'}.get(name,'U')
+    prefix={'R':'R','ShortR':'R','Link':'JP','SignalDiode':'D','C':'C','C_POL':'C','C_POL_REV':'C','Schottky':'D','Banana':'J','SW_SPDT':'S','MTA156_4':'J','Ferrite':'FB'}.get(name,'U')
     LIBS[name]=f'(symbol {q(name)} (pin_names (offset 1.016){" (hide yes)" if hide else ""}) (in_bom yes) (on_board yes) '+prop('Reference',prefix,hide=True)+prop('Value',name,hide=True)+' '.join(f'(symbol {q(name+"_"+str(i)+"_1")} {s})' for i,s in enumerate(units,1))+')'
 
 def place(items,name,ref,val,x,y,unit=1,angle=0,path=None,fields=None):
@@ -71,6 +71,9 @@ lib('C',[poly([(-.762,-2.54),(-.762,2.54)])+poly([(.762,-2.54),(.762,2.54)])+pin
 for name,side in [('C_POL',1),('C_POL_REV',-1)]:
     lib(name,[poly([(-.762,-2.54),(-.762,2.54)])+poly([(.762,-2.54),(.762,2.54)])+poly([(side*2,-2),(side*4,-2)])+poly([(side*3,-3),(side*3,-1)])+pin('1','',-5.08,0,0,length=4.318)+pin('2','',5.08,0,180,length=4.318)],True)
 lib('Schottky',[poly([(-1.27,0),(1.27,1.905),(1.27,-1.905),(-1.27,0)])+poly([(-2.032,1.905),(-1.27,1.905),(-1.27,-1.905),(-.508,-1.905)])+pin('1','K',-5.08,0,0,length=3.81)+pin('2','A',5.08,0,180,length=3.81)],True)
+lib('ShortR',[rectangle(-1.27,.635,1.27,-.635)+pin('1','',-2.54,0,0,length=1.27)+pin('2','',2.54,0,180,length=1.27)],True)
+lib('Link',[rectangle(-2.54,1.27,2.54,-1.27)+pin('1','',-5.08,0,0)+pin('2','',5.08,0,180)],True)
+lib('SignalDiode',[poly([(-1.27,0),(1.27,1.905),(1.27,-1.905),(-1.27,0)])+poly([(-1.27,1.905),(-1.27,-1.905)])+pin('1','K',-5.08,0,0,length=3.81)+pin('2','A',5.08,0,180,length=3.81)],True)
 lib('Ferrite',[rectangle(-2.54,1.27,2.54,-1.27)+poly([(-1.27,-1.27),(1.27,1.27)])+pin('1','',-5.08,0,0)+pin('2','',5.08,0,180)],True)
 lib('MTA156_4',[rectangle(-5.08,10.16,5.08,-10.16)+''.join(pin(str(i+1),name,10.16,7.62-i*5.08,180,length=5.08) for i,name in enumerate(['+V','0V','0V','-V']))])
 # One conductive terminal per socket: no sleeve or switching contact.
@@ -130,6 +133,21 @@ for name,segment,affected in segments:
     # wiring and the replaced CV converter wiring need reconstruction.
     prs=segment.findall('pinref')
     preserve_signal=name not in ('PE','+5V','V+','V-') and any(p.get('part') in JACKS for p in prs) and any(p.get('part') not in REPLACE|b.SUPPLY for p in prs)
+    if name=='N$10':
+        wire(root,(149.86,30.48),(152.4,30.48))
+        wire(root,(152.4,30.48),(154.94,30.48))
+        continue
+    if name=='N$16':
+        # The original drawing has only 5.08 mm between the two wiper pins.
+        place(root,'ShortR','R72','100k',213.36,30.48,fields=((213.36,29.04),(213.36,31.92)))
+        continue
+    if name=='N$15':
+        wire(root,(180.34,33.02),(182.88,33.02))
+        wire(root,(182.88,33.02),(182.88,38.1))
+        label(root,'DH',(182.88,38.1),180)
+        wire(root,(190.5,38.1),(190.5,40.64))
+        label(root,'DP',(190.5,40.64),180)
+        continue
     if preserve_signal:
         for w in segment.findall('wire'):wire(root,b.world(b.xy(w,'1')),b.world(b.xy(w,'2')))
         for j in segment.findall('junction'):junction(root,b.world(b.xy(j)))
@@ -148,7 +166,12 @@ for name,segment,affected in segments:
             end=(round(pos[0]-5.08*dx,6),round(pos[1]+5.08*dy,6))
             wire(root,pos,end);label(root,net,end,180 if dx>0 else 0)
     else:
-        for w in segment.findall('wire'):wire(root,b.world(b.xy(w,'1')),b.world(b.xy(w,'2')))
+        for w in segment.findall('wire'):
+            start,end=b.world(b.xy(w,'1')),b.world(b.xy(w,'2'))
+            if name=='N$5' and end==(284.48,68.58):
+                wire(root,start,(284.48,60.96))
+                start=(284.48,60.96)
+            wire(root,start,end)
         for j in segment.findall('junction'):junction(root,b.world(b.xy(j)))
 
 # New hierarchical controller sheet. Signal labels are global across sheets.
@@ -210,7 +233,7 @@ for ref,val,x,rail in [('C18','330nF/50V',294.64,'+V_IN'),('C19','100nF/25V',330
 
 # Dedicated power-entry sheet, replacing the old Eurorack connector.
 POWER_ID=uid('power-sheet'); POWER_ROOT=uid('power-root')
-root.append(f'(sheet (at 345.44 50.8) (size 55.88 20.32) (stroke (width .254) (type default)) (fill (color 0 0 0 0)) (uuid {POWER_ID}) '+prop('Sheetname','MTA power entry',(345.44,49.53),size=1.27,justify='left')+prop('Sheetfile','power.kicad_sch',(345.44,72.39),size=1.27,justify='left')+f'(instances (project "pacemaker" (path "/{b.NS}" (page "3")))))')
+root.append(f'(sheet (at 345.44 50.8) (size 55.88 20.32) (stroke (width .254) (type default)) (fill (color 0 0 0 0)) (uuid {POWER_ID}) '+prop('Sheetname','MTA power and options',(345.44,49.53),size=1.27,justify='left')+prop('Sheetfile','power.kicad_sch',(345.44,72.39),size=1.27,justify='left')+f'(instances (project "pacemaker" (path "/{b.NS}" (page "3")))))')
 power=[]
 ps=place(power,'MTA156_4','J0','MTA-156 / 640445-4',45.72,63.5,path=POWER_ID,
          fields=((45.72,48.26),(45.72,78.74)))
@@ -233,9 +256,30 @@ for ref,raw,filtered,y in [('FB1','+V_RAW','+V_IN',48.26),('FB2','-V_RAW','-V_IN
     # ground terminal positive explicitly; footprints implement that mapping.
     note(power,'+ at GND (pin 1)' if idx else '+ at rail (pin 2)',271.78,y+24.13,1.016)
 note(power,'POWER ENTRY | MTA-156 | +/-12 V OR +/-15 V',25.4,22.86,2.032)
-note(power,'Pin 1 / triangle end = POSITIVE; pins 2/3 = 0 V; pin 4 = NEGATIVE.\nBoth ground contacts connect directly to the continuous ground plane.\nConnector is on the REAR of the PCB; view and cable polarity must match.',25.4,165.1,1.524)
+note(power,'Pin 1 / triangle end = POSITIVE; pins 2/3 = 0 V; pin 4 = NEGATIVE.\nBoth ground contacts connect directly to the ground network.\nConnector is on the REAR of the PCB; view and cable polarity must match.',25.4,165.1,1.524)
 note(power,'FB1/FB2: through-hole ferrite, 5 A rating, 10 milliohm maximum DCR.\nR70/C34 and R71/C35: damping branches; values are prototype starting points.\nBeads may be replaced by wire links for noise comparison. No bead in ground.\nKeep regulator bypass capacitors at U6. Verify filter ringing and load transients.',25.4,195.58,1.27)
 
+# Assembly options on sheet 3. Only the tune resistor is inline on sheet 1.
+wire(root,(152.4,30.48),(152.4,29.21))
+junction(root,(152.4,30.48))
+label(root,'AW',(152.4,29.21))
+label(root,'RA',(91.44,38.1),180)
+label(root,'RES_W',(284.48,60.96),180)
+label(root,'VCF_MIX',(284.48,83.82),180)
+note(power,'INTERFACE OPTIONS  /  See MODIFICATIONS.md',190.5,165.1,1.8)
+for ref,val,x,y,left_net,right_net in [
+    ('R73','499k',222.25,186.69,'DP','DH'),
+    ('JP1','Short = stock',222.25,207.01,'DP','DH'),
+    ('R74','180k',222.25,232.41,'RES_W','VCF_MIX'),
+    ('R75','100k',336.55,207.01,'RA',None)]:
+    pp=place(power,'Link' if ref=='JP1' else 'R',ref,val,x,y,path=POWER_ID)
+    label(power,left_net,pp['1'],180)
+    if right_net:label(power,right_net,pp['2'])
+diode=place(power,'SignalDiode','D13','1N4148',356.87,207.01,path=POWER_ID)
+wire(power,pp['2'],diode['1'])
+label(power,'AW',diode['2'])
+note(power,'DP = decay pot, DH = decay header. Open JP1 for extended decay.\nR74 in parallel with R30 changes the VCF output mix. Omit for stock.',190.5,252.73)
+note(power,'OPTIONAL ACCENT BOOST (DNP)\nAW = accent wiper, RA = RES2 pin 3.\nFit both D13 and R75 only for bench trials.',307.34,184.15)
 ctrl=[]
 def p(name,ref,val,x,y,**kwargs):return place(ctrl,name,ref,val,x,y,path=SHEET_ID,**kwargs)
 def connect_net(name,pos,dx=0,dy=0,angle=None):
@@ -312,16 +356,17 @@ def write_sheet(path,items,uuid,page,title):
             node=parse(item)
             if node[0]=='symbol':
                 ref=property_value(node,'Reference')
+                if ref in ('R75','D13'):child(node,'dnp')[1]='yes'
                 if ref in FOOTPRINTS:
                     for field in children(node,'property'):
                         if value(field[1])=='Footprint':field[2]=q(FOOTPRINTS[ref]['footprint'])
             assigned.append(dump(node))
         items=assigned
     embeds=[s.replace('(symbol '+q(name),'(symbol '+q('pacemaker:'+name),1) for name,s in LIBS.items()]
-    content=f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {uuid}) (paper "A3") (title_block (title {q(title)}) (date "2026-11-15") (rev "T4 banana proto") (company "Based on Open Music Labs pacemaker") (comment 1 "Bipolar +/-12 V or +/-15 V; banana sockets; linear +5 V supply.")) (lib_symbols '+ '\n'.join(embeds)+')\n'+'\n'.join(items)+f'\n(sheet_instances (path "/" (page {q(page)}))) (embedded_fonts no))\n'
-    (ROOT/path).write_text(content)
+    content=f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid {uuid}) (paper "A3") (title_block (title {q(title)}) (date "2026-12-19") (rev "T4 banana proto") (company "Based on Open Music Labs pacemaker") (comment 1 "Bipolar +/-12 V or +/-15 V; banana sockets; linear +5 V supply.")) (lib_symbols '+ '\n'.join(embeds)+')\n'+'\n'.join(items)+f'\n(sheet_instances (path "/" (page {q(page)}))) (embedded_fonts no))\n'
+    (ROOT/path).write_text('\n'.join(line.rstrip() for line in content.splitlines())+'\n')
 write_sheet('pacemaker.kicad_sch',root,str(b.NS),'1','Pacemaker - analog paths and interfaces')
 write_sheet('controller.kicad_sch',ctrl,CHILD_ID,'2','Pacemaker - Teensy CV to PWM controller')
-write_sheet('power.kicad_sch',power,POWER_ROOT,'3','Pacemaker - filtered MTA power entry')
+write_sheet('power.kicad_sch',power,POWER_ROOT,'3','Pacemaker - filtered MTA power and options')
 (ROOT/'pacemaker.kicad_sym').write_text('(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor")\n'+'\n'.join(LIBS.values())+')\n')
-print('Generated three sheets: analog, Teensy controller, and filtered MTA power entry.')
+print('Generated three sheets: analog, Teensy controller, and filtered MTA power and options.')
