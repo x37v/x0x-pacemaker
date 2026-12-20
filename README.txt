@@ -8,6 +8,21 @@ Enter the "Teensy CV controller" sheet for the new ADC/PWM circuit.
 pacemaker.pdf contains all three printable A3 sheets. All symbols are editable
 and embedded; pacemaker.kicad_sym supplies the same project-local symbols.
 
+Versioned fabrication export
+  After the prototype checks in MODIFICATIONS.md, commit tracked changes
+  and run this from the repository root with KiCad 10 installed.
+
+    python3 scripts/export_fab.py
+
+  The script checks DRC and schematic parity, then plots from a temporary
+  snapshot of HEAD. Only committed files are included. Use the Gerber and
+  drill ZIP in fab/pacemaker-<sha>.zip for fabrication. Inspect the matching
+  -rear.svg proof and the fabricator's layer preview before ordering.
+  The rear top edge reads PACEMAKER followed by the short Git ID. Use
+  git show <sha> to locate the revision. The ZIP comment holds the full ID.
+  The editor and ordinary manual plots show UNSTAMPED. Uploading the native
+  PCB directly bypasses the stamp. This export does not submit an order.
+
 Git history:
   main         Original verified redraw, commit 6665b8e.
   teensy-4.0   This redesign, based on that baseline.

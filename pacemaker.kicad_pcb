@@ -42899,6 +42899,18 @@
 		(layer "Edge.Cuts")
 		(uuid "816e57ee-e989-41b0-a918-8cf6a621d29f")
 	)
+	(gr_text "PACEMAKER  ${GIT_SHA}"
+		(at 100.8 43.5 0)
+		(layer "B.SilkS")
+		(uuid "b3f38eb9-2730-4b25-b9fc-2f357ce5d68b")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.2)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "U6 heatsink provisional"
 		(at 62 134.5 0)
 		(layer "Dwgs.User")

@@ -59,6 +59,7 @@ def line(a,b,layer,width=.1):
 for a,b in [((OX,OY),(OX+W,OY)),((OX+W,OY),(OX+W,OY+H)),((OX+W,OY+H),(OX,OY+H)),((OX,OY+H),(OX,OY))]:line(a,b,k.Edge_Cuts)
 def text(s,x,y,layer=k.Dwgs_User,size=1):
     t=k.PCB_TEXT(board);t.SetText(s);t.SetPosition(v(OX+x,OY+y));t.SetLayer(layer);t.SetTextSize(v(size,size));t.SetTextThickness(k.FromMM(.15));board.Add(t)
+    return t
 
 GRID_PITCH=25.4
 grid=[['VR5','VR3','VR8','VR2'],['VR6','VR1','VR4','VR7'],
@@ -213,6 +214,9 @@ for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)
     text(name,(b[0]+b[2])/2,(b[1]+1.5 if name.startswith("U6") else b[3]-1.3),size=.7)
 
+stamp=text('PACEMAKER  ${GIT_SHA}',W/2,3.5,k.B_SilkS,1.2)
+stamp.SetMirrored(True)
+stamp.SetTextThickness(k.FromMM(.2))
 add_values(fps)
 collisions=[]
 refs=list(boxes)
