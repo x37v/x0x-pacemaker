@@ -45,6 +45,14 @@ def copy(lib,name,mapping=None,suffix=''):
         for text in children(node,'fp_text'):
             if value(text[2])=='K' and value(child(text,'layer')[1])=='F.SilkS':
                 node.remove(text)
+        # Widen only the DO-35 printed outline and cathode stripe to
+        # enclose two lines of text. Leave copper, Fab and courtyard intact.
+        for item in children(node,'fp_rect')+children(node,'fp_line'):
+            if value(child(item,'layer')[1])=='F.SilkS':
+                for key in ('start','end'):
+                    pt=child(item,key)
+                    if abs(float(pt[2]))==1.12:
+                        pt[2]='1.32' if float(pt[2])>0 else '-1.32'
     if lib=='MountingHole':
         child(node,'attr')[:]=['attr','through_hole']
     for pad in children(node,'pad'):

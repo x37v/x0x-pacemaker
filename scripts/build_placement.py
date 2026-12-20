@@ -12,6 +12,7 @@ from html import escape
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import pcbnew as k
+from silk_values import add_values
 
 ROOT=Path(__file__).resolve().parents[1]
 existing=ROOT/'pacemaker.kicad_pcb'
@@ -212,6 +213,7 @@ for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)
     text(name,(b[0]+b[2])/2,(b[1]+1.5 if name.startswith("U6") else b[3]-1.3),size=.7)
 
+add_values(fps)
 collisions=[]
 refs=list(boxes)
 for i,a in enumerate(refs):

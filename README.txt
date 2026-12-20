@@ -286,6 +286,15 @@ Placement study:
   footprints omit duplicate Fab references. Display silk with Fab for an
   assembly drawing. Panel captions and clearance notes on Dwgs.User do
   not print on the PCB.
+  Component values sit with the reference in or beside each outline.
+  Capacitor labels use p/n/u for pF/nF/uF. Check voltage ratings and
+  dielectric in the schematic. FB1/FB2 show the 28C0236 family. S3/S4
+  need break-before-make (BBM) switches. D13 and R75 read DNP. Connector,
+  jumper and mounting references stand alone. See MODIFICATIONS.md for JP1.
+  Some labels are covered after assembly. Use the silk previews for service.
+  scripts/silk_values.py sets these labels during placement. Shortened
+  labels use a separate PCB field named Silk. Recheck that field if you
+  change a component value or DNP status in the schematic.
   validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
   The two-layer board has 753 track segments, eight through vias and
