@@ -46,7 +46,7 @@ def pin(num,name,x,y,angle,kind='passive',length=2.54):
 def poly(points):return '(polyline (pts '+' '.join('(xy '+pt(p)+')' for p in points)+f') {stroke(.254)} (fill (type none)))'
 def rectangle(x1,y1,x2,y2):return f'(rectangle (start {x1} {y1}) (end {x2} {y2}) {stroke(.254)} (fill (type background)))'
 def lib(name,units,hide=False):
-    prefix={'R':'R','ShortR':'R','Link':'JP','SignalDiode':'D','C':'C','C_POL':'C','C_POL_REV':'C','Schottky':'D','Banana':'J','SW_SPDT':'S','MTA156_4':'J','Ferrite':'FB'}.get(name,'U')
+    prefix={'R':'R','ShortR':'R','Link':'JP','Expansion4':'J','Expansion6':'J','SignalDiode':'D','C':'C','C_POL':'C','C_POL_REV':'C','Schottky':'D','Banana':'J','SW_SPDT':'S','MTA156_4':'J','Ferrite':'FB'}.get(name,'U')
     LIBS[name]=f'(symbol {q(name)} (pin_names (offset 1.016){" (hide yes)" if hide else ""}) (in_bom yes) (on_board yes) '+prop('Reference',prefix,hide=True)+prop('Value',name,hide=True)+' '.join(f'(symbol {q(name+"_"+str(i)+"_1")} {s})' for i,s in enumerate(units,1))+')'
 
 def place(items,name,ref,val,x,y,unit=1,angle=0,path=None,fields=None):
@@ -72,6 +72,10 @@ for name,side in [('C_POL',1),('C_POL_REV',-1)]:
     lib(name,[poly([(-.762,-2.54),(-.762,2.54)])+poly([(.762,-2.54),(.762,2.54)])+poly([(side*2,-2),(side*4,-2)])+poly([(side*3,-3),(side*3,-1)])+pin('1','',-5.08,0,0,length=4.318)+pin('2','',5.08,0,180,length=4.318)],True)
 lib('Schottky',[poly([(-1.27,0),(1.27,1.905),(1.27,-1.905),(-1.27,0)])+poly([(-2.032,1.905),(-1.27,1.905),(-1.27,-1.905),(-.508,-1.905)])+pin('1','K',-5.08,0,0,length=3.81)+pin('2','A',5.08,0,180,length=3.81)],True)
 lib('ShortR',[rectangle(-1.27,.635,1.27,-.635)+pin('1','',-2.54,0,0,length=1.27)+pin('2','',2.54,0,180,length=1.27)],True)
+for count in (4,6):
+    half=count*2.54
+    lib(f'Expansion{count}',[rectangle(-5.08,half,5.08,-half)+''.join(
+        pin(str(i+1),'',10.16,round(half-2.54-i*5.08,2),180,length=5.08) for i in range(count))],True)
 lib('Link',[rectangle(-2.54,1.27,2.54,-1.27)+pin('1','',-5.08,0,0)+pin('2','',5.08,0,180)],True)
 lib('SignalDiode',[poly([(-1.27,0),(1.27,1.905),(1.27,-1.905),(-1.27,0)])+poly([(-1.27,1.905),(-1.27,-1.905)])+pin('1','K',-5.08,0,0,length=3.81)+pin('2','A',5.08,0,180,length=3.81)],True)
 lib('Ferrite',[rectangle(-2.54,1.27,2.54,-1.27)+poly([(-1.27,-1.27),(1.27,1.27)])+pin('1','',-5.08,0,0)+pin('2','',5.08,0,180)],True)
@@ -271,15 +275,17 @@ for ref,val,x,y,left_net,right_net in [
     ('R73','499k',222.25,186.69,'DP','DH'),
     ('JP1','Short = stock',222.25,207.01,'DP','DH'),
     ('R74','180k',222.25,232.41,'RES_W','VCF_MIX'),
-    ('R75','100k',336.55,207.01,'RA',None)]:
+    ('R75','100k',316.23,207.01,'RA',None)]:
     pp=place(power,'Link' if ref=='JP1' else 'R',ref,val,x,y,path=POWER_ID)
     label(power,left_net,pp['1'],180)
     if right_net:label(power,right_net,pp['2'])
-diode=place(power,'SignalDiode','D13','1N4148',356.87,207.01,path=POWER_ID)
-wire(power,pp['2'],diode['1'])
+diode=place(power,'SignalDiode','D13','1N4148',367.03,207.01,path=POWER_ID)
+boost=place(power,'Link','JP2','Short = boost',341.63,207.01,path=POWER_ID)
+wire(power,pp['2'],boost['1'])
+wire(power,boost['2'],diode['1'])
 label(power,'AW',diode['2'])
 note(power,'DP = decay pot, DH = decay header. Open JP1 for extended decay.\nR74 in parallel with R30 changes the VCF output mix. Omit for stock.',190.5,252.73)
-note(power,'OPTIONAL ACCENT BOOST (DNP)\nAW = accent wiper, RA = RES2 pin 3.\nFit both D13 and R75 only for bench trials.',307.34,184.15)
+note(power,'OPTIONAL ACCENT BOOST (DNP)\nAW = accent wiper, RA = RES2 pin 3.\nFit D13 and R75, then close JP2 to enable.',307.34,184.15)
 ctrl=[]
 def p(name,ref,val,x,y,**kwargs):return place(ctrl,name,ref,val,x,y,path=SHEET_ID,**kwargs)
 def connect_net(name,pos,dx=0,dy=0,angle=None):
@@ -323,6 +329,18 @@ for i,ch in enumerate(channels):
 note(ctrl,'TEENSY 4.0 | INTERNAL ADC + HARDWARE PWM',233.68,17.78,1.778)
 t=p('Teensy_4_0_Header28','U7','Teensy 4.0',274.32,71.12,fields=((274.32,30.48),(274.32,111.76)))
 used={'1':'GND','27':'GND','28':'+5V','26':'+3V3','16':'ADC_ENV','17':'ADC_CUTOFF','18':'ADC_ACCENT','19':'ADC_DECAY','4':'PWM_ENV_3V3','5':'PWM_CUTOFF_3V3','6':'PWM_ACCENT_3V3','7':'PWM_DECAY_3V3'}
+def expansion(sheet,path,ref,value,nets):
+    pins=place(sheet,f'Expansion{len(nets)}',ref,value,350.52,66.04,path=path,
+               fields=((350.52,45.72),(350.52,86.36)))
+    for i,net in enumerate(nets,1):
+        start=pins[str(i)]
+        end=(round(start[0]+5.08,2),start[1])
+        wire(sheet,start,end)
+        label(sheet,net,end)
+expansion(power,POWER_ID,'J24','PWR OUT',['+V_IN','GND','+5V','-V_IN'])
+gpio=[f'EXP_GPIO{i}' for i in (12,11,10,9)]
+used.update({str(14-i):net for i,net in enumerate(gpio)})
+expansion(ctrl,SHEET_ID,'J25','GPIO 3V3',gpio+['+3V3','GND'])
 for num,pos in t.items():
     if num in used:connect_net(used[num],pos,-5.08 if int(num)<=14 else 5.08,0,180 if int(num)<=14 else 0)
     else:nc(ctrl,pos,'U7:'+num)
@@ -356,7 +374,7 @@ def write_sheet(path,items,uuid,page,title):
             node=parse(item)
             if node[0]=='symbol':
                 ref=property_value(node,'Reference')
-                if ref in ('R75','D13'):child(node,'dnp')[1]='yes'
+                if ref in ('R75','D13','JP2','J24','J25'):child(node,'dnp')[1]='yes'
                 if ref in FOOTPRINTS:
                     for field in children(node,'property'):
                         if value(field[1])=='Footprint':field[2]=q(FOOTPRINTS[ref]['footprint'])

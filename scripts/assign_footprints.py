@@ -134,6 +134,10 @@ for c in net.findall('components/comp'):
     elif part=='Banana':fp=wire;status='Cinch 108-0903-001 panel-mounted: 8.8 x 6.8 mm double-flat PCB clearance and offset wire pin; verify body/standoff fit'
     elif ref in ('S1','S2'):fp=dpdt;status='NKK MN24 family candidate; wired panel switch; center-state/contact mapping pending'
     elif ref in ('S3','S4'):fp=spdt;status='NKK MN12SS1W01 solder lug: wired PCB holes, not direct-mount pads; evaluate gold-contact variant for low-level CV'
+    elif ref in ('J24','J25','JP2'):
+        count={'J24':4,'J25':6,'JP2':2}[ref]
+        fp=copy('Connector_PinHeader_2.54mm',f'PinHeader_1x0{count}_P2.54mm_Vertical')
+        status='Optional rear header, normally unpopulated'
     elif ref=='JP1':fp=copy('Connector_PinHeader_2.54mm','PinHeader_1x02_P2.54mm_Vertical');status='2.54 mm decay bypass shunt'
     elif ref=='J0':fp=mta;status='DRAFT: verify header drawing orientation and hole size'
     elif ref=='U7':fp=teensy;status='header numbering checked; socket height/USB clearance pending'

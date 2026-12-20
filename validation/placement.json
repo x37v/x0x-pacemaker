@@ -173,7 +173,7 @@
       "y_mm": 135.89
     }
   ],
-  "footprints": 139,
+  "footprints": 142,
   "unplaced": [],
   "courtyard_box_overlaps": [],
   "outside_outline": [],
@@ -584,6 +584,20 @@
       "side": "F",
       "role": "provisional mount"
     },
+    "J24": {
+      "x_mm": 6.25,
+      "y_mm": 129.75,
+      "rotation": 180,
+      "side": "B",
+      "role": "rear support"
+    },
+    "J25": {
+      "x_mm": 44.0,
+      "y_mm": 141.45,
+      "rotation": 270,
+      "side": "B",
+      "role": "rear support"
+    },
     "J3": {
       "x_mm": 96.5,
       "y_mm": 102.25,
@@ -616,6 +630,13 @@
       "x_mm": 47.25,
       "y_mm": 34.25,
       "rotation": 0,
+      "side": "B",
+      "role": "rear support"
+    },
+    "JP2": {
+      "x_mm": 58.25,
+      "y_mm": 27.0,
+      "rotation": 270,
       "side": "B",
       "role": "rear support"
     },
@@ -760,8 +781,8 @@
       "role": "rear support"
     },
     "R47": {
-      "x_mm": 72.25,
-      "y_mm": 141.25,
+      "x_mm": 74.5,
+      "y_mm": 141.75,
       "rotation": 0,
       "side": "B",
       "role": "rear support"
@@ -844,7 +865,7 @@
       "role": "rear support"
     },
     "R59": {
-      "x_mm": 64.75,
+      "x_mm": 70.75,
       "y_mm": 141.25,
       "rotation": 180,
       "side": "B",

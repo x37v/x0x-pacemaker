@@ -61,7 +61,8 @@ print(json.dumps(dict(
     segments_per_layer=Counter(k.LayerName(t.GetLayer()) for t in segments),
     ground_zones=len(list(board.Zones())),
     adc_capacitor_to_pin_mm={f'C{21+2*i}':distance('U7',str(16+i),f'C{21+2*i}') for i in range(4)},
-    net_copper_mm={n:round(v,2) for n,v in sorted(lengths.items()) if n.startswith(pwm+sensitive+('Net-(R27-','Net-(R24-'))},
+    net_copper_mm={n:round(v,2) for n,v in sorted(lengths.items()) if n.startswith(pwm+sensitive+('EXP_GPIO','Net-(R27-','Net-(R24-'))},
+    gpio_vs_audio_and_cv=compare(("EXP_GPIO",),audio+sensitive+("Net-(U8",)),
     pwm_vs_adc_sense_pitch=compare(pwm,sensitive),
     pwm_including_U5_vs_audio=compare(pwm+('Net-(U5',),audio),
     pwm_including_U5_vs_adc_sense_pitch_buffers=compare(pwm+('Net-(U5',),sensitive+('Net-(U8',))

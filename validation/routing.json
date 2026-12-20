@@ -1,12 +1,12 @@
 {
   "stage": "fully connected two-layer prototype",
   "copper_layers": 2,
-  "track_segments": 753,
-  "vias": 8,
-  "track_length_mm": 3942.37,
+  "track_segments": 812,
+  "vias": 10,
+  "track_length_mm": 4140.47,
   "segments_per_layer": {
-    "F.Cu": 245,
-    "B.Cu": 508
+    "F.Cu": 265,
+    "B.Cu": 547
   },
   "ground_zones": 2,
   "unconnected_items": 0,
@@ -44,6 +44,10 @@
     "ADC_CUTOFF": 15.15,
     "ADC_DECAY": 14.62,
     "ADC_ENV": 15.68,
+    "EXP_GPIO10": 14.08,
+    "EXP_GPIO11": 17.75,
+    "EXP_GPIO12": 12.23,
+    "EXP_GPIO9": 13.53,
     "Net-(R24-2)": 83.7,
     "Net-(R27-2)": 155.03,
     "Net-(U9A-Y)": 3.26,
@@ -55,9 +59,9 @@
     "PWM_ACCENT_5V": 51.98,
     "PWM_CUTOFF_3V3": 46.1,
     "PWM_CUTOFF_5V": 3.87,
-    "PWM_DECAY_3V3": 78.48,
+    "PWM_DECAY_3V3": 81.82,
     "PWM_DECAY_5V": 31.41,
-    "PWM_ENV_3V3": 55.64,
+    "PWM_ENV_3V3": 57.19,
     "PWM_ENV_5V": 4.65,
     "SENSE_ACCENT": 30.35,
     "SENSE_CUTOFF": 30.36,
@@ -84,5 +88,10 @@
       "PWM_DECAY_3V3",
       "ADC_ENV"
     ]
+  },
+  "gpio_vs_audio_and_cv": {
+    "strict_crossings": 0,
+    "longest_parallel_segment_within_2mm": 0.0,
+    "pair": null
   }
 }

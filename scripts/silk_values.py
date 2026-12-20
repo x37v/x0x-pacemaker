@@ -79,6 +79,24 @@ def add_values(fps):
             stack(fp,x,y,0,pitch=1.65)
         elif r in ('U1','U4','U5','U8','U9'):
             stack(fp,x,y,90,pitch=1.7)
+        elif r in ('J24','J25'):
+            power=r=='J24'
+            labels=('+V','G','+5','-V') if power else ('12','11','10','9','3V3','G')
+            if power:
+                center(fp.Reference(),52,173.56,90)
+            else:
+                center(fp.Reference(),91.37,181.63,90,.67)
+            for i,label in enumerate(labels,1):
+                px,py=mm(fp.FindPadByNumber(str(i)).GetPosition())
+                key=f'Pin{i}'
+                fp.SetField(key,label)
+                field=fp.GetField(key)
+                field.SetLayer(k.B_SilkS)
+                field.SetMirrored(True)
+                field.SetVisible(True)
+                center(field,px-2.55 if power else px,py if power else py+2.17,0,.61)
+        elif r=='JP2':
+            inline(fp,x+1,y,0,'BOOST',.65)
         elif r=='U7':
             stack(fp,x,y,0,pitch=1.8)
         elif r=='U6':

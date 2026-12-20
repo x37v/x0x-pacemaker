@@ -17,7 +17,7 @@ What changed:
 - Replaced U2/LM339, U3/LM555 and their CV conversion network with U7/Teensy
   4.0, four buffered ADC inputs, and four 5 V hardware-PWM output channels.
 - Removed 37 obsolete conversion parts; replaced 11 switched jacks with
-  banana sockets. There are now 139 footprints including two DNP options.
+  banana sockets. There are now 142 footprints including five DNP options.
 - Four 100k/150k input dividers map nominal 0..5 V CV to 0..3 V. BAT41
   clamps limit excursions; MCP6004 buffers drive the Teensy's internal ADC.
   Each input has a 1 nF filter (~2.65 kHz) and a 100 ohm / 1 nF ADC network.
@@ -26,7 +26,9 @@ What changed:
 - Pitch CV remains directly wired from CV_IN1 to J1 pin 5, with a new 1M
   pulldown to define the unplugged state. No pitch is sampled or generated.
   R72 narrows tuning and R73/JP1 extends decay. R74 adjusts the VCF output
-  mix. D13/R75 provide an optional accent branch, normally unpopulated.
+  mix. D13/R75/JP2 provide an optional accent branch, normally unpopulated.
+  J24 (power out) and J25 (GPIO 12/11/10/9, 3V3, GND) are optional
+  rear headers. See MODIFICATIONS.md for pinouts and switch wiring.
   Waveform switches and downstream gate/slide/accent logic are retained. Jack normalization
   is replaced by resistors and two explicit source-selector switches.
 - Supply labels are +V_IN / -V_IN: use either +/-12 V or +/-15 V DC.
@@ -215,7 +217,7 @@ Noise and layout:
   guarantee of rail +/-0.3 V clamping or power-off protection.
 
 Build status and limits:
-  pacemaker.kicad_pcb contains a routed prototype. All 139 components
+  pacemaker.kicad_pcb contains a routed prototype. All 142 components
   have project-local through-hole footprints in pacemaker.pretty. Original
   Eagle P$ pad names are preserved using explicitly remapped footprints.
   footprint-plan.json records each assignment and its verification limits.
@@ -266,8 +268,8 @@ Placement study:
   are impossible. That was an earlier eight-row study. The current draft
   uses four columns and six rows on a 101.6 x 144.78 mm board, with a
   25.4 x 25.4 mm panel grid.
-  All 139 footprints fit, with no courtyard bounding-box overlaps or
-  components outside the outline. All 113 support components mount on
+  All 142 footprints fit, with no courtyard bounding-box overlaps or
+  components outside the outline. All 116 support components mount on
   the rear; the 23 panel controls and three mechanical hole footprints
   remain on the front. Packing conservatively keeps rear bodies clear
   of the panel controls and their through-hole tails. Rear component
@@ -289,15 +291,15 @@ Placement study:
   Component values sit with the reference in or beside each outline.
   Capacitor labels use p/n/u for pF/nF/uF. Check voltage ratings and
   dielectric in the schematic. FB1/FB2 show the 28C0236 family. S3/S4
-  need break-before-make (BBM) switches. D13 and R75 read DNP. Connector,
-  jumper and mounting references stand alone. See MODIFICATIONS.md for JP1.
+  need break-before-make (BBM) switches. D13 and R75 read DNP. J24 and
+  J25 have pin labels. JP2 reads BOOST. See MODIFICATIONS.md for JP1/JP2.
   Some labels are covered after assembly. Use the silk previews for service.
   scripts/silk_values.py sets these labels during placement. Shortened
   labels use a separate PCB field named Silk. Recheck that field if you
   change a component value or DNP status in the schematic.
   validation/placement.json contains control centers
   and all component coordinates. This is NOT a panel drilling template.
-  The two-layer board has 753 track segments, eight through vias and
+  The two-layer board has 812 track segments, ten through vias and
   two filled GND pours. KiCad reports zero unconnected items, zero DRC
   violations and zero schematic parity issues. Mechanical verification,
   thermal tests and noise measurements remain open. Do not fabricate
@@ -344,7 +346,7 @@ Routing draft and continuation:
 
 Daughterboard option:
   Prefer keeping Teensy on the main board. The six-row placement fits all
-  139 components with Teensy on the rear, so no daughterboard or ribbon
+  142 components with Teensy on the rear, so no daughterboard or ribbon
   connector has been added. Routing and final assembly may still affect
   the fit. A remote controller board remains an accepted fallback if needed.
   If used, move the ADC input conditioning with Teensy, provide local power
@@ -356,18 +358,18 @@ Validation:
   KiCad 10.0.8 opens and exports all three sheets. ERC: zero errors/warnings.
   All 198 original pins on 60 retained components are checked against the
   Eagle baseline with two intentional net splits for R72 and R73/JP1.
-  The verifier also checks the VCF mix, accent branch and DNP choices.
+  The verifier also checks the VCF mix, JP2, J24, J25 and DNP choices.
   Checks cover all new channel nets, rails, values, diode polarity, the
   direct pitch connection plus its pulldown, all 11 banana terminal maps,
   and both positions of each source switch. The selector checks verify
   DC return paths and absence of a direct +5 V connection to either
   external accent/decay socket in both stable positions.
   See validation/connectivity.json and validation/erc.rpt.
-  Footprint pad coverage/polarity checks pass for all 139 components.
+  Footprint pad coverage/polarity checks pass for all 142 components.
   All 11 banana openings are closed internal outlines with offset wire pads;
   all 23 pot, switch and banana centers are checked against the six-row,
   one-inch square panel grid.
-  PCB-to-netlist checks cover 399 pads; native schematic parity is clean.
+  PCB-to-netlist checks cover 411 pads. Native schematic parity is clean.
   See validation/pcb-connectivity.json and validation/pcb-drc.json.
   The board is a prototype pending mechanical and electrical tests.
   Original baseline reports are validation/original-*. The old conversion

@@ -38,6 +38,9 @@ for ref in ['C5','C6','C7','C10','C11','C12']:
     if not square(ref,'P$1'):errors.append('Positive pad mismatch '+ref)
 for ref,p in [('C30','2'),('C34','2'),('C35','1')]+[(f'D{i}','1') for i in range(5,14)]:
     if not square(ref,p):errors.append('Polarized pad mismatch '+ref)
+for ref,count in [('J24',4),('J25',6),('JP2',2)]:
+    if not square(ref,'1') or any(at(ref,str(i+1))!=(0,round(2.54*i,2)) for i in range(count)):
+        errors.append('Expansion header pin map '+ref)
 if at('U7','1')!=(-7.62,-16.51) or at('U7','28')!=(7.62,-16.51) or at('U7','14')!=(-7.62,16.51) or at('U7','15')!=(7.62,16.51):errors.append('Teensy physical header map')
 for i in range(4):
     if at('J0',str(i+1))!=(0,i*3.96):errors.append('MTA physical header map')

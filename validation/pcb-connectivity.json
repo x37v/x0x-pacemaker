@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "components": 139,
-  "pads_checked": 399,
+  "components": 142,
+  "pads_checked": 411,
   "banana_clearance_cutouts": 11,
   "panel_centers_checked": 23,
   "panel_grid_mm": [
@@ -11,9 +11,9 @@
   "schematic_paths_unique": true,
   "unrouted": false,
   "routing_objects": {
-    "segment": 753,
+    "segment": 812,
     "arc": 0,
-    "via": 8,
+    "via": 10,
     "zone": 2
   },
   "errors": []

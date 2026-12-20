@@ -1,7 +1,12 @@
 {
-  "method": "KiCad geometry-checked initial paths; no vias",
-  "connections_added": 156,
-  "segments": 328,
-  "ground": "filled separately",
+  "method": "Reuse tracks and vias from 606df6c before Freerouting",
+  "excluded_nets": [
+    "GND",
+    "PWM_ENV_3V3",
+    "PWM_DECAY_3V3",
+    "Net-(D13-K)"
+  ],
+  "segments": 523,
+  "vias": 8,
   "requires_native_drc": true
 }

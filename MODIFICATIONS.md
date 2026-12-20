@@ -1,6 +1,6 @@
 # Pacemaker and x0x-heart modification guide
 
-The [current PCB](pacemaker.kicad_pcb) and [three-sheet schematic](pacemaker.pdf) implement the interface options below. They need no cuts or extra wires to the voice board. Sheet 1 shows R72 and the connections to the existing controls. Sheet 3 contains JP1, R73–R75 and D13. All added parts mount on the rear. The original panel grid and 14 voice-board cable headers remain in place.
+The [current PCB](pacemaker.kicad_pcb) and [three-sheet schematic](pacemaker.pdf) implement the interface options below. They need no cuts or extra wires to the voice board. Sheet 1 shows R72 and the connections to the existing controls. Sheet 2 shows J25. Sheet 3 contains J24, JP1, JP2, R73–R75 and D13. All added parts mount on the rear. The original panel grid and 14 voice-board cable headers remain in place.
 
 I traced [Phil Mease's modifications](https://rabidelephant.com/blogs/general/x0x-heart-modifications) against the [annotated Open Music Labs schematic marked 10.8.13](https://cdn.shopify.com/s/files/1/1092/5480/files/p0x2_schem_MOD_1.png?v=1539789685). Check the populated board revision and cable polarity before assembly. These are proposed component values for a prototype. No audio measurements have been made.
 
@@ -13,7 +13,7 @@ I traced [Phil Mease's modifications](https://rabidelephant.com/blogs/general/x0
 | Finer tune | R72, 100 kΩ | Replace R72 with a wire link or 0 Ω resistor. Never leave it open. |
 | Longer filter envelope | R73, 499 kΩ, and JP1, 1×2 header on 2.54 mm centers. Leave the shunt off for long decay. | Install the JP1 shunt. If omitting both parts, bridge the JP1 pads. |
 | VCF output compensation | R74, 180 kΩ, with the existing R30 and R34 unchanged | Leave R74 empty. |
-| Experimental accent response | D13, 1N4148, and R75, 100 kΩ, for a separate listening test | Leave both empty as marked DNP in KiCad. |
+| Experimental accent response | Fit D13 (1N4148) and R75 (100 kΩ), then short JP2 for a listening test. | Leave JP2 open. All three parts default to DNP. |
 
 R72–R75 use horizontal axial footprints with 10.16 mm lead spacing. D13 uses DO-35 with 7.62 mm spacing. For the first comparison, fit the stock configuration and change one option at a time with power off. Photograph or mark resistor positions before assembly because bodies cover some reference text.
 
@@ -33,7 +33,21 @@ R74 parallels R30 from RES1 pin 2 (RES_W) to U1 pin 3 (VCF_MIX). The resulting 9
 
 ### Accent response
 
-ACCENT1 pin 2 (AW) feeds D13 anode, then D13 cathode **band at square pad 1**, then R75 to RES2 pin 3 (RA). This parallels the entire D24/R46 branch. The second diode adds its own forward characteristic. The effect depends on signal level and the diode fitted on the core. Start with both parts omitted. If tested, check the accent envelope, retriggering, resonance peaks and output headroom. This is an experimental approximation of reducing R46.
+ACCENT1 pin 2 (AW) feeds D13 anode, then D13 cathode **band at square pad 1**, then JP2 pin 2. Closing JP2 connects pin 2 to pin 1 and continues through R75 to RES2 pin 3 (RA). With JP2 closed this parallels the entire D24/R46 branch. The second diode adds its own forward characteristic. The effect depends on signal level and the diode fitted on the core. Start with the branch unpopulated. If tested, check the accent envelope, retriggering, resonance peaks and output headroom. This is an experimental approximation of reducing R46.
+
+## Optional side panel
+
+Leave J24, J25 and JP2 empty for the base build. These are rear 2.54 mm single-row through-hole footprints. The square pad marks pin 1. Check the pin labels from the rear before connecting a harness. The headers are unkeyed.
+
+| Header | Pins in order from pin 1 | Use |
+|---|---|---|
+| J24 | +V_IN, GND, +5 V, −V_IN | Power output. The two filtered rails follow the ±12 V or ±15 V supply. |
+| J25 | GPIO 12, 11, 10, 9, +3.3 V, GND | Four spare signals on U7 pads 14, 13, 12, 11, plus logic supply and return. |
+| JP2 | R75 end, D13 cathode | Isolated switch contacts for accent boost. Both pins carry analog signals. |
+
+For passive switches, use a two-wire SPST across JP2 for accent boost and a separate SPST across JP1 for decay. Remove the corresponding shunts. Closing JP1 selects stock decay. Closing JP2 enables boost with D13 and R75 fitted. Keep each pair short and away from PWM and USB wiring. Do not connect either switch to ground, a supply or a GPIO. A bass boost switch still needs connections on the voice board.
+
+For an active panel, use J25 for slow controls. Configure switch inputs with pull-ups and switch them to J25 ground. The [Teensy 4.0 GPIO](https://www.pjrc.com/store/teensy40.html) accepts 3.3 V logic only. Avoid driving relay coils directly. Use a driver with flyback protection and keep switching current off the analog rails. Never feed power back through J24 or J25. Check regulator temperature and available current under load, add local bypassing and compare idle noise with the panel connected and disconnected. Verify plug and cable clearance in the enclosure before ordering hardware.
 
 ## Possible later work on the populated x0x-heart
 
@@ -57,8 +71,8 @@ The comparison uses the [previous connected study](routing/candidate/pacemaker.k
 
 | Geometry | Previous study | Current |
 |---|---:|---:|
-| Total track length | 6,042 mm | 3,942 mm |
-| Through vias | 59 | 8 |
+| Total track length | 6,042 mm | 4,140 mm |
+| Through vias | 59 | 10 |
 | Pitch net including pulldown | 100.0 mm | 10.8 mm |
 | ADC capacitor signal pad to Teensy input, straight line | 20.3–60.7 mm | 4.0–5.1 mm |
 | ADC nets including branches | 33.7–129.7 mm | 14.6–15.7 mm |
@@ -68,9 +82,11 @@ The comparison uses the [previous connected study](routing/candidate/pacemaker.k
 | PWM including U5 crossings over selected audio nets | 25 | 0 |
 | Longest individual parallel PWM and ADC/sense/pitch segment overlap within 2 mm | 27.78 mm | 0.79 mm |
 
+The four J25 traces run 12.2–17.8 mm. The same screen found zero crossings and no parallel overlap within 2 mm between those traces and the selected audio, ADC, sense, buffer and pitch nets.
+
 Run `scripts/measure_routing.py` with KiCad's Python, optionally passing a board path. The script counts strict opposite-layer centerline intersections and screens individual parallel segments in projection. It excludes endpoint touches, vias, pads, cable runs and shared return impedance. The [current measurements](validation/routing.json) are layout evidence only.
 
-**Remaining tradeoffs.** The VCA output trace after R27 grew from 71.5 to 155.0 mm and the VCF output after R24 grew from 62.8 to 83.7 mm. These are buffered outputs. Check both with representative cables. The longest 3.3 V PWM net is 78.5 mm including its pulldown. U9 to R63 is still longer than the other three driver paths. Both ground fills are interrupted by traces and cutouts. Explicit ground traces connect the returns. U4 pin 7 and U5 pins 7, 12 and 13 use solid connections where thermal spokes were incomplete.
+**Remaining tradeoffs.** The VCA output trace after R27 grew from 71.5 to 155.0 mm and the VCF output after R24 grew from 62.8 to 83.7 mm. These are buffered outputs. Check both with representative cables. The longest 3.3 V PWM net is 81.8 mm including its pulldown. U9 to R63 is still longer than the other three driver paths. Both ground fills are interrupted by traces and cutouts. Explicit ground traces connect the returns. U4 pin 7 and U5 pins 7, 12 and 13 use solid connections where thermal spokes were incomplete.
 
 ### Prototype checks before release
 
