@@ -2,12 +2,22 @@
 
 Built against board revision `69321d32`. Choose one upload for [Mouser FORTE](https://www.mouser.com/bom/).
 
-- **[Use ferrites from stock](mouser-one-board-no-ferrites.xlsx)** – 43 lines, 143 pieces. Supply FB1 and FB2 separately. Check replacement fit and ratings before assembly.
-- **[Full Mouser order](mouser-one-board.xlsx)** or [CSV](mouser-one-board.csv) – 44 lines, 145 pieces including both ferrites.
+- **[Use ferrites from stock](mouser-one-board-no-ferrites.xlsx)** – 45 lines, 143 pieces. Supply FB1 and FB2 separately. Check replacement fit and ratings before assembly.
+- **[Full Mouser order](mouser-one-board.xlsx)** or [CSV](mouser-one-board.csv) – 46 lines, 145 pieces including both ferrites.
 
 Select the first row as headers, map Manufacturer Part Number and Quantity, and keep the build multiplier at one. Review packaging, stock, exact matches, surcharges and the cart total before checkout. Select single pieces or cut tape, without a custom reel.
 
-[Cost sheet](costs-one-board.xlsx) gives placement references, distributor links and the four lines where buying extra saves money. The estimate is **$136.97 USD** with ferrites from stock or **$139.19 USD** for the full order, before shipping, tax, tariffs or knobs. This uses publicly listed prices sampled December 20, 2026, which may be cached. It is not a live cart quote. No order has been submitted.
+[Cost sheet](costs-one-board.xlsx) gives placement references, distributor links and the four lines where buying extra saves money. The estimate is **$139.52 USD** with ferrites from stock or **$141.74 USD** for the full order, before shipping, tax, tariffs or knobs. This uses publicly listed prices sampled December 20, 2026, which may be cached. It is not a live cart quote. No order has been submitted.
+
+## Banana jacks
+
+| Color | Panel signals | Cinch part | Mouser number | Quantity |
+|---|---|---|---|---:|
+| Red | Gate, accent gate, slide gate | 108-0902-001 | [530-108-0902-1](https://www.mouser.com/c/?q=530-108-0902-1) | 3 |
+| Blue | Pitch CV, envelope modulation CV, cutoff CV, accent CV, decay CV | 108-0910-001 | [530-108-0910-1](https://www.mouser.com/c/?q=530-108-0910-1) | 5 |
+| Black | VCF in, VCF out, VCA out | 108-0903-001 | [530-108-0903-1](https://www.mouser.com/c/?q=530-108-0903-1) | 3 |
+
+ACCENT_IN1 is the red gate input. ACCENT_CV1 is the blue modulation input.
 
 ## Quantity choices
 
@@ -39,6 +49,6 @@ Dry-fit one of each pot type and a knob through the panel before soldering. The 
 - Covers 134 populated board references. Includes R72, R73, R74 and JP1. A loose JP1 shunt is included for stock decay. Leave it off for long decay. Omit D13, R75, JP2, J24 and J25. J20, J22 and J23 are mounting points. See [modification notes](../MODIFICATIONS.md).
 - Includes the Teensy 4.0 with fitted pins and two 14-position socket strips. The other DIP ICs are direct solder. See [power and USB precautions](../README.txt) before connecting external power and USB together.
 - S1/S2 are wired panel toggles. [NKK MN24 contact table, page 5](https://www.nkkswitches.com/pdf/MN_ToggleSections_DP.pdf#page=5) gives center contacts 2–3 and 5–4. For the intended both-on center, wire PCB P$1 to switch lug 3 and P$3 to lug 1, with 2, 4, 5 and 6 straight through. Check continuity before power. The silver W contacts have a higher recommended minimum load than these signals. For gold contacts consider [C&K 7211SYZBE](https://www.mouser.com/c/?q=7211SYZBE) instead, after checking panel and contact layout. S3/S4 use gold MN12 contacts. Confirm break-before-make switching before connecting external CV.
-- Includes 11 black Cinch panel jacks. Verify nut and standoff clearance. C5–C7 and C30 have 2 mm lead spacing for 2.5 mm pads. Form the leads gently away from the seals. Check C18/C31 clearance since the selected parts are 3.2 mm thick against a nominal 2.5 mm footprint.
+- Includes 11 color-coded Cinch panel jacks. Verify nut and standoff clearance. C5–C7 and C30 have 2 mm lead spacing for 2.5 mm pads. Form the leads gently away from the seals. Check C18/C31 clearance since the selected parts are 3.2 mm thick against a nominal 2.5 mm footprint.
 - U6 includes a provisional slide-on 16 °C/W sink. Allow for the 35 mm sink height. Its 21.84 mm width centered on U6 at 7.62 mm from the edge implies about 3.3 mm overhang. Check enclosure space, nearby parts, tab contact and operating temperature before use.
 - Supply separately the populated x0x-heart, panel, standoffs, wire, mating harnesses, power cable and knobs. This list covers the board-side headers. Confirm the draft J0 footprint and cable polarity before assembly.
