@@ -15,12 +15,19 @@ Versioned fabrication export
     python3 scripts/export_fab.py
 
   The script checks DRC and schematic parity, then plots from a temporary
-  snapshot of HEAD. Only committed files are included. Use the Gerber and
-  drill ZIP in fab/pacemaker-<sha>.zip for fabrication. Inspect the matching
-  -rear.svg proof and the fabricator's layer preview before ordering.
-  The rear top edge shows "Pacemaker altered by xnor" and the short Git ID
-  above the repository URL. Use
-  git show <sha> to locate the revision. The ZIP comment holds the full ID.
+  snapshot of HEAD. It compares the plotted layers and drill locations
+  before writing these files under fab/ for the same committed revision.
+
+    pacemaker-<sha>.zip          Standard Gerber X2 and metric Excellon
+    pacemaker-<sha>-pcbway.zip   PCBWay RS-274X, .gko outline and metric
+                                Excellon with leading zeros suppressed
+    pacemaker-<sha>-rear.svg     Shared rear silkscreen proof
+
+  For PCBWay, upload only the -pcbway.zip file. Inspect the proof and
+  the fabricator's layer preview before ordering. The rear top edge shows
+  "Pacemaker altered by xnor" and the short Git ID above the repository
+  URL. Use git show <sha> to locate the revision. Both ZIP comments hold
+  the full ID.
   The editor and ordinary manual plots show UNSTAMPED. Uploading the native
   PCB directly bypasses the stamp. This export does not submit an order.
 
