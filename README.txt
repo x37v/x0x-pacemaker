@@ -18,7 +18,8 @@ Versioned fabrication export
   snapshot of HEAD. Only committed files are included. Use the Gerber and
   drill ZIP in fab/pacemaker-<sha>.zip for fabrication. Inspect the matching
   -rear.svg proof and the fabricator's layer preview before ordering.
-  The rear top edge reads PACEMAKER followed by the short Git ID. Use
+  The rear top edge shows "Pacemaker altered by xnor" and the short Git ID
+  above the repository URL. Use
   git show <sha> to locate the revision. The ZIP comment holds the full ID.
   The editor and ordinary manual plots show UNSTAMPED. Uploading the native
   PCB directly bypasses the stamp. This export does not submit an order.
@@ -26,7 +27,7 @@ Versioned fabrication export
 Git history:
   main         Original verified redraw, commit 6665b8e.
   teensy-4.0   This redesign, based on that baseline.
-No remote repository has been configured.
+Repository: https://github.com/x37v/x0x-pacemaker
 
 What changed:
 - Replaced U2/LM339, U3/LM555 and their CV conversion network with U7/Teensy

@@ -214,9 +214,11 @@ for name,b in reserved:
     for a,c in [((b[0],b[1]),(b[2],b[1])),((b[2],b[1]),(b[2],b[3])),((b[2],b[3]),(b[0],b[3])),((b[0],b[3]),(b[0],b[1]))]:line((OX+a[0],OY+a[1]),(OX+c[0],OY+c[1]),k.Dwgs_User,.12)
     text(name,(b[0]+b[2])/2,(b[1]+1.5 if name.startswith("U6") else b[3]-1.3),size=.7)
 
-stamp=text('PACEMAKER  ${GIT_SHA}',W/2,3.5,k.B_SilkS,1.2)
-stamp.SetMirrored(True)
-stamp.SetTextThickness(k.FromMM(.2))
+for caption,y in [('Pacemaker altered by xnor   ${GIT_SHA}',2.5),
+                  ('https://github.com/x37v/x0x-pacemaker',5.5)]:
+    stamp=text(caption,W/2,y,k.B_SilkS,1.2)
+    stamp.SetMirrored(True)
+    stamp.SetTextThickness(k.FromMM(.2))
 add_values(fps)
 collisions=[]
 refs=list(boxes)

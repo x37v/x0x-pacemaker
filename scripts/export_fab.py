@@ -49,8 +49,10 @@ def main():
         pcb('export', 'svg', *define, '--mode-single', '--page-size-mode', '2',
             '--exclude-drawing-sheet', '--black-and-white', '-m',
             '-l', 'B.Silkscreen,Edge.Cuts', '-o', 'rear.svg')
-        if f'PACEMAKER  {sha}' not in (work/'rear.svg').read_text():
-            raise SystemExit('Missing Git stamp in rear silkscreen preview.')
+        proof = (work/'rear.svg').read_text()
+        for label in (f'Pacemaker altered by xnor   {sha}', 'https://github.com/x37v/x0x-pacemaker'):
+            if label not in proof:
+                raise SystemExit(f'Missing rear silkscreen label: {label}')
         pcb('export', 'gerbers', *define, '--check-zones', '-l', LAYERS, '-o', 'plots/')
         pcb('export', 'drill', '--excellon-units', 'mm', '-o', 'plots/')
         plots = sorted(p for p in (work/'plots').iterdir() if p.suffix in EXTENSIONS)
